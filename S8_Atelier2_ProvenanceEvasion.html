@@ -120,13 +120,13 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="content">
 
 <div class="consigne">
-  <strong>📋 Consignes générales :</strong> Cet atelier reprend la maquette de l'Atelier 1 (NAS-APT + NAS-Roussillon configurés). Tu réalises la campagne de tests complète, les exercices de dépannage, puis la manipulation physique tournante. Durée : 4h. Travail individuel.
+  <strong>Consignes générales :</strong> Cet atelier reprend la maquette de l'Atelier 1 (NAS-APT + NAS-Roussillon configurés). Tu réalises la campagne de tests complète, les exercices de dépannage, puis la manipulation physique tournante. Durée : 4h. Travail individuel.
 </div>
 
 <h1>Phase A — Plan de recette exhaustif (12 tests) <span class="duree-badge">~90 min</span></h1>
 
 <div class="mise-en-situation">
-  <strong>🎯 Objectif :</strong> Valider méthodiquement chaque flux réseau lié aux NAS. Un bon technicien ne dit pas "ça marche" — il remplit un plan de recette signé.
+  <strong>Objectif :</strong> Valider méthodiquement chaque flux réseau lié aux NAS. Un bon technicien ne dit pas "ça marche" — il remplit un plan de recette signé.
 </div>
 
 <table class="recette-table">
@@ -135,40 +135,40 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     <th>Résultat</th><th>Observations / Commandes tapées</th>
   </tr>
   <tr><td>T01</td><td>Apt VLAN 11</td><td>NAS-APT 192.168.15.4</td><td>—</td><td>ping</td><td>OK</td>
-    <td><select id="t01"><option value="">—</option><option>✅ OK</option><option>❌ KO</option><option>⚠ Partiel</option></select></td>
+    <td><select id="t01"><option value="">—</option><option>OK</option><option>KO</option><option>Partiel</option></select></td>
     <td><input type="text" id="t01-obs" style="width:100%;border:1px solid #c0d0e0;border-radius:3px;padding:3px 6px;font-size:11px;"></td></tr>
   <tr><td>T02</td><td>Apt VLAN 11</td><td>NAS-APT</td><td>employe</td><td>ftp + put</td><td>OK</td>
-    <td><select id="t02"><option value="">—</option><option>✅ OK</option><option>❌ KO</option><option>⚠ Partiel</option></select></td>
+    <td><select id="t02"><option value="">—</option><option>OK</option><option>KO</option><option>Partiel</option></select></td>
     <td><input type="text" id="t02-obs" style="width:100%;border:1px solid #c0d0e0;border-radius:3px;padding:3px 6px;font-size:11px;"></td></tr>
   <tr><td>T03</td><td>Apt VLAN 11</td><td>NAS-APT</td><td>direction</td><td>ftp + delete</td><td>Suppression OK</td>
-    <td><select id="t03"><option value="">—</option><option>✅ OK</option><option>❌ KO</option><option>⚠ Partiel</option></select></td>
+    <td><select id="t03"><option value="">—</option><option>OK</option><option>KO</option><option>Partiel</option></select></td>
     <td><input type="text" id="t03-obs" style="width:100%;border:1px solid #c0d0e0;border-radius:3px;padding:3px 6px;font-size:11px;"></td></tr>
   <tr><td>T04</td><td>Apt VLAN 11</td><td>NAS-APT</td><td>lecture</td><td>ftp + put (bloqué)</td><td>Refus écriture</td>
-    <td><select id="t04"><option value="">—</option><option>✅ OK</option><option>❌ KO</option><option>⚠ Partiel</option></select></td>
+    <td><select id="t04"><option value="">—</option><option>OK</option><option>KO</option><option>Partiel</option></select></td>
     <td><input type="text" id="t04-obs" style="width:100%;border:1px solid #c0d0e0;border-radius:3px;padding:3px 6px;font-size:11px;"></td></tr>
   <tr><td>T05</td><td>Roussillon VLAN 21</td><td>NAS-APT</td><td>employe</td><td>ping + ftp + get</td><td>OK (inter-sites)</td>
-    <td><select id="t05"><option value="">—</option><option>✅ OK</option><option>❌ KO</option><option>⚠ Partiel</option></select></td>
+    <td><select id="t05"><option value="">—</option><option>OK</option><option>KO</option><option>Partiel</option></select></td>
     <td><input type="text" id="t05-obs" style="width:100%;border:1px solid #c0d0e0;border-radius:3px;padding:3px 6px;font-size:11px;"></td></tr>
   <tr><td>T06</td><td>Saignon VLAN 31</td><td>NAS-APT</td><td>employe</td><td>ping + ftp + put</td><td>OK (inter-sites)</td>
-    <td><select id="t06"><option value="">—</option><option>✅ OK</option><option>❌ KO</option><option>⚠ Partiel</option></select></td>
+    <td><select id="t06"><option value="">—</option><option>OK</option><option>KO</option><option>Partiel</option></select></td>
     <td><input type="text" id="t06-obs" style="width:100%;border:1px solid #c0d0e0;border-radius:3px;padding:3px 6px;font-size:11px;"></td></tr>
   <tr><td>T07</td><td>Cucuron VLAN 41</td><td>NAS-APT</td><td>employe</td><td>ping + ftp + put</td><td>OK (inter-sites)</td>
-    <td><select id="t07"><option value="">—</option><option>✅ OK</option><option>❌ KO</option><option>⚠ Partiel</option></select></td>
+    <td><select id="t07"><option value="">—</option><option>OK</option><option>KO</option><option>Partiel</option></select></td>
     <td><input type="text" id="t07-obs" style="width:100%;border:1px solid #c0d0e0;border-radius:3px;padding:3px 6px;font-size:11px;"></td></tr>
   <tr><td>T08</td><td>Roussillon VLAN 21</td><td>NAS-Roussillon 192.168.25.4</td><td>employe</td><td>ftp + put local</td><td>OK (local)</td>
-    <td><select id="t08"><option value="">—</option><option>✅ OK</option><option>❌ KO</option><option>⚠ Partiel</option></select></td>
+    <td><select id="t08"><option value="">—</option><option>OK</option><option>KO</option><option>Partiel</option></select></td>
     <td><input type="text" id="t08-obs" style="width:100%;border:1px solid #c0d0e0;border-radius:3px;padding:3px 6px;font-size:11px;"></td></tr>
   <tr><td>T09</td><td>Apt VLAN 11</td><td>NAS-Roussillon 192.168.25.4</td><td>employe</td><td>ftp + get</td><td>OK (inter-sites)</td>
-    <td><select id="t09"><option value="">—</option><option>✅ OK</option><option>❌ KO</option><option>⚠ Partiel</option></select></td>
+    <td><select id="t09"><option value="">—</option><option>OK</option><option>KO</option><option>Partiel</option></select></td>
     <td><input type="text" id="t09-obs" style="width:100%;border:1px solid #c0d0e0;border-radius:3px;padding:3px 6px;font-size:11px;"></td></tr>
   <tr><td>T10</td><td>Apt VLAN 12 (WiFi)</td><td>NAS-APT</td><td>—</td><td>ping</td><td>Variable (pas ACL)</td>
-    <td><select id="t10"><option value="">—</option><option>✅ Accès (sans ACL)</option><option>❌ Bloqué</option><option>⚠ Partiel</option></select></td>
+    <td><select id="t10"><option value="">—</option><option>Accès (sans ACL)</option><option>Bloqué</option><option>Partiel</option></select></td>
     <td><input type="text" id="t10-obs" style="width:100%;border:1px solid #c0d0e0;border-radius:3px;padding:3px 6px;font-size:11px;"></td></tr>
   <tr><td>T11</td><td>Apt VLAN 13 (Cameras)</td><td>NAS-APT</td><td>—</td><td>ping</td><td>Variable (pas ACL)</td>
-    <td><select id="t11"><option value="">—</option><option>✅ Accès (sans ACL)</option><option>❌ Bloqué</option><option>⚠ Partiel</option></select></td>
+    <td><select id="t11"><option value="">—</option><option>Accès (sans ACL)</option><option>Bloqué</option><option>Partiel</option></select></td>
     <td><input type="text" id="t11-obs" style="width:100%;border:1px solid #c0d0e0;border-radius:3px;padding:3px 6px;font-size:11px;"></td></tr>
   <tr><td>T12</td><td>Apt VLAN 11</td><td>NAS-APT</td><td>employe</td><td>dir apres tous les puts</td><td>Tous fichiers visibles</td>
-    <td><select id="t12"><option value="">—</option><option>✅ OK</option><option>❌ KO</option><option>⚠ Partiel</option></select></td>
+    <td><select id="t12"><option value="">—</option><option>OK</option><option>KO</option><option>Partiel</option></select></td>
     <td><input type="text" id="t12-obs" style="width:100%;border:1px solid #c0d0e0;border-radius:3px;padding:3px 6px;font-size:11px;"></td></tr>
 </table>
 
@@ -176,7 +176,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <textarea class="rep rep-sm" id="a1" placeholder="Tests OK : …/12&#10;T10/T11 en S9 : on configurera des ACL qui interdiront…"></textarea>
 <div class="upload-zone" onclick="document.getElementById('img-1').click()">
   <input type="file" id="img-1" accept="image/*" onchange="compresserImage(this.files[0],'prev-1','hint-1',d=>imgData['img1']=d)" style="display:none;">
-  <div class="upload-text">📎 Capture : plan de recette complété — au moins 8 tests visibles à l'écran</div>
+  <div class="upload-text">Capture : plan de recette complété — au moins 8 tests visibles à l'écran</div>
   <div class="upload-hint" id="hint-1">Formats : JPG, PNG – compression automatique</div>
   <img id="prev-1" style="display:none; max-width:100%; margin-top:10px">
 </div>
@@ -189,7 +189,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>Phase B — Exercices de dépannage (4 scénarios) <span class="duree-badge">~60 min</span></h1>
 
 <div class="mise-en-situation">
-  <strong>🔧 Contexte :</strong> Ton professeur te soumet 4 topologies Packet Tracer avec des pannes introduites volontairement. Pour chaque symptôme, identifie la cause, indique la commande corrective et teste-la.
+  <strong>Contexte :</strong> Ton professeur te soumet 4 topologies Packet Tracer avec des pannes introduites volontairement. Pour chaque symptôme, identifie la cause, indique la commande corrective et teste-la.
 </div>
 
 <div class="etape">
@@ -233,7 +233,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>Phase C — Manipulation physique tournante <span class="duree-badge">~70 min</span></h1>
 
 <div class="phys-zone">
-  <div class="phys-titre">🔧 Atelier physique — Poste de travail réel (20–25 min par rotation)</div>
+  <div class="phys-titre">Atelier physique — Poste de travail réel (20–25 min par rotation)</div>
   <p>À l'appel de ton professeur, tu travailles sur l'équipement physique mis à disposition. Documente précisément chaque action.</p>
 
   <h2>Tâche P1 — Câblage et identification des interfaces</h2>
@@ -256,7 +256,7 @@ Switch# <span class="cm-val">show mac address-table</span>
   <textarea class="rep rep-sm" id="p2-3" placeholder="MAC PC1 : xxxx.xxxx.xxxx — port Fa0/… — VLAN …&#10;MAC PC2 : xxxx.xxxx.xxxx — port Fa0/… — VLAN …"></textarea>
   <div class="upload-zone" onclick="document.getElementById('img-2').click()">
   <input type="file" id="img-2" accept="image/*" onchange="compresserImage(this.files[0],'prev-2','hint-2',d=>imgData['img2']=d)" style="display:none;">
-  <div class="upload-text">📎 Capture ou photo : résultat de show interfaces status sur switch physique</div>
+  <div class="upload-text">Capture ou photo : résultat de show interfaces status sur switch physique</div>
   <div class="upload-hint" id="hint-2">Formats : JPG, PNG – compression automatique</div>
   <img id="prev-2" style="display:none; max-width:100%; margin-top:10px">
 </div>
@@ -279,7 +279,7 @@ Switch# <span class="cm-val">show mac address-table</span>
   <textarea class="rep rep-sm" id="p3-3" placeholder="Résultat : le ping échoue&#10;Explication : les VLANs 1 et 10 sont des réseaux logiquement isolés. Sans routeur inter-VLAN, la communication est impossible."></textarea>
   <div class="upload-zone" onclick="document.getElementById('img-3').click()">
   <input type="file" id="img-3" accept="image/*" onchange="compresserImage(this.files[0],'prev-3','hint-3',d=>imgData['img3']=d)" style="display:none;">
-  <div class="upload-text">📎 Capture ou photo : ping réussi entre les 2 PC physiques (avant séparation VLAN)</div>
+  <div class="upload-text">Capture ou photo : ping réussi entre les 2 PC physiques (avant séparation VLAN)</div>
   <div class="upload-hint" id="hint-3">Formats : JPG, PNG – compression automatique</div>
   <img id="prev-3" style="display:none; max-width:100%; margin-top:10px">
 </div>
@@ -296,7 +296,7 @@ Switch# <span class="cm-val">show mac address-table</span>
 <h1>Phase D — Bilan de séance et préparation S9 <span class="duree-badge">~20 min</span></h1>
 
 <div class="exercice-synth">
-  <div class="exercice-titre">📝 Bilan S8 et préparation S9</div>
+  <div class="exercice-titre">Bilan S8 et préparation S9</div>
 
   <label class="qlabel">B1 — Bilan du plan de recette : combien de tests sur 12 sont validés ? Pour les tests échoués, quelle a été la cause et comment as-tu corrigé ?</label>
   <textarea class="rep rep-sm" id="b1" placeholder="Tests validés : …/12&#10;Tests échoués : T… — Cause : … — Correction : …"></textarea>
@@ -320,9 +320,9 @@ Switch# <span class="cm-val">show mac address-table</span>
 </div>
 <div class="send-bar">
   <div class="send-info">Vérifiez que tous les champs et captures sont complétés avant de générer le fichier.</div>
-  <button class="btn-send" onclick="genererJSON()">⬇ Télécharger mes réponses (.json)</button>
+  <button class="btn-send" onclick="genererJSON()">Télécharger mes réponses (.json)</button>
 </div>
-<div class="toast" id="toast">✅ Fichier téléchargé avec succès !</div>
+<div class="toast" id="toast">Fichier téléchargé avec succès !</div>
 <script>
 
 document.getElementById('eleve-date').valueAsDate = new Date();
@@ -359,7 +359,7 @@ function buildAE(criteres) {
   const VALS    = ['maitrise','en_cours','a_revoir','non_traite'];
   const STARS   = ['★★★ Maîtrisé','★★☆ En cours','★☆☆ À revoir','? Non traité'];
   const c = document.getElementById('ae-container');
-  let h = '<div class="autoeval-title">🎯 Auto-évaluation</div>';
+  let h = '<div class="autoeval-title">Auto-évaluation</div>';
   h += '<div class="ae-row ae-header"><span>Critère</span><span>★★★</span><span>★★☆</span><span>★☆☆</span><span>?</span></div>';
   criteres.forEach((cr,i)=>{
     h += '<div class="ae-row"><span>'+cr+'</span>';
@@ -795,7 +795,7 @@ function genererJSON() {
     b.className = 'pe-reprise-btn';
     b.setAttribute('data-pe-reprise', '');
     b.title = 'Recharger un fichier JSON téléchargé lors d\'une séance précédente pour continuer le travail';
-    b.textContent = '⬆ Reprendre mon travail (.json)';
+    b.textContent = 'Reprendre mon travail (.json)';
 
     var inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';

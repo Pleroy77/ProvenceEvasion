@@ -144,7 +144,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>1. Switch non manageable vs switch manageable</h1>
 
 <div class="mise-en-situation">
-  <strong>📍 Mise en situation :</strong> Vous avez maintenant un plan d'adressage complet pour les 4 sites de Provence Évasion. Avant de configurer quoi que ce soit, une question fondamentale se pose : avec quels équipements va-t-on bâtir ce réseau ? Tous les switches ne se valent pas. Certains font juste "passer" des trames, d'autres permettent une vraie segmentation, du contrôle, de la sécurité. C'est précisément ce que nous allons étudier aujourd'hui.
+  <strong>Mise en situation :</strong> Vous avez maintenant un plan d'adressage complet pour les 4 sites de Provence Évasion. Avant de configurer quoi que ce soit, une question fondamentale se pose : avec quels équipements va-t-on bâtir ce réseau ? Tous les switches ne se valent pas. Certains font juste "passer" des trames, d'autres permettent une vraie segmentation, du contrôle, de la sécurité. C'est précisément ce que nous allons étudier aujourd'hui.
 </div>
 
 <h2>1.1 Le switch non manageable — "plug and play"</h2>
@@ -152,7 +152,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="compare-grid">
   <div class="compare-card non-manageable">
-    <div class="cc-titre">⚠ Switch non manageable</div>
+    <div class="cc-titre">Switch non manageable</div>
     <ul>
       <li>Aucune interface de configuration (pas d'IP de gestion)</li>
       <li>Pas de notion de VLAN</li>
@@ -163,7 +163,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     </ul>
   </div>
   <div class="compare-card manageable">
-    <div class="cc-titre">✅ Switch manageable (administrable)</div>
+    <div class="cc-titre">Switch manageable (administrable)</div>
     <ul>
       <li>Interface de configuration : CLI Cisco IOS (ou interface web)</li>
       <li>Adresse IP de gestion (VLAN d'administration)</li>
@@ -176,7 +176,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 À retenir — Pourquoi Provence Évasion a besoin de switches manageables</div>
+  <div class="retenir-titre">À retenir — Pourquoi Provence Évasion a besoin de switches manageables</div>
   <p>Sur chaque site de Provence Évasion, plusieurs types d'utilisateurs cohabitent sur le même câblage physique : le personnel, les clients WiFi, les caméras de surveillance. Si l'on utilisait des switches non manageables, tous ces équipements se retrouveraient dans le même réseau — ce qui poserait des problèmes graves :</p>
   <ul>
     <li>Un client pourrait tenter d'accéder aux postes du personnel</li>
@@ -191,12 +191,12 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <p>Sans VLAN, un switch non manageable à 24 ports forme un seul domaine de broadcast : une trame broadcast envoyée par un PC est reçue par les 23 autres ports. Cela génère du trafic inutile, et surtout, aucune isolation entre les équipements.</p>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 À retenir — VLAN et domaine de broadcast</div>
+  <div class="retenir-titre">À retenir — VLAN et domaine de broadcast</div>
   <p>Chaque VLAN crée un domaine de broadcast distinct. Un switch manageable avec 3 VLANs, c'est comme si vous aviez <strong>3 switches virtuels indépendants</strong> sur le même matériel physique. Les broadcasts restent confinés à leur VLAN : un broadcast du VLAN Personnel n'atteint jamais le VLAN Clients WiFi.</p>
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 1 — Switch manageable ou non manageable ?</div>
+  <div class="exercice-titre">Exercice 1 — Switch manageable ou non manageable ?</div>
   <label class="qlabel">Q1.1 — Un switch non manageable dispose-t-il d'une adresse IP ? Pourquoi ?</label>
   <textarea class="rep rep-sm" id="ex1-q1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q1.2 — Sur le site de Roussillon, on dispose d'un switch 24 ports. Sans VLAN, si un client de l'hôtel envoie un broadcast, quels équipements le reçoivent ?</label>
@@ -215,7 +215,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <p>Concrètement : sur un switch de 24 ports, on peut décider que les ports 1 à 8 appartiennent au VLAN 21 (Personnel), les ports 9 à 16 au VLAN 22 (Clients WiFi), et les ports 17 à 20 au VLAN 23 (Caméras). Ces trois groupes ne peuvent pas communiquer entre eux directement — ils sont logiquement isolés, même s'ils partagent le même matériel.</p>
 
 <div class="securite-box">
-  <div class="sec-titre">🔒 VLANs et sécurité — pourquoi c'est important pour Provence Évasion</div>
+  <div class="sec-titre">VLANs et sécurité — pourquoi c'est important pour Provence Évasion</div>
   <p>La segmentation par VLAN répond directement aux exigences du cahier des charges d'Axentis :</p>
   <ul>
     <li><strong>Isolation des clients WiFi :</strong> un client de l'hôtel ne peut pas "voir" les postes du personnel ni accéder aux serveurs du siège.</li>
@@ -244,19 +244,19 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <p>Deux VLANs ont un rôle particulier qu'il faut bien comprendre :</p>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 VLAN natif</div>
+  <div class="retenir-titre">VLAN natif</div>
   <p>Le <strong>VLAN natif</strong> est le VLAN utilisé sur un port trunk pour les trames <em>non étiquetées</em> (trames sans tag 802.1Q). Par défaut sur Cisco, c'est le VLAN 1. Les trames de ce VLAN sont transmises sans étiquette sur le trunk, ce qui peut créer des vulnérabilités (VLAN hopping).</p>
   <p><strong>Bonne pratique :</strong> changer le VLAN natif vers un VLAN inutilisé (ex. VLAN 99) pour éviter que des trames non étiquetées se retrouvent accidentellement dans un VLAN sensible.</p>
 </div>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 VLAN de gestion</div>
+  <div class="retenir-titre">VLAN de gestion</div>
   <p>Le <strong>VLAN de gestion</strong> (ou VLAN d'administration) est le VLAN sur lequel on attribue une adresse IP au switch pour l'administrer à distance (via SSH ou Telnet). Dans le projet Provence Évasion, c'est le VLAN <strong>x4</strong> de chaque site. Par exemple, le switch de Roussillon a l'IP <strong>192.168.24.2</strong> (VLAN 24, Administration).</p>
   <p><strong>Important :</strong> si le VLAN de gestion n'est pas correctement configuré, le switch n'est pas joignable depuis le réseau — ce qui rend toute administration à distance impossible.</p>
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 2 — VLANs Provence Évasion</div>
+  <div class="exercice-titre">Exercice 2 — VLANs Provence Évasion</div>
   <label class="qlabel">Q2.1 — Quel est le VID du VLAN Clients WiFi sur le site de Saignon ? Sur le site de Cucuron ?</label>
   <textarea class="rep rep-xs" id="ex2-q1" placeholder="Saignon : … — Cucuron : …"></textarea>
   <label class="qlabel">Q2.2 — Pourquoi les caméras IP doivent-elles être dans un VLAN séparé et non dans le VLAN Personnel ?</label>
@@ -298,7 +298,7 @@ Switch# <span class="cm-val">write memory</span>                               <
 </div>
 
 <div class="attention">
-  <strong>⚠ Erreur fréquente :</strong> Si vous configurez un port en mode Access sur un VLAN qui n'a pas encore été créé sur le switch, Cisco IOS affiche un message d'avertissement. Le port sera en mode suspendu jusqu'à la création du VLAN. Toujours créer les VLANs <em>avant</em> d'affecter les ports.
+  <strong>Erreur fréquente :</strong> Si vous configurez un port en mode Access sur un VLAN qui n'a pas encore été créé sur le switch, Cisco IOS affiche un message d'avertissement. Le port sera en mode suspendu jusqu'à la création du VLAN. Toujours créer les VLANs <em>avant</em> d'affecter les ports.
 </div>
 
 <h2>3.2 Le port Trunk — un câble, tous les VLANs</h2>
@@ -362,7 +362,7 @@ Switch# <span class="cm-val">write memory</span>
 </table>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 3 — Access ou Trunk ?</div>
+  <div class="exercice-titre">Exercice 3 — Access ou Trunk ?</div>
   <label class="qlabel">Q3.1 — Sur le switch de Roussillon, le port Fa0/5 relie une caméra IP. Quel mode de port faut-il configurer ? Dans quel VLAN ?</label>
   <textarea class="rep rep-sm" id="ex3-q1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q3.2 — Le port Gi0/1 du switch de Roussillon relie le routeur. Quel mode faut-il configurer ? Quels VLANs doit-on autoriser sur ce trunk ?</label>
@@ -424,11 +424,11 @@ Switch# <span class="cm-val">show interfaces vlan 24</span>                     
 </div>
 
 <div class="attention">
-  <strong>⚠ Important :</strong> L'interface VLAN d'administration ne sera active (<em>up/up</em>) que si au moins un port physique du switch est configuré dans ce VLAN ET qu'un équipement est connecté à ce port. Sans port actif dans le VLAN 24, l'interface de gestion reste <em>down</em>.
+  <strong>Important :</strong> L'interface VLAN d'administration ne sera active (<em>up/up</em>) que si au moins un port physique du switch est configuré dans ce VLAN ET qu'un équipement est connecté à ce port. Sans port actif dans le VLAN 24, l'interface de gestion reste <em>down</em>.
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 4 — Création de VLANs</div>
+  <div class="exercice-titre">Exercice 4 — Création de VLANs</div>
   <label class="qlabel">Q4.1 — Listez les VLANs à créer sur le switch du site d'Apt (siège). Donnez leur numéro et leur nom.</label>
   <textarea class="rep rep-md" id="ex4-q1" placeholder="VLAN 11 : … — VLAN 12 : … etc."></textarea>
   <label class="qlabel">Q4.2 — Quelle commande permet de vérifier que les VLANs ont bien été créés sur le switch ?</label>
@@ -536,11 +536,11 @@ Switch# <span class="cm-val">show interfaces FastEthernet0/1 switchport</span>  
 </div>
 
 <div class="attention">
-  <strong>⚠ Piège courant :</strong> Si <code>show ip route</code> ne montre pas les routes "Connected" pour vos VLANs, vérifiez que les sous-interfaces sont bien en état <em>up/up</em> (<code>show ip interface brief</code>). Une sous-interface reste <em>down</em> si l'interface physique parente est éteinte (<code>shutdown</code>) ou si le câble trunk n'est pas actif.
+  <strong>Piège courant :</strong> Si <code>show ip route</code> ne montre pas les routes "Connected" pour vos VLANs, vérifiez que les sous-interfaces sont bien en état <em>up/up</em> (<code>show ip interface brief</code>). Une sous-interface reste <em>down</em> si l'interface physique parente est éteinte (<code>shutdown</code>) ou si le câble trunk n'est pas actif.
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 5 — Router-on-a-Stick</div>
+  <div class="exercice-titre">Exercice 5 — Router-on-a-Stick</div>
   <label class="qlabel">Q5.1 — Dans la technique Router-on-a-Stick, combien de câbles physiques relient le switch et le routeur ? Comment plusieurs VLANs peuvent-ils circuler sur ce câble unique ?</label>
   <textarea class="rep rep-sm" id="ex5-q1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q5.2 — Qu'est-ce qu'une sous-interface sur un routeur Cisco ? Donnez la syntaxe de la sous-interface associée au VLAN 23 (Caméras) sur l'interface Gi0/0.</label>
@@ -587,7 +587,7 @@ Switch# <span class="cm-val">show interfaces FastEthernet0/1 switchport</span>  
 </table>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 6 — Application au projet</div>
+  <div class="exercice-titre">Exercice 6 — Application au projet</div>
   <label class="qlabel">Q6.1 — Sur le switch de Roussillon (24 ports), proposez une affectation logique des ports : quels ports Access pour quel VLAN, quel port Trunk ?</label>
   <textarea class="rep rep-md" id="ex6-q1" placeholder="Fa0/1 à Fa0/8 → VLAN … — Fa0/9 à Fa0/16 → VLAN … — …"></textarea>
   <label class="qlabel">Q6.2 — Combien de sous-interfaces faut-il configurer sur le routeur du site d'Apt pour gérer tous ses VLANs ? Listez-les.</label>
@@ -599,7 +599,7 @@ Switch# <span class="cm-val">show interfaces FastEthernet0/1 switchport</span>  
 <hr class="sep">
 
 <!-- ══ SYNTHÈSE ══ -->
-<div class="section-synth-titre">🎯 Synthèse de la séance</div>
+<div class="section-synth-titre">Synthèse de la séance</div>
 
 <div class="conclusion">
   <p>Un switch <input class="inline-field" id="synth-1" placeholder="..."> ne dispose d'aucune interface de configuration, tandis qu'un switch <input class="inline-field" id="synth-2" placeholder="..."> permet de créer des VLANs et de configurer chaque port.</p>
@@ -611,7 +611,7 @@ Switch# <span class="cm-val">show interfaces FastEthernet0/1 switchport</span>  
 
 <!-- AUTO-ÉVALUATION -->
 <div class="autoeval">
-  <div class="autoeval-title">🌟 Auto-évaluation</div>
+  <div class="autoeval-title">Auto-évaluation</div>
   <div class="ae-row ae-header">
     <div>Critère</div>
     <div style="text-align:center">★★★ Maîtrisé</div>
@@ -657,9 +657,9 @@ Switch# <span class="cm-val">show interfaces FastEthernet0/1 switchport</span>  
 <!-- BARRE STICKY -->
 <div class="send-bar">
   <div class="send-info">Vérifiez que tous les champs sont remplis avant de générer le fichier.</div>
-  <button class="btn-send" onclick="genererJSON()">⬇ Télécharger mes réponses (.json)</button>
+  <button class="btn-send" onclick="genererJSON()">Télécharger mes réponses (.json)</button>
 </div>
-<div class="toast" id="toast">✅ Fichier téléchargé avec succès !</div>
+<div class="toast" id="toast">Fichier téléchargé avec succès !</div>
 
 <script>
 document.getElementById('eleve-date').valueAsDate = new Date();
@@ -1052,7 +1052,7 @@ function genererJSON(){
     b.className = 'pe-reprise-btn';
     b.setAttribute('data-pe-reprise', '');
     b.title = 'Recharger un fichier JSON téléchargé lors d\'une séance précédente pour continuer le travail';
-    b.textContent = '⬆ Reprendre mon travail (.json)';
+    b.textContent = 'Reprendre mon travail (.json)';
 
     var inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';

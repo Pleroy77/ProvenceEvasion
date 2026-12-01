@@ -129,11 +129,11 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="content">
 
 <div class="mise-en-situation">
-  <strong>📍 Contexte :</strong> Votre binôme est chargé par Axentis Informatique de construire le plan d'adressage IP complet des sites d'Apt, Saignon et Cucuron. Le site de Roussillon a été traité en S1 et sert de référence. Vous devez appliquer la convention d'adressage définie lors du cours, effectuer tous les calculs CIDR, puis valider votre plan avec le binôme voisin.
+  <strong>Contexte :</strong> Votre binôme est chargé par Axentis Informatique de construire le plan d'adressage IP complet des sites d'Apt, Saignon et Cucuron. Le site de Roussillon a été traité en S1 et sert de référence. Vous devez appliquer la convention d'adressage définie lors du cours, effectuer tous les calculs CIDR, puis valider votre plan avec le binôme voisin.
 </div>
 
 <div class="retenir">
-  <div class="retenir-titre">📐 Rappel — Convention d'adressage Provence Évasion</div>
+  <div class="retenir-titre">Rappel — Convention d'adressage Provence Évasion</div>
   <p>Format : <strong>192.168.SV.0/xx</strong> — S = identifiant site (1=Apt, 2=Roussillon, 3=Saignon, 4=Cucuron) — V = identifiant VLAN (1=Personnel, 2=Clients WiFi, 3=Caméras, 4=Admin, 5=Serveurs, 6=Séminaires)</p>
   <p>Adresses statiques réservées : .1 = passerelle · .2 = switch · .3 à .9 = serveurs · .10+ = DHCP dynamique</p>
 </div>
@@ -144,7 +144,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>1. Échauffement — Révision des calculs CIDR</h1>
 
 <div class="consigne">
-  <strong>📋 Consigne :</strong> Avant de construire le plan d'adressage complet, vérifiez que vous maîtrisez les calculs de base. Complétez le tableau suivant sans aide extérieure, puis comparez avec votre voisin.
+  <strong>Consigne :</strong> Avant de construire le plan d'adressage complet, vérifiez que vous maîtrisez les calculs de base. Complétez le tableau suivant sans aide extérieure, puis comparez avec votre voisin.
 </div>
 
 <p>Pour chaque réseau, calculez tous les paramètres manquants :</p>
@@ -197,7 +197,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>2. Site d'Apt — Siège administratif</h1>
 
 <div class="section-titre-site">
-  <span>🏢 Apt — Siège administratif</span>
+  <span>Apt — Siège administratif</span>
   <span class="site-badge">S = 1 · VLANs : 11, 13, 14, 15</span>
 </div>
 
@@ -211,12 +211,12 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </ul>
 
 <div class="aide-calcul">
-  <div class="aide-titre">💡 Aide au choix du préfixe</div>
+  <div class="aide-titre">Aide au choix du préfixe</div>
   <p>Pour chaque VLAN, choisissez le préfixe le plus petit qui couvre le besoin actuel <strong>avec une marge de 50 %</strong> minimum. Exemple : 15 postes → besoin réel ~23 (×1,5) → /27 (30 hôtes) est trop juste → <strong>/26 (62 hôtes)</strong> est le bon choix.</p>
 </div>
 
 <div class="consigne">
-  <strong>📋 Consigne :</strong> Pour chaque VLAN, déterminez d'abord le préfixe approprié (justifiez), puis calculez tous les paramètres. L'adresse réseau est déduite de la convention (192.168.SV.0).
+  <strong>Consigne :</strong> Pour chaque VLAN, déterminez d'abord le préfixe approprié (justifiez), puis calculez tous les paramètres. L'adresse réseau est déduite de la convention (192.168.SV.0).
 </div>
 
 <h2>2.1 Choix des préfixes — Apt</h2>
@@ -366,7 +366,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>3. Site de Saignon — Domaine de Saignon</h1>
 
 <div class="section-titre-site">
-  <span>🏡 Saignon — Domaine de Saignon</span>
+  <span>Saignon — Domaine de Saignon</span>
   <span class="site-badge">S = 3 · VLANs : 31, 32, 33, 36</span>
 </div>
 
@@ -483,7 +483,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>4. Site de Cucuron — Camping l'Étang</h1>
 
 <div class="section-titre-site">
-  <span>⛺ Cucuron — Camping l'Étang</span>
+  <span>Cucuron — Camping l'Étang</span>
   <span class="site-badge">S = 4 · VLANs : 41, 42, 43</span>
 </div>
 
@@ -577,7 +577,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>5. Validation croisée</h1>
 
 <div class="consigne">
-  <strong>📋 Consigne :</strong> Échangez votre document avec le binôme voisin. Vérifiez leurs calculs en utilisant la méthode apprise en cours. Pour chaque erreur trouvée, notez-la dans la zone ci-dessous avec une explication.
+  <strong>Consigne :</strong> Échangez votre document avec le binôme voisin. Vérifiez leurs calculs en utilisant la méthode apprise en cours. Pour chaque erreur trouvée, notez-la dans la zone ci-dessous avec une explication.
 </div>
 
 <label class="qlabel">Binôme vérifié (nom des deux élèves) :</label>
@@ -592,7 +592,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <hr class="sep">
 
 <!-- ══ SYNTHÈSE ══ -->
-<div class="section-synth-titre">🎯 Bilan de l'atelier 1</div>
+<div class="section-synth-titre">Bilan de l'atelier 1</div>
 
 <div class="conclusion">
   <p>Le site d'Apt dispose de <input class="inline-field" id="synth-1" placeholder="?"> VLANs. Le VLAN qui héberge les serveurs (DNS, NAS, NVR) est le VLAN <input class="inline-field" id="synth-2" placeholder="?"> avec l'adresse réseau <input class="inline-field" id="synth-3" placeholder="192.168.??.0/??">.</p>
@@ -602,7 +602,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <!-- AUTO-ÉVALUATION -->
 <div class="autoeval">
-  <div class="autoeval-title">🌟 Auto-évaluation</div>
+  <div class="autoeval-title">Auto-évaluation</div>
   <div class="ae-row ae-header">
     <div>Critère</div>
     <div style="text-align:center">★★★ Maîtrisé</div>
@@ -645,9 +645,9 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <!-- BARRE STICKY -->
 <div class="send-bar">
   <div class="send-info">Vérifiez que tous les champs sont remplis avant de générer le fichier.</div>
-  <button class="btn-send" onclick="genererJSON()">⬇ Télécharger mes réponses (.json)</button>
+  <button class="btn-send" onclick="genererJSON()">Télécharger mes réponses (.json)</button>
 </div>
-<div class="toast" id="toast">✅ Fichier téléchargé !</div>
+<div class="toast" id="toast">Fichier téléchargé !</div>
 
 <script>
 document.getElementById('eleve-date').valueAsDate = new Date();
@@ -1097,7 +1097,7 @@ function genererJSON() {
     b.className = 'pe-reprise-btn';
     b.setAttribute('data-pe-reprise', '');
     b.title = 'Recharger un fichier JSON téléchargé lors d\'une séance précédente pour continuer le travail';
-    b.textContent = '⬆ Reprendre mon travail (.json)';
+    b.textContent = 'Reprendre mon travail (.json)';
 
     var inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';

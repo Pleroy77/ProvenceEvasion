@@ -132,11 +132,11 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="content">
 
 <div class="mise-en-situation">
-  <strong>📍 Contexte :</strong> Toute l'infrastructure de Provence Évasion est désormais configurée : adressage, VLANs, routage, DNS, partages, ACL, SSH et VPN. Axentis Informatique vous confie aujourd'hui la mission de <strong>technicien validateur</strong> : avant la remise officielle du réseau, vous devez exécuter une campagne de tests <strong>complète et exhaustive</strong> sur les 4 sites et consigner chaque résultat dans le <strong>plan de recette</strong> du projet (vu en cours).
+  <strong>Contexte :</strong> Toute l'infrastructure de Provence Évasion est désormais configurée : adressage, VLANs, routage, DNS, partages, ACL, SSH et VPN. Axentis Informatique vous confie aujourd'hui la mission de <strong>technicien validateur</strong> : avant la remise officielle du réseau, vous devez exécuter une campagne de tests <strong>complète et exhaustive</strong> sur les 4 sites et consigner chaque résultat dans le <strong>plan de recette</strong> du projet (vu en cours).
 </div>
 
 <div class="attention">
-  <strong>⏱ Organisation de la séance (4h) :</strong> Cet atelier est volontairement long et minutieux — c'est le principe même d'une recette professionnelle, qui ne laisse rien au hasard. Ne vous précipitez pas : chaque test doit être réellement exécuté dans Packet Tracer (pas estimé ou recopié d'un autre poste). Si vous terminez une partie en avance, retournez vérifier vos captures et vos observations plutôt que de passer trop vite à la suite. Répartition indicative : Partie 1 (20 min), Partie 2 (1h15), Partie 3 (50 min), Partie 4 (50 min), Partie 5 (45 min).
+  <strong>Organisation de la séance (4h) :</strong> Cet atelier est volontairement long et minutieux — c'est le principe même d'une recette professionnelle, qui ne laisse rien au hasard. Ne vous précipitez pas : chaque test doit être réellement exécuté dans Packet Tracer (pas estimé ou recopié d'un autre poste). Si vous terminez une partie en avance, retournez vérifier vos captures et vos observations plutôt que de passer trop vite à la suite. Répartition indicative : Partie 1 (20 min), Partie 2 (1h15), Partie 3 (50 min), Partie 4 (50 min), Partie 5 (45 min).
 </div>
 
 <hr class="sep">
@@ -145,14 +145,14 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>1. Préparation et vérification de l'état initial</h1>
 
 <div class="consigne">
-  <strong>📋 Consigne :</strong> Ouvrez votre fichier <strong>PE_4sites_S10Atelier2.pkt</strong> (issu de la séance précédente, avec SSH et VPN configurés). Enregistrez-le immédiatement sous <strong>PE_4sites_S11Atelier1_[Nom]_[Prenom].pkt</strong>.
+  <strong>Consigne :</strong> Ouvrez votre fichier <strong>PE_4sites_S10Atelier2.pkt</strong> (issu de la séance précédente, avec SSH et VPN configurés). Enregistrez-le immédiatement sous <strong>PE_4sites_S11Atelier1_[Nom]_[Prenom].pkt</strong>.
 </div>
 
 <div class="pt-step"><span class="pt-num">Étape 1</span> Sur chacun des 4 routeurs (R-Apt, R-Roussillon, R-Saignon, R-Cucuron), exécutez <code>show ip route</code> et <code>show ip interface brief</code>. Vérifiez qu'aucune interface n'est à l'état "administratively down" et que toutes les routes attendues sont présentes.</div>
 <div class="pt-step"><span class="pt-num">Étape 2</span> Sur chaque switch, exécutez <code>show vlan brief</code> et vérifiez la cohérence des ports access/trunk avec votre plan d'adressage des séances précédentes.</div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Bilan de l'état initial</div>
+  <div class="exercice-titre">Bilan de l'état initial</div>
   <label class="qlabel">Q1.1 — Avant de commencer la campagne de tests, listez toute anomalie déjà visible dans les sorties <code>show</code> (interface down, route manquante, VLAN mal assigné). Si tout est conforme, indiquez-le.</label>
   <textarea class="rep rep-md" id="ex1-q1" placeholder="Site / équipement : … — Anomalie observée : … (ou « Aucune anomalie, état initial conforme »)"></textarea>
 </div>
@@ -168,22 +168,22 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <table class="test-table">
   <tr><th>#</th><th>Test</th><th>Commande / cible</th><th>Résultat</th><th>Observation</th></tr>
   <tr><td class="center">T01</td><td class="td-fixe">Apt → Roussillon (liaison WAN directe)</td><td><input type="text" id="t01-cmd" placeholder="ping 10.0.x.x"></td>
-    <td><select id="t01-res"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td>
+    <td><select id="t01-res"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     <td><input type="text" id="t01-obs" placeholder="…"></td></tr>
   <tr><td class="center">T02</td><td class="td-fixe">Apt → Saignon (liaison WAN directe)</td><td><input type="text" id="t02-cmd" placeholder="ping 10.0.x.x"></td>
-    <td><select id="t02-res"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td>
+    <td><select id="t02-res"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     <td><input type="text" id="t02-obs" placeholder="…"></td></tr>
   <tr><td class="center">T03</td><td class="td-fixe">Apt → Cucuron (liaison WAN directe)</td><td><input type="text" id="t03-cmd" placeholder="ping 10.0.x.x"></td>
-    <td><select id="t03-res"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td>
+    <td><select id="t03-res"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     <td><input type="text" id="t03-obs" placeholder="…"></td></tr>
   <tr><td class="center">T04</td><td class="td-fixe">Roussillon → Saignon (via Apt)</td><td><input type="text" id="t04-cmd" placeholder="ping 192.168.x.x"></td>
-    <td><select id="t04-res"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td>
+    <td><select id="t04-res"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     <td><input type="text" id="t04-obs" placeholder="…"></td></tr>
   <tr><td class="center">T05</td><td class="td-fixe">Roussillon → Cucuron (via Apt)</td><td><input type="text" id="t05-cmd" placeholder="ping 192.168.x.x"></td>
-    <td><select id="t05-res"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td>
+    <td><select id="t05-res"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     <td><input type="text" id="t05-obs" placeholder="…"></td></tr>
   <tr><td class="center">T06</td><td class="td-fixe">Saignon → Cucuron (via Apt)</td><td><input type="text" id="t06-cmd" placeholder="ping 192.168.x.x"></td>
-    <td><select id="t06-res"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td>
+    <td><select id="t06-res"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     <td><input type="text" id="t06-obs" placeholder="…"></td></tr>
 </table>
 
@@ -192,27 +192,27 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <table class="test-table">
   <tr><th>#</th><th>Test</th><th>Commande / cible</th><th>Résultat</th><th>Observation</th></tr>
   <tr><td class="center">T07</td><td class="td-fixe">PC Personnel Apt → PC Personnel Roussillon</td><td><input type="text" id="t07-cmd" placeholder="ping 192.168.x.x"></td>
-    <td><select id="t07-res"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td>
+    <td><select id="t07-res"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     <td><input type="text" id="t07-obs" placeholder="…"></td></tr>
   <tr><td class="center">T08</td><td class="td-fixe">PC Personnel Saignon → PC Personnel Cucuron</td><td><input type="text" id="t08-cmd" placeholder="ping 192.168.x.x"></td>
-    <td><select id="t08-res"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td>
+    <td><select id="t08-res"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     <td><input type="text" id="t08-obs" placeholder="…"></td></tr>
   <tr><td class="center">T09</td><td class="td-fixe">Traceroute Roussillon → Cucuron (chemin complet)</td><td><input type="text" id="t09-cmd" placeholder="traceroute 192.168.x.x"></td>
-    <td><select id="t09-res"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td>
+    <td><select id="t09-res"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     <td><input type="text" id="t09-obs" placeholder="Nombre de sauts : …"></td></tr>
   <tr><td class="center">T10</td><td class="td-fixe">Traceroute Apt → Cucuron (comparaison nombre de sauts)</td><td><input type="text" id="t10-cmd" placeholder="traceroute 192.168.x.x"></td>
-    <td><select id="t10-res"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td>
+    <td><select id="t10-res"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     <td><input type="text" id="t10-obs" placeholder="Nombre de sauts : …"></td></tr>
   <tr><td class="center">T11</td><td class="td-fixe">Connexion SSH PC-Admin-1 → R-Saignon</td><td><input type="text" id="t11-cmd" placeholder="ssh -l admin 192.168.34.1"></td>
-    <td><select id="t11-res"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td>
+    <td><select id="t11-res"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     <td><input type="text" id="t11-obs" placeholder="…"></td></tr>
   <tr><td class="center">T12</td><td class="td-fixe">Tunnel VPN IPsec Apt ↔ Roussillon actif</td><td><input type="text" id="t12-cmd" placeholder="show crypto isakmp sa"></td>
-    <td><select id="t12-res"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td>
+    <td><select id="t12-res"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     <td><input type="text" id="t12-obs" placeholder="État SA : …"></td></tr>
 </table>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 Exercice 2.1 — Analyse des tests de connectivité</div>
+  <div class="exercice-titre">Exercice 2.1 — Analyse des tests de connectivité</div>
   <label class="qlabel">Q2.1 — Si le test T05 (Roussillon → Cucuron) échoue alors que T01 et T03 sont conformes, quelle est la première hypothèse à vérifier, et sur quel routeur ?</label>
   <textarea class="rep rep-sm" id="ex2-q1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q2.2 — Comparez le nombre de sauts obtenu en T09 (Roussillon → Cucuron) et en T10 (Apt → Cucuron). Le résultat est-il cohérent avec une topologie en étoile centrée sur Apt ? Justifiez.</label>
@@ -224,14 +224,14 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="pt-step"><span class="pt-num">Étape 4</span> Lancez un ping de PC-Personnel-Roussillon vers PC-Personnel-Cucuron, et suivez pas à pas la progression du paquet (bouton "Capture/Forward").</div>
 
 <div class="exercice">
-  <div class="exercice-titre">🔍 Exercice 2.2 — Observation détaillée du chemin</div>
+  <div class="exercice-titre">Exercice 2.2 — Observation détaillée du chemin</div>
   <label class="qlabel">Q2.3 — Listez dans l'ordre tous les équipements (PC, routeurs) traversés par le paquet ICMP entre Roussillon et Cucuron :</label>
   <textarea class="rep rep-sm" id="ex2-q3" placeholder="1. PC-Personnel-Roussillon (source)&#10;2. …"></textarea>
   <label class="qlabel">Q2.4 — Cliquez sur l'enveloppe du paquet lorsqu'il circule sur la liaison Apt ↔ Roussillon (protégée par le tunnel VPN). Que pouvez-vous observer concernant son contenu, comparé à un paquet circulant sur la liaison Apt ↔ Cucuron (non protégée) ?</label>
   <textarea class="rep rep-md" id="ex2-q4" placeholder="Votre réponse…"></textarea>
   <div class="upload-zone" onclick="document.getElementById('img-1').click()">
     <input type="file" id="img-1" accept="image/*" onchange="compresserImage(this.files[0],'prev-1','hint-1',d=>imgData['img1']=d)" style="display:none;">
-    <div class="upload-text">📎 Capture : mode Simulation montrant le chemin du paquet Roussillon → Cucuron</div>
+    <div class="upload-text">Capture : mode Simulation montrant le chemin du paquet Roussillon → Cucuron</div>
     <div class="upload-hint" id="hint-1">Formats : JPG, PNG – compression automatique</div>
     <img id="prev-1" style="display:none; max-width:100%; margin-top:10px">
   </div>
@@ -247,33 +247,33 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <table class="test-table">
   <tr><th>#</th><th>Test</th><th>Commande / méthode</th><th>Résultat</th><th>Observation</th></tr>
   <tr><td class="center">T13</td><td class="td-fixe">Résolution DNS interne depuis un PC d'Apt</td><td><input type="text" id="t13-cmd" placeholder="ping serveur-fichiers.provence-evasion.local"></td>
-    <td><select id="t13-res"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td>
+    <td><select id="t13-res"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     <td><input type="text" id="t13-obs" placeholder="…"></td></tr>
   <tr><td class="center">T14</td><td class="td-fixe">Résolution DNS depuis un PC de Roussillon</td><td><input type="text" id="t14-cmd" placeholder="ping serveur-fichiers.provence-evasion.local"></td>
-    <td><select id="t14-res"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td>
+    <td><select id="t14-res"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     <td><input type="text" id="t14-obs" placeholder="…"></td></tr>
   <tr><td class="center">T15</td><td class="td-fixe">Résolution DNS depuis un PC de Saignon</td><td><input type="text" id="t15-cmd" placeholder="ping serveur-fichiers.provence-evasion.local"></td>
-    <td><select id="t15-res"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td>
+    <td><select id="t15-res"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     <td><input type="text" id="t15-obs" placeholder="…"></td></tr>
   <tr><td class="center">T16</td><td class="td-fixe">Résolution DNS depuis un PC de Cucuron</td><td><input type="text" id="t16-cmd" placeholder="ping serveur-fichiers.provence-evasion.local"></td>
-    <td><select id="t16-res"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td>
+    <td><select id="t16-res"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     <td><input type="text" id="t16-obs" placeholder="…"></td></tr>
   <tr><td class="center">T17</td><td class="td-fixe">Accès au partage réseau (VLAN Personnel) depuis Apt</td><td><input type="text" id="t17-cmd" placeholder="Accès au dossier partagé…"></td>
-    <td><select id="t17-res"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td>
+    <td><select id="t17-res"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     <td><input type="text" id="t17-obs" placeholder="…"></td></tr>
   <tr><td class="center">T18</td><td class="td-fixe">Accès au partage réseau depuis Roussillon (inter-site)</td><td><input type="text" id="t18-cmd" placeholder="Accès au dossier partagé…"></td>
-    <td><select id="t18-res"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td>
+    <td><select id="t18-res"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     <td><input type="text" id="t18-obs" placeholder="…"></td></tr>
   <tr><td class="center">T19</td><td class="td-fixe">Accès au partage réseau depuis Saignon (inter-site)</td><td><input type="text" id="t19-cmd" placeholder="Accès au dossier partagé…"></td>
-    <td><select id="t19-res"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td>
+    <td><select id="t19-res"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     <td><input type="text" id="t19-obs" placeholder="…"></td></tr>
   <tr><td class="center">T20</td><td class="td-fixe">Accès au partage réseau depuis Cucuron (inter-site)</td><td><input type="text" id="t20-cmd" placeholder="Accès au dossier partagé…"></td>
-    <td><select id="t20-res"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td>
+    <td><select id="t20-res"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     <td><input type="text" id="t20-obs" placeholder="…"></td></tr>
 </table>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 Exercice 3 — Tester les services sur les 4 sites</div>
+  <div class="exercice-titre">Exercice 3 — Tester les services sur les 4 sites</div>
   <label class="qlabel">Q3.1 — Si T13 (Apt) est conforme mais que T15 (Saignon) échoue, le serveur DNS est-il forcément en cause ? Listez deux autres causes possibles, propres au site de Saignon.</label>
   <textarea class="rep rep-md" id="ex3-q1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q3.2 — Quel lien faites-vous entre les résultats des tests T13-T16 (DNS) et T17-T20 (partages) ? Un échec de résolution DNS peut-il expliquer un échec d'accès au partage, même si le partage lui-même fonctionne ?</label>
@@ -291,29 +291,29 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <tr><th>#</th><th>Test</th><th>Résultat attendu</th><th>Résultat obtenu</th><th>Statut</th></tr>
   <tr><td class="center">T21</td><td class="td-fixe">Ping VLAN WiFi clients → VLAN Serveurs (Apt)</td><td class="td-fixe">Échec (ACL deny)</td>
     <td><select id="t21-res"><option value="">—</option><option>Échec (timeout)</option><option>Succès</option></select></td>
-    <td><select id="t21-stat"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td></tr>
+    <td><select id="t21-stat"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td></tr>
   <tr><td class="center">T22</td><td class="td-fixe">Ping VLAN WiFi clients → VLAN Serveurs (Roussillon)</td><td class="td-fixe">Échec (ACL deny)</td>
     <td><select id="t22-res"><option value="">—</option><option>Échec (timeout)</option><option>Succès</option></select></td>
-    <td><select id="t22-stat"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td></tr>
+    <td><select id="t22-stat"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td></tr>
   <tr><td class="center">T23</td><td class="td-fixe">Ping VLAN Caméras IP → tout autre VLAN (Apt)</td><td class="td-fixe">Échec (isolation totale)</td>
     <td><select id="t23-res"><option value="">—</option><option>Échec (timeout)</option><option>Succès</option></select></td>
-    <td><select id="t23-stat"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td></tr>
+    <td><select id="t23-stat"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td></tr>
   <tr><td class="center">T24</td><td class="td-fixe">Ping VLAN Caméras IP → tout autre VLAN (Saignon)</td><td class="td-fixe">Échec (isolation totale)</td>
     <td><select id="t24-res"><option value="">—</option><option>Échec (timeout)</option><option>Succès</option></select></td>
-    <td><select id="t24-stat"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td></tr>
+    <td><select id="t24-stat"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td></tr>
   <tr><td class="center">T25</td><td class="td-fixe">Connexion Telnet (testée sur 3 équipements différents)</td><td class="td-fixe">Refusée sur les 3</td>
     <td><input type="text" id="t25-res" placeholder="…/3 refusées"></td>
-    <td><select id="t25-stat"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td></tr>
+    <td><select id="t25-stat"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td></tr>
   <tr><td class="center">T26</td><td class="td-fixe">Connexion SSH vers les 8 routeurs/switches</td><td class="td-fixe">Acceptée sur les 8 équipements</td>
     <td><input type="text" id="t26-res" placeholder="…/8 réussies"></td>
-    <td><select id="t26-stat"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td></tr>
+    <td><select id="t26-stat"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td></tr>
   <tr><td class="center">T27</td><td class="td-fixe">Trafic LAN Apt ↔ LAN Roussillon chiffré (tunnel VPN)</td><td class="td-fixe">Chiffré, visible dans show crypto ipsec sa</td>
     <td><select id="t27-res"><option value="">—</option><option>Chiffré</option><option>Non chiffré</option></select></td>
-    <td><select id="t27-stat"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td></tr>
+    <td><select id="t27-stat"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td></tr>
 </table>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 4 — Comprendre les résultats de sécurité</div>
+  <div class="exercice-titre">Exercice 4 — Comprendre les résultats de sécurité</div>
   <label class="qlabel">Q4.1 — Pour le test T21, expliquez pourquoi un <strong>échec du ping</strong> constitue ici un résultat <strong>conforme</strong> (faites le lien avec la notion vue en cours).</label>
   <textarea class="rep rep-sm" id="ex4-q1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q4.2 — Si T21 est conforme (échec) mais que T22 obtient un succès (ping qui passe), que pouvez-vous en déduire sur la configuration de Roussillon comparée à celle d'Apt ?</label>
@@ -328,7 +328,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>5. Ébauche du plan de recette</h1>
 
 <div class="securite-box">
-  <div class="sec-titre">📄 Vers la Section 12 du dossier de déploiement</div>
+  <div class="sec-titre">Vers la Section 12 du dossier de déploiement</div>
   <p>Reportez ici la synthèse de vos 27 tests. Cette ébauche sera reprise, corrigée si nécessaire et <strong>signée</strong> à l'issue de l'Atelier 2.</p>
 </div>
 
@@ -349,21 +349,21 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </table>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 Exercice 5 — Préparer l'Atelier 2</div>
+  <div class="exercice-titre">Exercice 5 — Préparer l'Atelier 2</div>
   <label class="qlabel">Q5.1 — Listez ici les numéros de tests non conformes que vous devrez diagnostiquer et corriger en Atelier 2 (s'il n'y en a aucun, indiquez-le) :</label>
   <textarea class="rep rep-sm" id="ex5-q1" placeholder="Tests non conformes : … — ou « Aucun test non conforme à ce stade »"></textarea>
   <label class="qlabel">Q5.2 — D'après vos 27 résultats, quelle partie de l'infrastructure (connectivité, services ou sécurité) vous semble la plus fragile à ce stade du projet ? Justifiez avec au moins un numéro de test.</label>
   <textarea class="rep rep-md" id="ex5-q2" placeholder="Votre réponse…"></textarea>
   <div class="upload-zone" onclick="document.getElementById('img-2').click()">
     <input type="file" id="img-2" accept="image/*" onchange="compresserImage(this.files[0],'prev-2','hint-2',d=>imgData['img2']=d)" style="display:none;">
-    <div class="upload-text">📎 Capture : vue d'ensemble de la topologie des 4 sites en fin d'atelier</div>
+    <div class="upload-text">Capture : vue d'ensemble de la topologie des 4 sites en fin d'atelier</div>
     <div class="upload-hint" id="hint-2">Formats : JPG, PNG – compression automatique</div>
     <img id="prev-2" style="display:none; max-width:100%; margin-top:10px">
   </div>
 </div>
 
 <!-- ══ SYNTHÈSE ══ -->
-<div class="section-synth-titre">🎯 Synthèse de l'Atelier 1</div>
+<div class="section-synth-titre">Synthèse de l'Atelier 1</div>
 
 <div class="conclusion">
   <p>Sur les 27 tests effectués, <input class="inline-field" id="synth-1" style="width:60px" placeholder="…"> sont conformes et <input class="inline-field" id="synth-2" style="width:60px" placeholder="…"> sont non conformes.</p>
@@ -373,7 +373,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <!-- AUTO-ÉVALUATION -->
 <div class="autoeval">
-  <div class="autoeval-title">🌟 Auto-évaluation</div>
+  <div class="autoeval-title">Auto-évaluation</div>
   <div class="ae-row ae-header">
     <div>Critère</div>
     <div style="text-align:center">★★★ Maîtrisé</div>
@@ -417,9 +417,9 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <!-- BARRE STICKY -->
 <div class="send-bar">
   <div class="send-info">Vérifiez que tous les champs et captures sont complétés avant de générer le fichier.</div>
-  <button class="btn-send" onclick="genererJSON()">⬇ Télécharger mes réponses (.json)</button>
+  <button class="btn-send" onclick="genererJSON()">Télécharger mes réponses (.json)</button>
 </div>
-<div class="toast" id="toast">✅ Fichier téléchargé avec succès !</div>
+<div class="toast" id="toast">Fichier téléchargé avec succès !</div>
 
 <script>
 document.getElementById('eleve-date').valueAsDate = new Date();
@@ -877,7 +877,7 @@ function genererJSON(){
     b.className = 'pe-reprise-btn';
     b.setAttribute('data-pe-reprise', '');
     b.title = 'Recharger un fichier JSON téléchargé lors d\'une séance précédente pour continuer le travail';
-    b.textContent = '⬆ Reprendre mon travail (.json)';
+    b.textContent = 'Reprendre mon travail (.json)';
 
     var inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';

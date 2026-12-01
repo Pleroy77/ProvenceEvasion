@@ -114,7 +114,7 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 <div class="content">
 
 <div class="chrono">
-  <div class="chrono-t">⏱ Gestion du temps — 4 heures</div>
+  <div class="chrono-t">Gestion du temps — 4 heures</div>
   Partie 1 Analyse &amp; préparation : 35 min &nbsp;·&nbsp; Partie 2 Configuration des 3 ACL : 1h15 &nbsp;·&nbsp; Partie 3 Plan de recette 20 tests : 45 min &nbsp;·&nbsp; Partie 4 Débogage 6 scénarios : 1h &nbsp;·&nbsp; Partie 5 Vérifications &amp; dossier : 25 min
 </div>
 
@@ -122,13 +122,13 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 <h1>1. Analyse préalable et préparation</h1>
 
 <div class="mes">
-  <strong>📍 Mise en situation :</strong> Vous êtes technicien chez Axentis Informatique. Les services réseau du site de Roussillon sont opérationnels depuis la S8. Laurent Ferracci (PDG) vous contacte : <em>« Un client connecté au WiFi de l'hôtel a pingé notre serveur de fichiers depuis son téléphone. C'est inacceptable. »</em> Votre mission : déployer une politique de sécurité complète par ACL sur le routeur de Roussillon, sans couper les flux légitimes. Vous avez 4 heures.
+  <strong>Mise en situation :</strong> Vous êtes technicien chez Axentis Informatique. Les services réseau du site de Roussillon sont opérationnels depuis la S8. Laurent Ferracci (PDG) vous contacte : <em>« Un client connecté au WiFi de l'hôtel a pingé notre serveur de fichiers depuis son téléphone. C'est inacceptable. »</em> Votre mission : déployer une politique de sécurité complète par ACL sur le routeur de Roussillon, sans couper les flux légitimes. Vous avez 4 heures.
 </div>
 
 <h2>1.1 Plan d'adressage — Site Roussillon + serveurs Apt</h2>
 
 <table class="data-table">
-  <tr><th>VLAN</th><th>Nom</th><th>Réseau</th><th>Passerelle (sous-if)</th><th>Wildcard mask ▶ à calculer</th></tr>
+  <tr><th>VLAN</th><th>Nom</th><th>Réseau</th><th>Passerelle (sous-if)</th><th>Wildcard mask à calculer</th></tr>
   <tr><td class="c">21</td><td>Personnel</td><td class="c">172.16.21.0/24</td><td class="c">G0/0.21 — 172.16.21.1</td>
     <td><input type="text" id="wc21" class="ifield" placeholder="0.0.0.?"></td></tr>
   <tr><td class="c">22</td><td>Direction</td><td class="c">172.16.22.0/24</td><td class="c">G0/0.22 — 172.16.22.1</td>
@@ -189,7 +189,7 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 </table>
 
 <div class="ex">
-  <div class="ex-t">📝 Bilan d'analyse préalable</div>
+  <div class="ex-t">Bilan d'analyse préalable</div>
   <label class="q">Q1.1 — Combien d'ACL allez-vous créer ? Donnez le nom, le rôle et l'interface d'application de chacune :</label>
   <textarea class="rep rep-md" id="q11" placeholder="ACL 1 : WIFI-RESTRICTION → bloque … → appliquée sur G0/0.24 sens IN&#10;ACL 2 : CAMERAS-ISOLATION → …&#10;ACL 3 : PERSONNEL-RESTRICTIONS → …&#10;&#10;Nombre total de règles prévues : …"></textarea>
   <label class="q">Q1.2 — Pourquoi applique-t-on les ACL étendues en IN (entrant) plutôt qu'en OUT (sortant) sur les sous-interfaces ? Illustrez avec un paquet WiFi vers les serveurs :</label>
@@ -202,7 +202,7 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 <!-- ═══════════════════════════════════════════════════════════════ -->
 <h1>2. Configuration des ACL dans Packet Tracer</h1>
 
-<div class="mes"><strong>📁 Fichier :</strong> Reprenez <code>Roussillon_S8.pkt</code>. Avant toute ACL, vérifiez que les 5 pings de référence ci-dessous réussissent tous. Si l'un échoue, corrigez la topologie avant de continuer.</div>
+<div class="mes"><strong>Fichier :</strong> Reprenez <code>Roussillon_S8.pkt</code>. Avant toute ACL, vérifiez que les 5 pings de référence ci-dessous réussissent tous. Si l'un échoue, corrigez la topologie avant de continuer.</div>
 
 <h2>2.0 État initial — pings de référence</h2>
 <table class="tt">
@@ -214,17 +214,17 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
   <tr><td>P0-5</td><td>PC-Perso</td><td>172.16.10.10 (DNS)</td><td><input type="text" id="p05" placeholder="…"></td><td class="ok" style="text-align:center">Succès</td></tr>
 </table>
 <div class="ex">
-  <div class="ex-t">📝 Table de routage initiale</div>
+  <div class="ex-t">Table de routage initiale</div>
   <label class="q">Copiez le résultat de <code>show ip route</code> sur ROUTEUR-ROUSSILLON :</label>
   <textarea class="rep rep-lg" id="route-init" placeholder="S    172.16.10.0/24 [1/0] via …&#10;C    172.16.21.0/24 is directly connected, G0/0.21&#10;…"></textarea>
 </div>
 
 <h2>2.1 ACL n°1 — WIFI-RESTRICTION</h2>
 
-<div class="chrono"><div class="chrono-t">⏱ ~25 min</div>Calcul + rédaction papier (8 min) · saisie CLI (8 min) · vérifications + tests (9 min)</div>
+<div class="chrono"><div class="chrono-t">~25 min</div>Calcul + rédaction papier (8 min) · saisie CLI (8 min) · vérifications + tests (9 min)</div>
 
 <div class="ex">
-  <div class="ex-t">📝 Rédaction sur papier avant saisie</div>
+  <div class="ex-t">Rédaction sur papier avant saisie</div>
   <label class="q">Rédigez les règles complètes de WIFI-RESTRICTION avec la syntaxe Cisco exacte (wildcards calculés en 1.1) :</label>
   <textarea class="rep rep-lg" id="wifi-papier" placeholder="ip access-list extended WIFI-RESTRICTION&#10; deny ip 172.16.24.0 ___.___.___.___  172.16.10.0 ___.___.___.___ &#10; permit ip 172.16.24.0 ___.___.___.___  any&#10;&#10;Explication de l'ordre : la règle deny est placée avant car …"></textarea>
   <label class="q">Q2.1 — Pourquoi une ACL standard (1-99) ne suffit pas ici ? Quelle information ne peut-elle pas filtrer ?</label>
@@ -243,7 +243,7 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 <span class="p">Router#</span> show ip interface GigabitEthernet0/0.24 | include access</div>
 
 <div class="ex">
-  <div class="ex-t">📝 Saisie et sorties CLI</div>
+  <div class="ex-t">Saisie et sorties CLI</div>
   <label class="q">Commandes exactes saisies (avec prompts) :</label>
   <textarea class="rep rep-xl" id="wifi-saisie" placeholder="Router(config)# ip access-list extended WIFI-RESTRICTION&#10; deny ip …&#10;…"></textarea>
   <label class="q">Résultat de <code>show access-lists WIFI-RESTRICTION</code> :</label>
@@ -253,11 +253,11 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 </div>
 
 <h2>2.2 ACL n°2 — CAMERAS-ISOLATION</h2>
-<div class="chrono"><div class="chrono-t">⏱ ~20 min</div></div>
+<div class="chrono"><div class="chrono-t">~20 min</div></div>
 <p>Objectif : les caméras (VLAN 23) ne peuvent joindre <strong>que</strong> le serveur VMS 172.16.10.20 sur TCP 8080. Tout autre trafic est bloqué, y compris le ping.</p>
 
 <div class="ex">
-  <div class="ex-t">📝 Rédaction + saisie CAMERAS-ISOLATION</div>
+  <div class="ex-t">Rédaction + saisie CAMERAS-ISOLATION</div>
   <label class="q">Rédigez les règles (attention au piège de l'ordre : permit spécifique AVANT deny général) :</label>
   <textarea class="rep rep-lg" id="cam-papier" placeholder="ip access-list extended CAMERAS-ISOLATION&#10; permit tcp 172.16.23.0 ___.___.___.___ host 172.16.10.20 eq 8080&#10; deny ip 172.16.23.0 ___.___.___.___ any&#10;&#10;Pourquoi permit en premier : …"></textarea>
   <label class="q">Q2.2 — Si une caméra utilise aussi le ping ICMP pour tester la connexion au VMS avant d'envoyer le flux, sera-t-elle bloquée par cette ACL ? Justifiez et, si nécessaire, ajoutez la règle manquante :</label>
@@ -267,11 +267,11 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 </div>
 
 <h2>2.3 ACL n°3 — PERSONNEL-RESTRICTIONS</h2>
-<div class="chrono"><div class="chrono-t">⏱ ~20 min</div></div>
+<div class="chrono"><div class="chrono-t">~20 min</div></div>
 <p>Objectif : le personnel (VLAN 21) peut utiliser SMB (TCP 445) et DNS (UDP 53) vers Apt, mais <strong>pas</strong> SSH (TCP 22) ni HTTP (TCP 80) vers les équipements réseau. Tout autre trafic est autorisé.</p>
 
 <div class="ex">
-  <div class="ex-t">📝 Rédaction + saisie PERSONNEL-RESTRICTIONS</div>
+  <div class="ex-t">Rédaction + saisie PERSONNEL-RESTRICTIONS</div>
   <label class="q">Rédigez les règles dans l'ordre optimal. Justifiez pourquoi les deny sont placés avant le permit général :</label>
   <textarea class="rep rep-xl" id="perso-papier" placeholder="ip access-list extended PERSONNEL-RESTRICTIONS&#10; deny tcp 172.16.21.0 0.0.0.255 any eq 22      ! bloquer SSH&#10; deny tcp 172.16.21.0 0.0.0.255 any eq 80      ! bloquer HTTP admin&#10; permit tcp 172.16.21.0 0.0.0.255 172.16.10.0 0.0.0.255 eq 445  ! SMB&#10; permit udp 172.16.21.0 0.0.0.255 host 172.16.10.10 eq 53       ! DNS&#10; permit ip 172.16.21.0 0.0.0.255 any           ! reste&#10;&#10;Justification de l'ordre :&#10;…"></textarea>
   <label class="q">Q2.3 — La règle finale <code>permit ip 172.16.21.0 0.0.0.255 any</code> autorise-t-elle aussi le trafic vers d'autres sites (Saignon, Cucuron via le WAN) ? Expliquez pourquoi c'est correct ou non dans ce contexte :</label>
@@ -284,7 +284,7 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 <!-- ═══════════════════════════════════════════════════════════════ -->
 <h1>3. Plan de recette — 20 tests</h1>
 
-<div class="mes"><strong>🎯 Objectif :</strong> Valider que les 3 ACL fonctionnent correctement, ensemble et sans interférence. Effectuez chaque test dans Packet Tracer et notez le résultat réel. Un résultat différent de l'attendu = non-conformité à corriger.</div>
+<div class="mes"><strong>Objectif :</strong> Valider que les 3 ACL fonctionnent correctement, ensemble et sans interférence. Effectuez chaque test dans Packet Tracer et notez le résultat réel. Un résultat différent de l'attendu = non-conformité à corriger.</div>
 
 <table class="tt">
   <tr><th>N°</th><th>Source</th><th>Destination / Proto</th><th>Attendu</th><th>Résultat PT</th><th>✓/✗</th><th>ACL déclenchée</th></tr>
@@ -311,7 +311,7 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 </table>
 
 <div class="ex">
-  <div class="ex-t">📝 Analyse post-recette</div>
+  <div class="ex-t">Analyse post-recette</div>
   <label class="q">Taux de conformité : __ / 20. Pour chaque test non conforme, identifiez la cause et la correction apportée :</label>
   <textarea class="rep rep-xl" id="recette-bilan" placeholder="Conformes : __ / 20&#10;&#10;Non-conformités :&#10;R__ — Symptôme : … — Cause : … — Correction : …&#10;R__ — …&#10;&#10;Après correction, résultat final : __ / 20"></textarea>
   <label class="q">Résultat de <code>show access-lists</code> (les 3 ACL avec compteurs de matches) :</label>
@@ -324,11 +324,11 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 <!-- ═══════════════════════════════════════════════════════════════ -->
 <h1>4. Débogage — 6 scénarios de configuration incorrecte</h1>
 
-<div class="mes"><strong>🎯 Objectif :</strong> Pour chaque scénario, analysez d'abord sur papier ce qui se passe, puis saisissez la configuration dans Packet Tracer, observez les symptômes, corrigez et vérifiez. Chaque scénario est indépendant et se fait sur une topologie simple (1 routeur, 2 VLANs).</div>
+<div class="mes"><strong>Objectif :</strong> Pour chaque scénario, analysez d'abord sur papier ce qui se passe, puis saisissez la configuration dans Packet Tracer, observez les symptômes, corrigez et vérifiez. Chaque scénario est indépendant et se fait sur une topologie simple (1 routeur, 2 VLANs).</div>
 
 <h2>4.1 Scénario D1 — Le permit any any en tête d'ACL</h2>
 <div class="dbg">
-  <div class="dbg-t">🐛 ACL-D1 — Configuration à analyser</div>
+  <div class="dbg-t">ACL-D1 — Configuration à analyser</div>
 <pre style="font-size:12px;background:none;border:none;padding:0;margin:0;">ip access-list extended ACL-D1
  permit ip any any
  deny ip 172.16.24.0 0.0.0.255 172.16.10.0 0.0.0.255
@@ -337,7 +337,7 @@ interface GigabitEthernet0/0.24
  ip access-group ACL-D1 in</pre>
 </div>
 <div class="ex">
-  <div class="ex-t">📝 Analyse D1</div>
+  <div class="ex-t">Analyse D1</div>
   <label class="q">D1.1 — Tracez le chemin de décision pour un paquet WiFi (172.16.24.5) vers le serveur (172.16.10.50) :</label>
   <textarea class="rep rep-md" id="d1-trace" placeholder="Règle 1 : permit ip any any → le paquet 172.16.24.5 → 172.16.10.50 correspond-il ? OUI car …&#10;Action prise : PERMIT → paquet transmis&#10;Règles 2 et 3 : …&#10;Résultat : le WiFi accède aux serveurs malgré l'intention de blocage car …"></textarea>
   <label class="q">D1.2 — Réécrivez l'ACL corrigée, saisissez dans PT et vérifiez avec show access-lists :</label>
@@ -346,13 +346,13 @@ interface GigabitEthernet0/0.24
 
 <h2>4.2 Scénario D2 — Wildcard incorrect (masque de sous-réseau inversé)</h2>
 <div class="dbg">
-  <div class="dbg-t">🐛 ACL-D2 — Wildcard erroné</div>
+  <div class="dbg-t">ACL-D2 — Wildcard erroné</div>
 <pre style="font-size:12px;background:none;border:none;padding:0;margin:0;">ip access-list extended ACL-D2
  deny ip 172.16.24.0 255.255.255.0 172.16.10.0 0.0.0.255
  permit ip any any</pre>
 </div>
 <div class="ex">
-  <div class="ex-t">📝 Analyse D2</div>
+  <div class="ex-t">Analyse D2</div>
   <label class="q">D2.1 — Identifiez précisément l'erreur. Que signifie le wildcard 255.255.255.0 pour Cisco IOS ? Quels hôtes cette règle deny correspond-elle réellement ?</label>
   <textarea class="rep rep-md" id="d2-erreur" placeholder="L'erreur est sur le wildcard source : 255.255.255.0 est un masque de sous-réseau standard, mais en wildcard Cisco signifie …&#10;Bit à 1 dans le wildcard = bit … (ignoré/à vérifier)&#10;Donc 172.16.24.0 / wildcard 255.255.255.0 correspond aux adresses : …&#10;Conséquence : seule l'adresse … est bloquée au lieu de tout le réseau WiFi"></textarea>
   <label class="q">D2.2 — Correction + test PT :</label>
@@ -361,7 +361,7 @@ interface GigabitEthernet0/0.24
 
 <h2>4.3 Scénario D3 — ACL appliquée en OUT au lieu de IN</h2>
 <div class="dbg">
-  <div class="dbg-t">🐛 ACL-D3 — Sens d'application incorrect</div>
+  <div class="dbg-t">ACL-D3 — Sens d'application incorrect</div>
 <pre style="font-size:12px;background:none;border:none;padding:0;margin:0;">ip access-list extended ACL-D3
  deny ip 172.16.24.0 0.0.0.255 172.16.10.0 0.0.0.255
  permit ip any any
@@ -369,7 +369,7 @@ interface GigabitEthernet0/0.24
  ip access-group ACL-D3 out    ← OUT au lieu de IN</pre>
 </div>
 <div class="ex">
-  <div class="ex-t">📝 Analyse D3</div>
+  <div class="ex-t">Analyse D3</div>
   <label class="q">D3.1 — Dessinez mentalement le trajet d'un paquet WiFi → serveur. Pourquoi le OUT sur G0/0.24 ne l'intercepte-t-il pas ?</label>
   <textarea class="rep rep-md" id="d3-analyse" placeholder="Le paquet WiFi entre dans le routeur par G0/0.24 (sens entrant = IN)&#10;Une ACL OUT sur G0/0.24 filtre les paquets qui SORTENT par cette interface, c'est-à-dire …&#10;Le paquet WiFi → serveur ne sort jamais par G0/0.24 car il sort par … vers les serveurs&#10;Conclusion : l'ACL D3 ne bloque jamais le WiFi vers les serveurs car …"></textarea>
   <label class="q">D3.2 — Correction (commandes de suppression de l'application OUT et ajout de IN) + test :</label>
@@ -378,7 +378,7 @@ interface GigabitEthernet0/0.24
 
 <h2>4.4 Scénario D4 — Règle deny trop large qui bloque les flux légitimes</h2>
 <div class="dbg">
-  <div class="dbg-t">🐛 ACL-D4 — Blocage collatéral inattendu</div>
+  <div class="dbg-t">ACL-D4 — Blocage collatéral inattendu</div>
 <pre style="font-size:12px;background:none;border:none;padding:0;margin:0;">ip access-list extended ACL-D4
  deny ip 172.16.23.0 0.0.0.255 172.16.10.0 0.0.0.255
  permit tcp 172.16.23.0 0.0.0.255 host 172.16.10.20 eq 8080
@@ -387,7 +387,7 @@ interface GigabitEthernet0/0.23
  ip access-group ACL-D4 in</pre>
 </div>
 <div class="ex">
-  <div class="ex-t">📝 Analyse D4</div>
+  <div class="ex-t">Analyse D4</div>
   <label class="q">D4.1 — Les caméras tentent d'envoyer leur flux vidéo (TCP 8080) vers 172.16.10.20. Ce flux passe-t-il ? Tracez le chemin de décision :</label>
   <textarea class="rep rep-md" id="d4-trace" placeholder="Paquet caméra 172.16.23.x → 172.16.10.20 TCP 8080 :&#10;Règle 1 : deny ip 172.16.23.0 0.0.0.255 172.16.10.0 0.0.0.255 → correspond ? OUI/NON car …&#10;Si oui → action : DENY → le paquet est …&#10;Règle 2 : permit tcp … eq 8080 → jamais évaluée car …&#10;Résultat : le flux VMS est bloqué bien que la règle permit existe, parce que …"></textarea>
   <label class="q">D4.2 — Principe déduit : que faut-il toujours respecter dans l'ordre des règles d'une ACL Cisco ? Réécrivez l'ACL dans l'ordre correct :</label>
@@ -396,7 +396,7 @@ interface GigabitEthernet0/0.23
 
 <h2>4.5 Scénario D5 — Oubli du permit final : deny all implicite bloque tout</h2>
 <div class="dbg">
-  <div class="dbg-t">🐛 ACL-D5 — La règle implicite qui coupe le réseau</div>
+  <div class="dbg-t">ACL-D5 — La règle implicite qui coupe le réseau</div>
 <pre style="font-size:12px;background:none;border:none;padding:0;margin:0;">ip access-list extended ACL-D5
  deny tcp 172.16.21.0 0.0.0.255 any eq 22
  deny tcp 172.16.21.0 0.0.0.255 any eq 80
@@ -407,7 +407,7 @@ interface GigabitEthernet0/0.21
  ip access-group ACL-D5 in</pre>
 </div>
 <div class="ex">
-  <div class="ex-t">📝 Analyse D5</div>
+  <div class="ex-t">Analyse D5</div>
   <label class="q">D5.1 — Un PC du VLAN 21 tente de faire un ping vers un PC du VLAN 22 (172.16.22.x). Ce ping passe-t-il ? Expliquez le mécanisme en cause :</label>
   <textarea class="rep rep-md" id="d5-trace" placeholder="Paquet ICMP PC-Perso → PC-Dir 172.16.22.x :&#10;Règle 1 : deny tcp … eq 22 → correspond ? NON car protocole ICMP ≠ TCP&#10;Règle 2 : deny tcp … eq 80 → correspond ? NON car …&#10;Règle 3 : permit tcp … eq 445 → correspond ? NON car …&#10;Règle 4 : permit udp … eq 53 → correspond ? NON car …&#10;Aucune règle ne correspond → la règle implicite finale s'applique : …&#10;Action : le ping est …"></textarea>
   <label class="q">D5.2 — Ajoutez la règle manquante à la bonne place et vérifiez qu'un ping inter-VLAN fonctionne à nouveau :</label>
@@ -416,7 +416,7 @@ interface GigabitEthernet0/0.21
 
 <h2>4.6 Scénario D6 — ACL sur la mauvaise sous-interface</h2>
 <div class="dbg">
-  <div class="dbg-t">🐛 ACL-D6 — Bonne ACL, mauvaise interface</div>
+  <div class="dbg-t">ACL-D6 — Bonne ACL, mauvaise interface</div>
 <pre style="font-size:12px;background:none;border:none;padding:0;margin:0;">ip access-list extended WIFI-RESTRICTION
  deny ip 172.16.24.0 0.0.0.255 172.16.10.0 0.0.0.255
  permit ip any any
@@ -425,7 +425,7 @@ interface GigabitEthernet0/0.21   ← VLAN 21 Personnel, pas VLAN 24 WiFi !
  ip access-group WIFI-RESTRICTION in</pre>
 </div>
 <div class="ex">
-  <div class="ex-t">📝 Analyse D6</div>
+  <div class="ex-t">Analyse D6</div>
   <label class="q">D6.1 — Symptôme observé : le WiFi atteint encore les serveurs. Mais quel autre problème inattendu apparaît ? Expliquez pourquoi :</label>
   <textarea class="rep rep-md" id="d6-symptome" placeholder="Symptôme 1 : le WiFi (VLAN 24) atteint encore les serveurs car l'ACL est sur G0/0.21 donc …&#10;Symptôme 2 inattendu : le Personnel (VLAN 21) ne peut plus … car la règle deny ip 172.16.24.0 … est évaluée mais les paquets du Personnel ont pour source …&#10;Attendez : les paquets du Personnel ne correspondent pas à 172.16.24.0 donc … → le Personnel est bloqué ou non par la règle implicite ?&#10;Raisonnement complet : …"></textarea>
   <label class="q">D6.2 — Diagnostic avec les commandes show + correction :</label>
@@ -437,7 +437,7 @@ interface GigabitEthernet0/0.21   ← VLAN 21 Personnel, pas VLAN 24 WiFi !
 <h1>5. Vérification globale et section dossier</h1>
 
 <div class="ex">
-  <div class="ex-t">📝 Vérifications globales finales</div>
+  <div class="ex-t">Vérifications globales finales</div>
   <label class="q">Résultat de <code>show running-config | section access-list</code> sur ROUTEUR-ROUSSILLON :</label>
   <textarea class="rep rep-xl" id="run-acl" placeholder="ip access-list extended CAMERAS-ISOLATION&#10; permit tcp 172.16.23.0 0.0.0.255 host 172.16.10.20 eq 8080&#10; deny ip 172.16.23.0 0.0.0.255 any&#10;ip access-list extended PERSONNEL-RESTRICTIONS&#10;…"></textarea>
   <label class="q">Résultat de <code>show ip interface</code> pour les 3 sous-interfaces (ligne « Inbound access list ») :</label>
@@ -445,17 +445,17 @@ interface GigabitEthernet0/0.21   ← VLAN 21 Personnel, pas VLAN 24 WiFi !
 </div>
 
 <div class="ex">
-  <div class="ex-t">📋 Section 10 du dossier — Politique de sécurité Roussillon</div>
+  <div class="ex-t">Section 10 du dossier — Politique de sécurité Roussillon</div>
   <label class="q">Rédigez la section 10 complète : contexte, inventaire des 3 ACL avec leurs règles, tableau de placement, résultats recette 20 tests, non-conformités corrigées, recommandations :</label>
   <textarea class="rep rep-xxl" id="dossier" placeholder="Section 10 — Politique de sécurité réseau — Site de Roussillon&#10;&#10;10.1 Contexte&#10;Suite au déploiement des services (S4–S8), l'infrastructure de Roussillon est opérationnelle mais sans filtrage des flux inter-VLAN. Suite à l'incident signalé par M. Ferracci (client WiFi ayant accédé aux serveurs internes), Axentis Informatique déploie ce jour une politique de sécurité par ACL.&#10;&#10;10.2 ACL déployées&#10;WIFI-RESTRICTION (G0/0.24 IN) :&#10;  Règles : deny ip 172.16.24.0 0.0.0.255 172.16.10.0 0.0.0.255 / permit ip 172.16.24.0 0.0.0.255 any&#10;  Effet : bloque l'accès aux serveurs internes, autorise Internet&#10;&#10;CAMERAS-ISOLATION (G0/0.23 IN) :&#10;  Règles : …&#10;&#10;PERSONNEL-RESTRICTIONS (G0/0.21 IN) :&#10;  Règles : …&#10;&#10;10.3 Tableau de placement&#10;Interface | ACL | Sens | Effet attendu&#10;G0/0.24 | WIFI-RESTRICTION | IN | …&#10;…&#10;&#10;10.4 Résultats plan de recette&#10;Date : … — 20/20 conformes (ou X non-conformités corrigées)&#10;…&#10;&#10;10.5 Recommandations d'évolution&#10;…"></textarea>
 </div>
 
 <div class="ex">
-  <div class="ex-t">📸 Capture Packet Tracer</div>
+  <div class="ex-t">Capture Packet Tracer</div>
   <label class="q">Topologie Roussillon avec les 3 ACL actives + show access-lists complet :</label>
   <div class="uz" onclick="document.getElementById('img1').click()">
     <input type="file" id="img1" accept="image/*" onchange="compImg(this.files[0],'pv1','ph1',b=>imgD.c1=b)">
-    <div class="uz-t">📎 Topologie + show access-lists</div>
+    <div class="uz-t">Topologie + show access-lists</div>
     <div class="uz-h" id="ph1">JPG / PNG – compression auto</div>
     <img id="pv1" style="display:none;max-width:100%;margin-top:10px;">
   </div>
@@ -464,7 +464,7 @@ interface GigabitEthernet0/0.21   ← VLAN 21 Personnel, pas VLAN 24 WiFi !
 <hr class="sep">
 <div class="ssyn">Auto-évaluation — Atelier 1 S9</div>
 <div style="margin:18px 0 10px;">
-  <div style="font-family:'Roboto',sans-serif;font-weight:700;color:var(--marine);font-size:13px;margin-bottom:10px;">📊 Évaluez votre niveau sur chaque critère</div>
+  <div style="font-family:'Roboto',sans-serif;font-weight:700;color:var(--marine);font-size:13px;margin-bottom:10px;">Évaluez votre niveau sur chaque critère</div>
   <div class="ae-row ae-hdr"><span>Critère</span><span style="text-align:center">★★★ Maîtrisé</span><span style="text-align:center">★★☆ En cours</span><span style="text-align:center">★☆☆ À revoir</span><span style="text-align:center">? Non traité</span></div>
   <div id="aec"></div>
 </div>
@@ -477,9 +477,9 @@ interface GigabitEthernet0/0.21   ← VLAN 21 Personnel, pas VLAN 24 WiFi !
 </div>
 <div class="sbar">
   <div class="sbar-info">Remplissez tous les champs avant de générer.</div>
-  <button class="btn" onclick="dl()">⬇ Télécharger mes réponses (.json)</button>
+  <button class="btn" onclick="dl()">Télécharger mes réponses (.json)</button>
 </div>
-<div class="toast" id="toast">✅ Fichier téléchargé !</div>
+<div class="toast" id="toast">Fichier téléchargé !</div>
 
 <script>
 document.getElementById('dat').valueAsDate=new Date();
@@ -856,7 +856,7 @@ function dl(){
     b.className = 'pe-reprise-btn';
     b.setAttribute('data-pe-reprise', '');
     b.title = 'Recharger un fichier JSON téléchargé lors d\'une séance précédente pour continuer le travail';
-    b.textContent = '⬆ Reprendre mon travail (.json)';
+    b.textContent = 'Reprendre mon travail (.json)';
 
     var inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';

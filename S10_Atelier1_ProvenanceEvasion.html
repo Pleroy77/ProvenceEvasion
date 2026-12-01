@@ -136,11 +136,11 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>1. Contexte et objectifs de l'atelier</h1>
 
 <div class="mise-en-situation">
-  <strong>📍 Mise en situation :</strong> Vous êtes technicien chez Axentis Informatique. Suite à l'audit de sécurité, votre mission aujourd'hui est de basculer <strong>tous</strong> les équipements administrables de Provence Évasion (4 routeurs, 4 switches — un par site) de Telnet vers SSH. Vous travaillerez d'abord en détail sur les équipements du siège d'Apt, puis appliquerez la même procédure aux trois autres sites.
+  <strong>Mise en situation :</strong> Vous êtes technicien chez Axentis Informatique. Suite à l'audit de sécurité, votre mission aujourd'hui est de basculer <strong>tous</strong> les équipements administrables de Provence Évasion (4 routeurs, 4 switches — un par site) de Telnet vers SSH. Vous travaillerez d'abord en détail sur les équipements du siège d'Apt, puis appliquerez la même procédure aux trois autres sites.
 </div>
 
 <div class="retenir">
-  <div class="retenir-titre">🎯 Objectifs de l'Atelier 1</div>
+  <div class="retenir-titre">Objectifs de l'Atelier 1</div>
   <ul>
     <li>Récupérer la topologie Packet Tracer complète des 4 sites interconnectés (produite à l'issue de S6)</li>
     <li>Configurer SSH en détail sur le routeur et le switch d'Apt (R-Apt, SW-Apt)</li>
@@ -152,7 +152,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="consigne">
-  <strong>📋 Consigne :</strong> Ouvrez votre fichier de topologie complète des 4 sites interconnectés (produit à la fin de S6). Sauvegardez-le immédiatement sous le nouveau nom <strong>PE_Complet_S10_Atelier1.pkt</strong> avant toute modification.
+  <strong>Consigne :</strong> Ouvrez votre fichier de topologie complète des 4 sites interconnectés (produit à la fin de S6). Sauvegardez-le immédiatement sous le nouveau nom <strong>PE_Complet_S10_Atelier1.pkt</strong> avant toute modification.
 </div>
 
 <hr class="sep">
@@ -175,7 +175,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </table>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice préliminaire — Lecture de l'inventaire</div>
+  <div class="exercice-titre">Exercice préliminaire — Lecture de l'inventaire</div>
   <label class="qlabel">Q2.1 — Combien d'équipements au total devront être basculés de Telnet vers SSH dans cet atelier ?</label>
   <textarea class="rep rep-xs" id="ex2-q1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q2.2 — Pourquoi l'adresse de gestion du routeur (.1) et celle du switch (.2) d'un même site appartiennent-elles au même VLAN d'Administration ?</label>
@@ -192,7 +192,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="pt-step"><span class="pt-num">Étape 1</span> Cliquez sur le routeur d'Apt dans Packet Tracer → onglet CLI. Passez en mode configuration globale.</div>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 À faire — SSH sur R-Apt</div>
+  <div class="exercice-titre">À faire — SSH sur R-Apt</div>
   <label class="qlabel">Écrivez la séquence complète de commandes pour configurer SSH version 2 sur R-Apt : hostname <code>R-Apt</code>, domaine <code>provence-evasion.local</code>, clé RSA 1024 bits, utilisateur <code>admin</code> avec mot de passe sécurisé, restriction des lignes vty au SSH, login local, déconnexion automatique après 5 minutes d'inactivité :</label>
   <textarea class="rep rep-lg" id="ex3-cmd-routeur" placeholder="Router&gt; enable&#10;Router# configure terminal&#10;Router(config)# hostname R-Apt&#10;…"></textarea>
   <label class="qlabel">Q3.1 — Après <code>show ip ssh</code>, quelles informations indiquent que SSH est bien actif et en version 2 ?</label>
@@ -204,7 +204,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="pt-step"><span class="pt-num">Étape 2</span> Le switch dispose déjà d'une interface de gestion (SVI VLAN 14) configurée depuis S3-S4. Ajoutez uniquement les éléments nécessaires à SSH.</div>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 À faire — SSH sur SW-Apt</div>
+  <div class="exercice-titre">À faire — SSH sur SW-Apt</div>
   <label class="qlabel">Écrivez la séquence de commandes pour activer SSH sur SW-Apt (hostname, domaine, clé RSA, utilisateur, lignes vty, login local) :</label>
   <textarea class="rep rep-lg" id="ex3-cmd-switch" placeholder="Switch&gt; enable&#10;Switch# configure terminal&#10;Switch(config)# hostname SW-Apt&#10;…"></textarea>
 </div>
@@ -214,17 +214,17 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="pt-step"><span class="pt-num">Étape 3</span> Depuis PC-Admin-1 (Apt), tentez une connexion Telnet vers 192.168.14.1, puis une connexion SSH vers la même adresse.</div>
 
 <div class="exercice">
-  <div class="exercice-titre">🔍 Premiers tests — R-Apt</div>
+  <div class="exercice-titre">Premiers tests — R-Apt</div>
   <table class="test-table">
     <tr><th>Commande testée</th><th>Cible</th><th>Résultat</th><th>Explication</th></tr>
     <tr>
       <td>telnet 192.168.14.1</td><td>R-Apt</td>
-      <td><select id="t1-res"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+      <td><select id="t1-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="t1-exp" placeholder="transport input ssh interdit…"></td>
     </tr>
     <tr>
       <td>ssh -l admin 192.168.14.1</td><td>R-Apt</td>
-      <td><select id="t2-res"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+      <td><select id="t2-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="t2-exp" placeholder="…"></td>
     </tr>
   </table>
@@ -238,7 +238,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>4. Application aux trois autres sites</h1>
 
 <div class="consigne">
-  <strong>📋 Consigne :</strong> Répétez exactement la même procédure (hostname, domain-name, clé RSA, utilisateur, restriction SSH, login local, exec-timeout) sur les 6 équipements restants : routeurs et switches de Roussillon, Saignon et Cucuron. Adaptez uniquement le hostname à chaque équipement — le domaine <code>provence-evasion.local</code> et le nom d'utilisateur <code>admin</code> restent identiques sur tous les équipements du projet.
+  <strong>Consigne :</strong> Répétez exactement la même procédure (hostname, domain-name, clé RSA, utilisateur, restriction SSH, login local, exec-timeout) sur les 6 équipements restants : routeurs et switches de Roussillon, Saignon et Cucuron. Adaptez uniquement le hostname à chaque équipement — le domaine <code>provence-evasion.local</code> et le nom d'utilisateur <code>admin</code> restent identiques sur tous les équipements du projet.
 </div>
 
 <div class="pt-step"><span class="pt-num">Étape 4</span> Configurez R-Roussillon et SW-Roussillon, puis vérifiez avec <code>show ip ssh</code> sur le routeur.</div>
@@ -316,39 +316,39 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="pt-step"><span class="pt-num">Étape 7</span> Depuis PC-Admin-1 (Apt), tentez une connexion SSH vers les 8 équipements (utilisez <code>ssh -l admin &lt;adresse&gt;</code> depuis l'invite de commandes du PC, ou via le câble console pour les sites distants si le routage inter-sites n'autorise pas encore le trafic d'administration).</div>
 
 <div class="exercice">
-  <div class="exercice-titre">🔍 Tests de connexion SSH — Tableau de résultats</div>
+  <div class="exercice-titre">Tests de connexion SSH — Tableau de résultats</div>
   <table class="test-table">
     <tr><th>Équipement cible</th><th>Adresse</th><th>Résultat SSH</th><th>Explication si échec</th></tr>
     <tr><td>R-Apt</td><td>192.168.14.1</td>
-      <td><select id="ssh-rapt-res"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+      <td><select id="ssh-rapt-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="ssh-rapt-exp"></td>
     </tr>
     <tr><td>SW-Apt</td><td>192.168.14.2</td>
-      <td><select id="ssh-swapt-res"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+      <td><select id="ssh-swapt-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="ssh-swapt-exp"></td>
     </tr>
     <tr><td>R-Roussillon</td><td>192.168.24.1</td>
-      <td><select id="ssh-rrou-res"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+      <td><select id="ssh-rrou-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="ssh-rrou-exp"></td>
     </tr>
     <tr><td>SW-Roussillon</td><td>192.168.24.2</td>
-      <td><select id="ssh-swrou-res"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+      <td><select id="ssh-swrou-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="ssh-swrou-exp"></td>
     </tr>
     <tr><td>R-Saignon</td><td>192.168.34.1</td>
-      <td><select id="ssh-rsai-res"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+      <td><select id="ssh-rsai-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="ssh-rsai-exp"></td>
     </tr>
     <tr><td>SW-Saignon</td><td>192.168.34.2</td>
-      <td><select id="ssh-swsai-res"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+      <td><select id="ssh-swsai-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="ssh-swsai-exp"></td>
     </tr>
     <tr><td>R-Cucuron</td><td>192.168.44.1</td>
-      <td><select id="ssh-rcuc-res"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+      <td><select id="ssh-rcuc-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="ssh-rcuc-exp"></td>
     </tr>
     <tr><td>SW-Cucuron</td><td>192.168.44.2</td>
-      <td><select id="ssh-swcuc-res"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+      <td><select id="ssh-swcuc-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="ssh-swcuc-exp"></td>
     </tr>
   </table>
@@ -378,7 +378,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </table>
 
 <!-- ══ SYNTHÈSE ══ -->
-<div class="section-synth-titre">🎯 Synthèse de l'Atelier 1</div>
+<div class="section-synth-titre">Synthèse de l'Atelier 1</div>
 
 <div class="conclusion">
   <p>J'ai sécurisé <input class="inline-field" id="synth-1" placeholder="8"> équipements répartis sur <input class="inline-field" id="synth-2" placeholder="4"> sites en remplaçant Telnet par <input class="inline-field" id="synth-3" placeholder="SSH">.</p>
@@ -388,7 +388,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <!-- AUTO-ÉVALUATION -->
 <div class="autoeval">
-  <div class="autoeval-title">🌟 Auto-évaluation</div>
+  <div class="autoeval-title">Auto-évaluation</div>
   <div class="ae-row ae-header">
     <div>Critère</div>
     <div style="text-align:center">★★★ Maîtrisé</div>
@@ -432,9 +432,9 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <!-- BARRE STICKY -->
 <div class="send-bar">
   <div class="send-info">Vérifiez que tous les champs sont remplis avant de générer le fichier.</div>
-  <button class="btn-send" onclick="genererJSON()">⬇ Télécharger mes réponses (.json)</button>
+  <button class="btn-send" onclick="genererJSON()">Télécharger mes réponses (.json)</button>
 </div>
-<div class="toast" id="toast">✅ Fichier téléchargé avec succès !</div>
+<div class="toast" id="toast">Fichier téléchargé avec succès !</div>
 
 <script>
 document.getElementById('eleve-date').valueAsDate = new Date();
@@ -842,7 +842,7 @@ function genererJSON(){
     b.className = 'pe-reprise-btn';
     b.setAttribute('data-pe-reprise', '');
     b.title = 'Recharger un fichier JSON téléchargé lors d\'une séance précédente pour continuer le travail';
-    b.textContent = '⬆ Reprendre mon travail (.json)';
+    b.textContent = 'Reprendre mon travail (.json)';
 
     var inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';

@@ -109,7 +109,7 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 <div class="content">
 
 <div class="chrono">
-  <div class="chrono-t">⏱ Gestion du temps — 4 heures</div>
+  <div class="chrono-t">Gestion du temps — 4 heures</div>
   Partie 1 Analyse inter-sites : 30 min &nbsp;·&nbsp; Partie 2 ACL centralisée ROUTEUR-APT : 50 min &nbsp;·&nbsp; Partie 3 ACL locales (Saignon + Cucuron) : 35 min &nbsp;·&nbsp; Partie 4 Plan de recette 24 tests : 50 min &nbsp;·&nbsp; Partie 5 Débogage 7 scénarios : 1h05 &nbsp;·&nbsp; Partie 6 Dossier &amp; captures : 20 min
 </div>
 
@@ -117,7 +117,7 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 <h1>1. Analyse — Politique de sécurité inter-sites</h1>
 
 <div class="mes">
-  <strong>📍 Mise en situation :</strong> Les ACL du site de Roussillon (Atelier 1) sont opérationnelles. Mais Laurent Ferracci découvre un nouveau problème : <em>« Un client WiFi de notre bastide de Cucuron a réussi à accéder à nos serveurs internes depuis son smartphone ! »</em> La protection doit s'étendre aux 4 sites de manière cohérente. Vous devez déployer une ACL centralisée sur ROUTEUR-APT pour les flux inter-sites, et des ACL locales spécifiques sur Saignon (comptabilité sensible) et Cucuron.
+  <strong>Mise en situation :</strong> Les ACL du site de Roussillon (Atelier 1) sont opérationnelles. Mais Laurent Ferracci découvre un nouveau problème : <em>« Un client WiFi de notre bastide de Cucuron a réussi à accéder à nos serveurs internes depuis son smartphone ! »</em> La protection doit s'étendre aux 4 sites de manière cohérente. Vous devez déployer une ACL centralisée sur ROUTEUR-APT pour les flux inter-sites, et des ACL locales spécifiques sur Saignon (comptabilité sensible) et Cucuron.
 </div>
 
 <h2>1.1 Plan d'adressage complet — 4 sites</h2>
@@ -172,7 +172,7 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 </table>
 
 <div class="ex">
-  <div class="ex-t">📝 Questions d'analyse</div>
+  <div class="ex-t">Questions d'analyse</div>
   <label class="q">Q1.1 — Pourquoi les ACL créées sur ROUTEUR-ROUSSILLON en Atelier 1 ne protègent-elles pas contre les clients WiFi de Saignon et Cucuron ?</label>
   <textarea class="rep rep-sm" id="q11" placeholder="Les ACL de Roussillon filtrent uniquement les paquets entrant sur les sous-interfaces locales (G0/0.21, .23, .24) de ROUTEUR-ROUSSILLON. Les paquets de Saignon arrivent depuis l'interface WAN … car …"></textarea>
   <label class="q">Q1.2 — Comparez deux approches : (A) une ACL par routeur de site, (B) une seule ACL centralisée sur ROUTEUR-APT. Avantages, inconvénients de chacune :</label>
@@ -185,12 +185,12 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 <!-- ═══════ PARTIE 2 ═══════ -->
 <h1>2. ACL centralisée — ROUTEUR-APT : INTER-SITES-SEC</h1>
 
-<div class="chrono"><div class="chrono-t">⏱ ~50 min</div>Rédaction papier (15 min) · état initial PT (5 min) · saisie CLI (15 min) · vérifications (15 min)</div>
+<div class="chrono"><div class="chrono-t">~50 min</div>Rédaction papier (15 min) · état initial PT (5 min) · saisie CLI (15 min) · vérifications (15 min)</div>
 
 <div class="pts"><span class="ptn">PT-1</span> Ouvrez <code>ProvenanceEvasion_S8.pkt</code>. Vérifiez que tous les sites communiquent avec les serveurs avant d'ajouter des ACL.</div>
 
 <div class="ex">
-  <div class="ex-t">📝 État initial — Pings de référence inter-sites</div>
+  <div class="ex-t">État initial — Pings de référence inter-sites</div>
   <table class="tt">
     <tr><th>Ping</th><th>Source</th><th>Destination</th><th>Résultat avant ACL</th><th>Attendu</th></tr>
     <tr><td>PI-1</td><td>PC-WiFi Roussillon</td><td>172.16.10.50</td><td><input type="text" id="pi1" placeholder="…"></td><td class="ok" style="text-align:center">Succès (pb à corriger)</td></tr>
@@ -204,7 +204,7 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 </div>
 
 <div class="ex">
-  <div class="ex-t">📝 Rédaction des règles INTER-SITES-SEC sur papier</div>
+  <div class="ex-t">Rédaction des règles INTER-SITES-SEC sur papier</div>
   <label class="q">Rédigez les 7 règles dans l'ordre optimal (deny WiFi×3, deny Caméras×2, permit Comptabilité, permit général). Wildcards calculés en Q1.3 :</label>
   <textarea class="rep rep-xxl" id="is-papier" placeholder="ip access-list extended INTER-SITES-SEC&#10; ! R1 — deny WiFi Roussillon → serveurs Apt&#10; deny ip 172.16.24.0 ___.___.___.___  172.16.10.0 ___.___.___.___ &#10; ! R2 — deny WiFi Saignon → serveurs Apt&#10; deny ip 172.16.44.0 … &#10; ! R3 — deny WiFi Cucuron → serveurs Apt&#10; deny ip 172.16.64.0 … &#10; ! R4 — deny Caméras Saignon → tout réseau interne&#10; deny ip 172.16.43.0 … any&#10; ! R5 — deny Caméras Cucuron → tout réseau interne&#10; deny ip 172.16.63.0 … any&#10; ! R6 — permit Comptabilité Saignon → serveurs Apt TCP 445&#10; permit tcp 172.16.42.0 … 172.16.10.0 … eq 445&#10; ! R7 — permit tout le reste&#10; permit ip any any&#10;&#10;Justification de l'ordre : les deny WiFi sont en premier car …&#10;La règle permit Comptabilité doit être AVANT le permit général car sinon …"></textarea>
 </div>
@@ -223,7 +223,7 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 <span class="p">Router(config-if)#</span>  ip access-group INTER-SITES-SEC in</div>
 
 <div class="ex">
-  <div class="ex-t">📝 Saisie CLI + vérifications</div>
+  <div class="ex-t">Saisie CLI + vérifications</div>
   <label class="q">Commandes complètes saisies (copier depuis la CLI Packet Tracer) :</label>
   <textarea class="rep rep-xxl" id="is-saisie" placeholder="Router(config)# ip access-list extended INTER-SITES-SEC&#10; deny ip …&#10;…&#10;interface Serial0/0/0&#10; ip access-group INTER-SITES-SEC in&#10;…"></textarea>
   <label class="q">Résultat de <code>show access-lists INTER-SITES-SEC</code> :</label>
@@ -240,13 +240,13 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 <!-- ═══════ PARTIE 3 ═══════ -->
 <h1>3. ACL locales — Saignon et Cucuron</h1>
 
-<div class="chrono"><div class="chrono-t">⏱ ~35 min — environ 18 min par site</div></div>
+<div class="chrono"><div class="chrono-t">~35 min — environ 18 min par site</div></div>
 
 <h2>3.1 ROUTEUR-SAIGNON — Protection de la comptabilité (COMPTA-PROTECTION)</h2>
 <p>Objectif : le Personnel de Saignon (VLAN 41) ne peut pas accéder en SSH aux équipements réseau. La Comptabilité (VLAN 42) peut joindre les serveurs Apt (SMB TCP 445 + DNS UDP 53). Tout autre flux depuis VLAN 42 est bloqué (pas d'internet direct, pas d'accès aux VLANs Personnel des autres sites).</p>
 
 <div class="ex">
-  <div class="ex-t">📝 ACL COMPTA-PROTECTION — Saignon</div>
+  <div class="ex-t">ACL COMPTA-PROTECTION — Saignon</div>
   <label class="q">Rédigez les règles, saisissez dans PT et vérifiez :</label>
   <textarea class="rep rep-xxl" id="compta-saisie" placeholder="ip access-list extended COMPTA-PROTECTION&#10; ! Bloquer SSH depuis Personnel Saignon&#10; deny tcp 172.16.41.0 0.0.0.255 any eq 22&#10; ! Autoriser Comptabilité → serveurs Apt (SMB + DNS)&#10; permit tcp 172.16.42.0 0.0.0.255 172.16.10.0 0.0.0.255 eq 445&#10; permit udp 172.16.42.0 0.0.0.255 host 172.16.10.10 eq 53&#10; ! Bloquer Comptabilité → Internet et autres réseaux non autorisés&#10; deny ip 172.16.42.0 0.0.0.255 any&#10; ! Permit général&#10; permit ip any any&#10;&#10;interface GigabitEthernet0/0.41&#10; ip access-group COMPTA-PROTECTION in&#10; (ou appliquer sur G0/0.42 ? Justification : …)&#10;&#10;show access-lists COMPTA-PROTECTION :&#10;…"></textarea>
   <label class="q">Q3.1 — Sur quelle(s) sous-interface(s) appliquer COMPTA-PROTECTION : G0/0.41 (Personnel) ou G0/0.42 (Comptabilité) ou les deux ? Expliquez votre raisonnement :</label>
@@ -257,7 +257,7 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 <p>Par symétrie avec Roussillon, le WiFi de Cucuron (VLAN 64) ne doit pas accéder aux réseaux privés 172.16.0.0/16 ni aux liaisons WAN 10.0.0.0/8, mais peut accéder à Internet.</p>
 
 <div class="ex">
-  <div class="ex-t">📝 ACL CUCURON-WIFI-ISO — Cucuron</div>
+  <div class="ex-t">ACL CUCURON-WIFI-ISO — Cucuron</div>
   <label class="q">Rédigez avec le wildcard 0.0.255.255 qui couvre tout le 172.16.x.x, saisissez et vérifiez :</label>
   <textarea class="rep rep-xxl" id="cucuron-saisie" placeholder="ip access-list extended CUCURON-WIFI-ISO&#10; ! Bloquer WiFi → tout réseau privé 172.16.x.x&#10; deny ip 172.16.64.0 0.0.0.255 172.16.0.0 0.0.255.255&#10; ! Bloquer WiFi → liaisons WAN 10.x.x.x&#10; deny ip 172.16.64.0 0.0.0.255 10.0.0.0 0.255.255.255&#10; ! Autoriser Internet&#10; permit ip 172.16.64.0 0.0.0.255 any&#10;&#10;interface GigabitEthernet0/0.64&#10; ip access-group CUCURON-WIFI-ISO in&#10;&#10;show access-lists CUCURON-WIFI-ISO :&#10;…"></textarea>
   <label class="q">Q3.2 — Expliquez précisément ce que couvre le wildcard 0.0.255.255 sur 172.16.0.0. Donnez la plage d'adresses correspondante :</label>
@@ -268,7 +268,7 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 <!-- ═══════ PARTIE 4 ═══════ -->
 <h1>4. Plan de recette complet — 24 tests inter-sites</h1>
 
-<div class="mes"><strong>🎯 Objectif :</strong> Valider la politique de sécurité complète des 4 sites. Testez chaque scénario dans Packet Tracer et indiquez le résultat réel.</div>
+<div class="mes"><strong>Objectif :</strong> Valider la politique de sécurité complète des 4 sites. Testez chaque scénario dans Packet Tracer et indiquez le résultat réel.</div>
 
 <table class="tt">
   <tr><th>N°</th><th>Source</th><th>Destination / Proto</th><th>Via</th><th>Attendu</th><th>Résultat PT</th><th>✓/✗</th><th>ACL déclenchée</th></tr>
@@ -299,7 +299,7 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 </table>
 
 <div class="ex">
-  <div class="ex-t">📝 Analyse post-recette</div>
+  <div class="ex-t">Analyse post-recette</div>
   <label class="q">Taux de conformité : __ / 24. Non-conformités, causes et corrections :</label>
   <textarea class="rep rep-xl" id="recette-bilan" placeholder="Conformes : __ / 24&#10;Non-conformités :&#10;T__ — Symptôme : … — Cause : … — Correction : …&#10;…&#10;Taux final après corrections : __ / 24"></textarea>
   <label class="q">Résultat de <code>show access-lists INTER-SITES-SEC</code> après les 24 tests (avec compteurs matches) — Interprétez chaque compteur :</label>
@@ -310,11 +310,11 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 <!-- ═══════ PARTIE 5 ═══════ -->
 <h1>5. Débogage avancé — 7 scénarios inter-sites</h1>
 
-<div class="mes"><strong>🎯 Objectif :</strong> Ces scénarios se concentrent sur des erreurs spécifiques aux ACL inter-sites et aux interactions entre plusieurs ACL actives. Pour chaque scénario : analyse sur papier → saisie en PT → correction → vérification.</div>
+<div class="mes"><strong>Objectif :</strong> Ces scénarios se concentrent sur des erreurs spécifiques aux ACL inter-sites et aux interactions entre plusieurs ACL actives. Pour chaque scénario : analyse sur papier → saisie en PT → correction → vérification.</div>
 
 <h2>5.1 D1 — La Comptabilité ne peut plus accéder aux serveurs (règle deny parasite)</h2>
 <div class="dbg">
-  <div class="dbg-t">🐛 Symptôme : le chef comptable de Saignon ne peut plus ouvrir les fichiers partagés</div>
+  <div class="dbg-t">Symptôme : le chef comptable de Saignon ne peut plus ouvrir les fichiers partagés</div>
 <pre style="font-size:12px;background:none;border:none;padding:0;margin:0;">ip access-list extended INTER-SITES-SEC
  deny ip 172.16.24.0 0.0.0.255 172.16.10.0 0.0.0.255
  deny ip 172.16.44.0 0.0.0.255 172.16.10.0 0.0.0.255
@@ -326,7 +326,7 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
  permit ip any any</pre>
 </div>
 <div class="ex">
-  <div class="ex-t">📝 Analyse D1</div>
+  <div class="ex-t">Analyse D1</div>
   <label class="q">D1.1 — Tracez le chemin de décision pour un paquet Comptabilité (172.16.42.x) → 172.16.10.50 TCP 445 :</label>
   <textarea class="rep rep-md" id="d1-trace" placeholder="Règle 1 : deny ip 172.16.24.0 … → correspond ? NON car source 172.16.42.x ≠ 172.16.24.0&#10;Règle 2 : deny ip 172.16.44.0 … → correspond ? NON car …&#10;Règle 3 : deny ip 172.16.64.0 … → correspond ? NON car …&#10;Règle 4 : deny ip 172.16.43.0 … any → correspond ? NON car …&#10;Règle 5 : deny ip 172.16.63.0 … any → correspond ? NON car …&#10;Règle 6 : deny ip 172.16.42.0 … any → correspond ? OUI car source 172.16.42.x correspond&#10;Action : DENY → paquet bloqué (la règle permit tcp … eq 445 qui suit est donc jamais évaluée)"></textarea>
   <label class="q">D1.2 — Supprimez la règle fautive par son numéro de séquence (sans réécrire toute l'ACL). Commandes + vérification :</label>
@@ -335,7 +335,7 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 
 <h2>5.2 D2 — L'ACL n'est pas appliquée : le compteur reste à zéro</h2>
 <div class="dbg">
-  <div class="dbg-t">🐛 Symptôme : les clients WiFi de Saignon accèdent encore aux serveurs malgré une ACL correcte</div>
+  <div class="dbg-t">Symptôme : les clients WiFi de Saignon accèdent encore aux serveurs malgré une ACL correcte</div>
 <pre style="font-size:12px;background:none;border:none;padding:0;margin:0;">Router# show access-lists INTER-SITES-SEC
 Extended IP access list INTER-SITES-SEC
   10 deny ip 172.16.24.0 0.0.0.255 172.16.10.0 0.0.0.255
@@ -346,7 +346,7 @@ Router# show ip interface Serial0/0/1
   Inbound  access list is not set      ← clé du problème !</pre>
 </div>
 <div class="ex">
-  <div class="ex-t">📝 Analyse D2</div>
+  <div class="ex-t">Analyse D2</div>
   <label class="q">D2.1 — La dernière ligne de show ip interface vous donne la cause directe. Expliquez ce que cela signifie et pourquoi tous les matches tombent sur la règle permit any any :</label>
   <textarea class="rep rep-sm" id="d2-cause" placeholder="'Inbound access list is not set' signifie que l'ACL INTER-SITES-SEC a été créée mais pas appliquée sur Serial0/0/1. Les paquets entrant depuis Saignon traversent l'interface sans être filtrés. Le permit any any obtient 12 matches car …"></textarea>
   <label class="q">D2.2 — Correction + vérification :</label>
@@ -355,7 +355,7 @@ Router# show ip interface Serial0/0/1
 
 <h2>5.3 D3 — Interaction entre deux ACL : le flux légitime est bloqué deux fois</h2>
 <div class="dbg">
-  <div class="dbg-t">🐛 Symptôme : le Personnel de Saignon ne peut plus ping le Personnel de Roussillon (flux inter-sites légitime)</div>
+  <div class="dbg-t">Symptôme : le Personnel de Saignon ne peut plus ping le Personnel de Roussillon (flux inter-sites légitime)</div>
 <pre style="font-size:12px;background:none;border:none;padding:0;margin:0;">! Sur ROUTEUR-SAIGNON :
 ip access-list extended COMPTA-PROTECTION
  deny tcp 172.16.41.0 0.0.0.255 any eq 22
@@ -364,7 +364,7 @@ ip access-list extended COMPTA-PROTECTION
  permit ip any any</pre>
 </div>
 <div class="ex">
-  <div class="ex-t">📝 Analyse D3</div>
+  <div class="ex-t">Analyse D3</div>
   <label class="q">D3.1 — Tracez le chemin de décision pour un paquet ICMP du Personnel Saignon (172.16.41.5) vers le Personnel Roussillon (172.16.21.5) :</label>
   <textarea class="rep rep-md" id="d3-trace" placeholder="Paquet ICMP 172.16.41.5 → 172.16.21.5 entre en IN sur G0/0.41 :&#10;Règle 1 : deny tcp … eq 22 → correspond ? NON car ICMP ≠ TCP&#10;Règle 2 : deny ip 172.16.41.0 … any → correspond ? OUI car source 172.16.41.5 correspond&#10;Action : DENY → flux inter-sites bloqué, bien que légitime&#10;La règle permit ip any any (règle 4) n'est jamais évaluée car …"></textarea>
   <label class="q">D3.2 — Corriger l'ACL : il faut bloquer SSH mais autoriser le reste du trafic du Personnel (y compris inter-sites). Réécrivez la partie Personnel :</label>
@@ -373,13 +373,13 @@ ip access-list extended COMPTA-PROTECTION
 
 <h2>5.4 D4 — Wildcard trop large : blocage d'un VLAN légitime</h2>
 <div class="dbg">
-  <div class="dbg-t">🐛 Symptôme : la Direction de Roussillon (172.16.22.x) ne peut plus accéder aux serveurs Apt</div>
+  <div class="dbg-t">Symptôme : la Direction de Roussillon (172.16.22.x) ne peut plus accéder aux serveurs Apt</div>
 <pre style="font-size:12px;background:none;border:none;padding:0;margin:0;">ip access-list extended INTER-SITES-SEC
  deny ip 172.16.20.0 0.0.7.255 172.16.10.0 0.0.0.255   ← wildcard suspect
  permit ip any any</pre>
 </div>
 <div class="ex">
-  <div class="ex-t">📝 Analyse D4</div>
+  <div class="ex-t">Analyse D4</div>
   <label class="q">D4.1 — Calculez la plage d'adresses couverte par 172.16.20.0 wildcard 0.0.7.255. Quels VLANs sont bloqués ?</label>
   <textarea class="rep rep-md" id="d4-calcul" placeholder="Wildcard 0.0.7.255 signifie : les octets 1 et 2 doivent correspondre (172.16), l'octet 3 peut varier dans … (car 7 en binaire = …), l'octet 4 est libre (255).&#10;Plage de l'octet 3 : de … à … (172.16.20.x jusqu'à 172.16.27.x)&#10;VLANs inclus accidentellement : 172.16.21.0 (Personnel), 172.16.22.0 (Direction), 172.16.23.0 (Caméras), 172.16.24.0 (WiFi), 172.16.25.0 à 172.16.27.0&#10;L'intention était de bloquer uniquement … mais on bloque en réalité …"></textarea>
   <label class="q">D4.2 — Correction pour ne bloquer que 172.16.24.0 (WiFi Roussillon) :</label>
@@ -388,7 +388,7 @@ ip access-list extended COMPTA-PROTECTION
 
 <h2>5.5 D5 — ACL sur ROUTEUR-APT appliquée en OUT au lieu de IN</h2>
 <div class="dbg">
-  <div class="dbg-t">🐛 Symptôme : INTER-SITES-SEC existe mais les WiFi de tous les sites accèdent encore aux serveurs</div>
+  <div class="dbg-t">Symptôme : INTER-SITES-SEC existe mais les WiFi de tous les sites accèdent encore aux serveurs</div>
 <pre style="font-size:12px;background:none;border:none;padding:0;margin:0;">! ACL INTER-SITES-SEC correctement écrite MAIS :
 interface Serial0/0/0
  ip access-group INTER-SITES-SEC out    ← OUT au lieu de IN
@@ -398,7 +398,7 @@ Inbound  access list is not set
 Outbound access list is INTER-SITES-SEC</pre>
 </div>
 <div class="ex">
-  <div class="ex-t">📝 Analyse D5</div>
+  <div class="ex-t">Analyse D5</div>
   <label class="q">D5.1 — Expliquez pourquoi l'application OUT sur Serial0/0/0 (côté ROUTEUR-APT) ne bloque pas le WiFi de Roussillon :</label>
   <textarea class="rep rep-md" id="d5-analyse" placeholder="Le trafic WiFi Roussillon → serveurs Apt circule ainsi :&#10;PC-WiFi → ROUTEUR-ROUSSILLON → [Serial0/0/0 côté Rous.] → WAN → [Serial0/0/0 côté APT] → ROUTEUR-APT → serveurs&#10;&#10;L'ACL OUT sur Serial0/0/0 de ROUTEUR-APT filtre les paquets qui SORTENT vers Roussillon (sens APT → Roussillon).&#10;Les paquets WiFi → serveurs entrent par Serial0/0/0 (sens IN) et ne sont jamais évalués par cette ACL OUT.&#10;&#10;Sur quelle interface et dans quel sens doit-elle être appliquée : …"></textarea>
   <label class="q">D5.2 — Correction + vérification :</label>
@@ -407,7 +407,7 @@ Outbound access list is INTER-SITES-SEC</pre>
 
 <h2>5.6 D6 — Suppression accidentelle d'une interface ACL (no ip access-group)</h2>
 <div class="dbg">
-  <div class="dbg-t">🐛 Symptôme : après une mise à jour du routeur, les WiFi de Cucuron accèdent à nouveau aux réseaux privés locaux</div>
+  <div class="dbg-t">Symptôme : après une mise à jour du routeur, les WiFi de Cucuron accèdent à nouveau aux réseaux privés locaux</div>
 <pre style="font-size:12px;background:none;border:none;padding:0;margin:0;">! show ip interface G0/0.64 :
 Inbound  access list is not set    ← CUCURON-WIFI-ISO a disparu !
 Outbound access list is not set
@@ -420,7 +420,7 @@ Extended IP access list CUCURON-WIFI-ISO
   30 permit ip 172.16.64.0 0.0.0.255 any</pre>
 </div>
 <div class="ex">
-  <div class="ex-t">📝 Analyse D6</div>
+  <div class="ex-t">Analyse D6</div>
   <label class="q">D6.1 — Expliquez la différence entre « l'ACL est supprimée » et « l'ACL n'est plus appliquée sur l'interface ». Laquelle est la situation ici ?</label>
   <textarea class="rep rep-sm" id="d6-diff" placeholder="show access-lists montre que l'ACL CUCURON-WIFI-ISO existe encore avec ses 3 règles → elle n'a PAS été supprimée.&#10;show ip interface G0/0.64 montre 'Inbound access list is not set' → le lien entre l'interface et l'ACL a été rompu (commande 'no ip access-group' exécutée sur l'interface, probablement accidentellement).&#10;L'ACL existe mais … ne filtre aucun trafic tant qu'elle n'est pas … à une interface."></textarea>
   <label class="q">D6.2 — Ré-appliquez l'ACL et vérifiez :</label>
@@ -429,13 +429,13 @@ Extended IP access list CUCURON-WIFI-ISO
 
 <h2>5.7 D7 — Conflit entre INTER-SITES-SEC et trafic retour : connexion TCP asymétrique</h2>
 <div class="dbg">
-  <div class="dbg-t">🐛 Symptôme : le SYN de Comptabilité Saignon → serveur TCP 445 passe, mais la session TCP ne s'établit jamais</div>
+  <div class="dbg-t">Symptôme : le SYN de Comptabilité Saignon → serveur TCP 445 passe, mais la session TCP ne s'établit jamais</div>
 <pre style="font-size:12px;background:none;border:none;padding:0;margin:0;">! Observé en mode Simulation Packet Tracer :
 ! SYN (172.16.42.x → 172.16.10.50 TCP 445) : FORWARDED sur ROUTEUR-APT Serial0/0/1
 ! SYN-ACK retour (172.16.10.50 → 172.16.42.x) : DROPPED sur ROUTEUR-APT Serial0/0/1</pre>
 </div>
 <div class="ex">
-  <div class="ex-t">📝 Analyse D7</div>
+  <div class="ex-t">Analyse D7</div>
   <label class="q">D7.1 — Activez le mode Simulation dans Packet Tracer et reproduisez ce comportement. Expliquez pourquoi le paquet SYN-ACK retour est bloqué par INTER-SITES-SEC :</label>
   <textarea class="rep rep-md" id="d7-sim" placeholder="Mode Simulation : PDU Complex TCP depuis PC-Compta Saignon vers 172.16.10.50 port 445&#10;Observation :&#10;- SYN (source 172.16.42.x dest 172.16.10.50) : évalué par INTER-SITES-SEC en IN sur Serial0/0/1 → règle R6 permit tcp 172.16.42.0 … eq 445 → PERMIT&#10;- SYN-ACK retour (source 172.16.10.50 dest 172.16.42.x) : sort du serveur, entre en IN sur Serial0/0/1 (arrivant d'Apt ?) ou sort par …&#10;Attente : le SYN-ACK vient des serveurs, sort par l'interface LAN d'APT vers le WAN → règle évaluée sur le WAN en IN depuis Saignon → source = 172.16.10.50 → quelle règle correspond ?&#10;Résultat et cause du blocage : …"></textarea>
   <label class="q">D7.2 — Pour corriger ce problème de trafic retour, ajoutez une règle permit pour le trafic établi/réponse. Commandes et vérification :</label>
@@ -447,7 +447,7 @@ Extended IP access list CUCURON-WIFI-ISO
 <h1>6. Vérifications finales et dossier</h1>
 
 <div class="ex">
-  <div class="ex-t">📝 Vérifications globales</div>
+  <div class="ex-t">Vérifications globales</div>
   <label class="q">Résultat de <code>show running-config | section access-list</code> sur ROUTEUR-APT :</label>
   <textarea class="rep rep-xl" id="run-apt" placeholder="ip access-list extended INTER-SITES-SEC&#10; deny ip 172.16.24.0 0.0.0.255 172.16.10.0 0.0.0.255&#10; …&#10; permit ip any any"></textarea>
   <label class="q">Résultat de <code>show ip interface</code> sur les 3 interfaces WAN de ROUTEUR-APT (ligne « Inbound access list ») :</label>
@@ -455,31 +455,31 @@ Extended IP access list CUCURON-WIFI-ISO
 </div>
 
 <div class="ex">
-  <div class="ex-t">📋 Section 10 finale — Politique de sécurité complète 4 sites</div>
+  <div class="ex-t">Section 10 finale — Politique de sécurité complète 4 sites</div>
   <label class="q">Rédigez la section 10 consolidée (A1 + A2) : contexte, inventaire ACL par routeur, tableau de placement, résultats recette 24 tests, non-conformités corrigées, recommandations :</label>
   <textarea class="rep rep-xxl" id="dossier" placeholder="Section 10 — Politique de sécurité réseau — Provence Évasion (4 sites)&#10;&#10;10.1 Contexte&#10;Suite à l'incident de Cucuron (client WiFi accédant aux serveurs internes via le WAN), Axentis déploie ce jour une politique de sécurité étendue aux 4 sites.&#10;&#10;10.2 Inventaire des ACL déployées&#10;ROUTEUR-ROUSSILLON :&#10;  WIFI-RESTRICTION (G0/0.24 IN) — …&#10;  CAMERAS-ISOLATION (G0/0.23 IN) — …&#10;  PERSONNEL-RESTRICTIONS (G0/0.21 IN) — …&#10;&#10;ROUTEUR-SAIGNON :&#10;  COMPTA-PROTECTION (G0/0.41+42 IN) — …&#10;&#10;ROUTEUR-CUCURON :&#10;  CUCURON-WIFI-ISO (G0/0.64 IN) — …&#10;&#10;ROUTEUR-APT :&#10;  INTER-SITES-SEC (Serial0/0/0, Serial0/0/1, Serial0/1/0 IN) — …&#10;&#10;10.3 Tableau de placement&#10;Interface | ACL | Sens | Effet attendu&#10;…&#10;&#10;10.4 Résultats plan de recette&#10;Date : … — 24/24 conformes (ou X non-conformités corrigées)&#10;…&#10;&#10;10.5 Recommandations d'évolution&#10;…"></textarea>
 </div>
 
 <div class="ex">
-  <div class="ex-t">📸 Captures Packet Tracer</div>
+  <div class="ex-t">Captures Packet Tracer</div>
   <label class="q">Capture 1 — Topologie 4 sites avec toutes les ACL actives :</label>
   <div class="uz" onclick="document.getElementById('img1').click()">
     <input type="file" id="img1" accept="image/*" onchange="compImg(this.files[0],'pv1','ph1',b=>imgD.c1=b)">
-    <div class="uz-t">📎 Topologie 4 sites + ACL</div>
+    <div class="uz-t">Topologie 4 sites + ACL</div>
     <div class="uz-h" id="ph1">JPG / PNG</div>
     <img id="pv1" style="display:none;max-width:100%;margin-top:10px;">
   </div>
   <label class="q">Capture 2 — show access-lists INTER-SITES-SEC (avec compteurs après les 24 tests) :</label>
   <div class="uz" onclick="document.getElementById('img2').click()">
     <input type="file" id="img2" accept="image/*" onchange="compImg(this.files[0],'pv2','ph2',b=>imgD.c2=b)">
-    <div class="uz-t">📎 show access-lists INTER-SITES-SEC</div>
+    <div class="uz-t">show access-lists INTER-SITES-SEC</div>
     <div class="uz-h" id="ph2">JPG / PNG</div>
     <img id="pv2" style="display:none;max-width:100%;margin-top:10px;">
   </div>
   <label class="q">Capture 3 — Mode Simulation PT, paquet WiFi Cucuron bloqué en IN sur ROUTEUR-APT :</label>
   <div class="uz" onclick="document.getElementById('img3').click()">
     <input type="file" id="img3" accept="image/*" onchange="compImg(this.files[0],'pv3','ph3',b=>imgD.c3=b)">
-    <div class="uz-t">📎 Mode Simulation — paquet bloqué</div>
+    <div class="uz-t">Mode Simulation — paquet bloqué</div>
     <div class="uz-h" id="ph3">JPG / PNG</div>
     <img id="pv3" style="display:none;max-width:100%;margin-top:10px;">
   </div>
@@ -488,7 +488,7 @@ Extended IP access list CUCURON-WIFI-ISO
 <hr class="sep">
 <div class="ssyn">Auto-évaluation — Atelier 2 S9</div>
 <div style="margin:18px 0 10px;">
-  <div style="font-family:'Roboto',sans-serif;font-weight:700;color:var(--marine);font-size:13px;margin-bottom:10px;">📊 Évaluez votre maîtrise</div>
+  <div style="font-family:'Roboto',sans-serif;font-weight:700;color:var(--marine);font-size:13px;margin-bottom:10px;">Évaluez votre maîtrise</div>
   <div class="ae-row ae-hdr"><span>Critère</span><span style="text-align:center">★★★ Maîtrisé</span><span style="text-align:center">★★☆ En cours</span><span style="text-align:center">★☆☆ À revoir</span><span style="text-align:center">? Non traité</span></div>
   <div id="aec"></div>
 </div>
@@ -501,9 +501,9 @@ Extended IP access list CUCURON-WIFI-ISO
 </div>
 <div class="sbar">
   <div style="font-size:11px;color:#666;">Remplissez tous les champs avant de générer.</div>
-  <button class="btn" onclick="dl()">⬇ Télécharger mes réponses (.json)</button>
+  <button class="btn" onclick="dl()">Télécharger mes réponses (.json)</button>
 </div>
-<div class="toast" id="toast">✅ Fichier téléchargé !</div>
+<div class="toast" id="toast">Fichier téléchargé !</div>
 
 <script>
 document.getElementById('dat').valueAsDate=new Date();
@@ -881,7 +881,7 @@ function dl(){
     b.className = 'pe-reprise-btn';
     b.setAttribute('data-pe-reprise', '');
     b.title = 'Recharger un fichier JSON téléchargé lors d\'une séance précédente pour continuer le travail';
-    b.textContent = '⬆ Reprendre mon travail (.json)';
+    b.textContent = 'Reprendre mon travail (.json)';
 
     var inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';

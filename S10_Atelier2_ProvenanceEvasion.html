@@ -139,11 +139,11 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>1. Contexte — pourquoi chiffrer aussi la liaison inter-sites</h1>
 
 <div class="mise-en-situation">
-  <strong>📍 Mise en situation :</strong> En Atelier 1, vous avez sécurisé l'administration locale des 8 équipements grâce à SSH. Mais la communication entre les VLANs d'Administration d'Apt et de Roussillon transite par la liaison WAN inter-sites établie en S5-S6 — une liaison qui, dans un déploiement réel, traverserait Internet via les box des opérateurs. Aujourd'hui, vous allez chiffrer cette liaison grâce à un tunnel <strong>VPN IPsec site-à-site</strong> entre les routeurs R-Apt et R-Roussillon. En fin de séance, vous compléterez la <strong>Section 11 du dossier de déploiement</strong>.
+  <strong>Mise en situation :</strong> En Atelier 1, vous avez sécurisé l'administration locale des 8 équipements grâce à SSH. Mais la communication entre les VLANs d'Administration d'Apt et de Roussillon transite par la liaison WAN inter-sites établie en S5-S6 — une liaison qui, dans un déploiement réel, traverserait Internet via les box des opérateurs. Aujourd'hui, vous allez chiffrer cette liaison grâce à un tunnel <strong>VPN IPsec site-à-site</strong> entre les routeurs R-Apt et R-Roussillon. En fin de séance, vous compléterez la <strong>Section 11 du dossier de déploiement</strong>.
 </div>
 
 <div class="retenir">
-  <div class="retenir-titre">🎯 Objectifs de l'Atelier 2</div>
+  <div class="retenir-titre">Objectifs de l'Atelier 2</div>
   <ul>
     <li>Identifier les interfaces WAN de R-Apt et R-Roussillon utilisées comme extrémités du tunnel</li>
     <li>Configurer la Phase 1 ISAKMP/IKE (politique de sécurité + clé pré-partagée) sur les deux routeurs</li>
@@ -156,7 +156,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="consigne">
-  <strong>📋 Consigne :</strong> Ouvrez votre fichier <strong>PE_Complet_S10_Atelier1.pkt</strong> (créé en Atelier 1). Sauvegardez-le immédiatement sous le nouveau nom <strong>PE_Complet_S10_Atelier2.pkt</strong> avant toute modification.
+  <strong>Consigne :</strong> Ouvrez votre fichier <strong>PE_Complet_S10_Atelier1.pkt</strong> (créé en Atelier 1). Sauvegardez-le immédiatement sous le nouveau nom <strong>PE_Complet_S10_Atelier2.pkt</strong> avant toute modification.
 </div>
 
 <hr class="sep">
@@ -177,7 +177,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <p>Le tunnel s'appuie sur les interfaces WAN déjà configurées lors de l'interconnexion des sites (S5-S6). Retrouvez vos propres adresses pour les renseigner ci-dessous.</p>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 Exercice — Retrouvez vos adresses WAN</div>
+  <div class="exercice-titre">Exercice — Retrouvez vos adresses WAN</div>
   <label class="qlabel">Sur R-Apt, exécutez <code>show ip interface brief</code>. Identifiez l'interface qui relie le routeur vers Roussillon (liaison WAN inter-sites établie en S5-S6) et notez son adresse IP et son nom (ex. Serial0/0/0, GigabitEthernet0/1...) :</label>
   <textarea class="rep rep-sm" id="ex2-wan-apt" placeholder="Interface : … — Adresse IP : …"></textarea>
   <label class="qlabel">Sur R-Roussillon, faites de même pour l'interface WAN qui le relie vers Apt :</label>
@@ -205,7 +205,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 Exercice — Phase 1 sur R-Apt et R-Roussillon</div>
+  <div class="exercice-titre">Exercice — Phase 1 sur R-Apt et R-Roussillon</div>
   <label class="qlabel">Écrivez la configuration complète de la Phase 1 sur <strong>R-Apt</strong> (la clé pré-partagée est <code>ProvenceVPN2026!</code>, le peer est l'adresse WAN de R-Roussillon que vous avez notée en partie 2) :</label>
   <textarea class="rep rep-lg" id="ex3-cmd-apt" placeholder="R-Apt(config)# crypto isakmp policy 10&#10;…"></textarea>
   <label class="qlabel">Écrivez la configuration complète et symétrique de la Phase 1 sur <strong>R-Roussillon</strong> (peer = adresse WAN de R-Apt) :</label>
@@ -234,13 +234,13 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 Exercice — Phase 2 sur R-Apt</div>
+  <div class="exercice-titre">Exercice — Phase 2 sur R-Apt</div>
   <label class="qlabel">Écrivez la configuration complète de la Phase 2 sur <strong>R-Apt</strong> (ACL, transform-set, crypto map, application sur l'interface WAN identifiée en partie 2) :</label>
   <textarea class="rep rep-lg" id="ex4-cmd-apt" placeholder="R-Apt(config)# access-list 110 permit ip 192.168.14.0 0.0.0.15 192.168.24.0 0.0.0.15&#10;…"></textarea>
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 Exercice — Phase 2 sur R-Roussillon</div>
+  <div class="exercice-titre">Exercice — Phase 2 sur R-Roussillon</div>
   <label class="qlabel">Écrivez la configuration complète et <strong>symétrique</strong> de la Phase 2 sur <strong>R-Roussillon</strong> (attention au sens de l'ACL et à l'adresse du peer) :</label>
   <textarea class="rep rep-lg" id="ex4-cmd-rou" placeholder="R-Roussillon(config)# access-list 110 permit ip 192.168.24.0 0.0.0.15 192.168.14.0 0.0.0.15&#10;…"></textarea>
   <label class="qlabel">Q4.1 — Pourquoi l'ACL 110 de R-Roussillon doit-elle inverser l'ordre des réseaux source et destination par rapport à celle de R-Apt ?</label>
@@ -259,14 +259,14 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="pt-step"><span class="pt-num">Étape 2</span> Sur R-Apt, exécutez successivement <code>show crypto isakmp sa</code> puis <code>show crypto ipsec sa</code>.</div>
 
 <div class="exercice">
-  <div class="exercice-titre">🔍 Vérification de l'établissement du tunnel</div>
+  <div class="exercice-titre">Vérification de l'établissement du tunnel</div>
   <table class="test-table">
     <tr><th>Commande</th><th>Résultat attendu</th><th>Observé chez vous</th></tr>
     <tr><td><code>show crypto isakmp sa</code></td><td>Une SA à l'état QM_IDLE</td>
-      <td><select id="v1-res"><option value="">—</option><option>✅ Conforme</option><option>❌ Différent</option></select></td>
+      <td><select id="v1-res"><option value="">—</option><option>Conforme</option><option>Différent</option></select></td>
     </tr>
     <tr><td><code>show crypto ipsec sa</code></td><td>Compteurs « pkts encaps/decaps » non nuls</td>
-      <td><select id="v2-res"><option value="">—</option><option>✅ Conforme</option><option>❌ Différent</option></select></td>
+      <td><select id="v2-res"><option value="">—</option><option>Conforme</option><option>Différent</option></select></td>
     </tr>
   </table>
   <label class="qlabel">Q5.1 — Que signifie l'état <code>QM_IDLE</code> dans le résultat de <code>show crypto isakmp sa</code> ?</label>
@@ -283,12 +283,12 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>6. Scénario de dépannage</h1>
 
 <div class="approf">
-  <div class="approf-titre">🛠 Diagnostic d'une panne de tunnel VPN</div>
+  <div class="approf-titre">Diagnostic d'une panne de tunnel VPN</div>
   <p>Cette partie vous demande de réfléchir comme un technicien face à un dysfonctionnement, sans avoir la configuration complète sous les yeux.</p>
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">🛠 Scénario — Tunnel qui ne s'établit pas</div>
+  <div class="exercice-titre">Scénario — Tunnel qui ne s'établit pas</div>
   <p style="font-size:12px;margin-bottom:10px;">Un collègue a configuré le tunnel VPN entre Apt et Roussillon, mais le ping entre les deux VLANs Administration échoue toujours. Voici ce qu'il vous transmet :</p>
   <ul style="font-size:12px;margin-bottom:10px;">
     <li>Sur R-Apt, <code>crypto isakmp key ProvenceVPN2026! address &lt;WAN Roussillon&gt;</code> a bien été saisi.</li>
@@ -308,7 +308,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="dossier-section">
   <div class="dossier-titre">
-    <span>📄 Dossier de déploiement Provence Évasion</span>
+    <span>Dossier de déploiement Provence Évasion</span>
     <span class="dossier-num">Section 11</span>
   </div>
 
@@ -386,7 +386,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <!-- ══ SYNTHÈSE ══ -->
-<div class="section-synth-titre">🎯 Synthèse de l'Atelier 2</div>
+<div class="section-synth-titre">Synthèse de l'Atelier 2</div>
 
 <div class="conclusion">
   <p>Le tunnel VPN IPsec relie les routeurs <input class="inline-field" id="synth-1" placeholder="R-Apt"> et <input class="inline-field" id="synth-2" placeholder="R-Roussillon">, en sécurisant le trafic du VLAN <input class="inline-field" id="synth-3" placeholder="Administration"> entre les deux sites.</p>
@@ -396,7 +396,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <!-- AUTO-ÉVALUATION -->
 <div class="autoeval">
-  <div class="autoeval-title">🌟 Auto-évaluation</div>
+  <div class="autoeval-title">Auto-évaluation</div>
   <div class="ae-row ae-header">
     <div>Critère</div>
     <div style="text-align:center">★★★ Maîtrisé</div>
@@ -441,9 +441,9 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <!-- BARRE STICKY -->
 <div class="send-bar">
   <div class="send-info">Vérifiez que tous les champs sont remplis avant de générer le fichier.</div>
-  <button class="btn-send" onclick="genererJSON()">⬇ Télécharger mes réponses (.json)</button>
+  <button class="btn-send" onclick="genererJSON()">Télécharger mes réponses (.json)</button>
 </div>
-<div class="toast" id="toast">✅ Fichier téléchargé avec succès !</div>
+<div class="toast" id="toast">Fichier téléchargé avec succès !</div>
 
 <script>
 document.getElementById('eleve-date').valueAsDate = new Date();
@@ -845,7 +845,7 @@ function genererJSON(){
     b.className = 'pe-reprise-btn';
     b.setAttribute('data-pe-reprise', '');
     b.title = 'Recharger un fichier JSON téléchargé lors d\'une séance précédente pour continuer le travail';
-    b.textContent = '⬆ Reprendre mon travail (.json)';
+    b.textContent = 'Reprendre mon travail (.json)';
 
     var inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';

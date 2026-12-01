@@ -143,11 +143,11 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="content">
 
 <div class="mise-en-situation">
-  <strong>📍 Contexte :</strong> L'Atelier 1 a permis d'établir une première ébauche du plan de recette. Cet atelier d'approfondissement vous place en situation de technicien Axentis recevant des <strong>tickets d'incident</strong> sur des anomalies réelles, puis vous initie à la <strong>supervision Syslog</strong>, avant de finaliser et signer la <strong>Section 12</strong> complète du dossier de déploiement Provence Évasion.
+  <strong>Contexte :</strong> L'Atelier 1 a permis d'établir une première ébauche du plan de recette. Cet atelier d'approfondissement vous place en situation de technicien Axentis recevant des <strong>tickets d'incident</strong> sur des anomalies réelles, puis vous initie à la <strong>supervision Syslog</strong>, avant de finaliser et signer la <strong>Section 12</strong> complète du dossier de déploiement Provence Évasion.
 </div>
 
 <div class="attention">
-  <strong>⏱ Organisation de la séance (4h) :</strong> Comme pour l'Atelier 1, prenez le temps de bien diagnostiquer chaque ticket avant de corriger — c'est la démarche professionnelle qui compte, pas la rapidité. Répartition indicative : Partie 1 (15 min), Partie 2 — 3 tickets (1h30), Partie 3 — Syslog (1h10), Partie 4 — Section 12 (1h05).
+  <strong>Organisation de la séance (4h) :</strong> Comme pour l'Atelier 1, prenez le temps de bien diagnostiquer chaque ticket avant de corriger — c'est la démarche professionnelle qui compte, pas la rapidité. Répartition indicative : Partie 1 (15 min), Partie 2 — 3 tickets (1h30), Partie 3 — Syslog (1h10), Partie 4 — Section 12 (1h05).
 </div>
 
 <hr class="sep">
@@ -156,13 +156,13 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>1. Reprise de l'ébauche du plan de recette</h1>
 
 <div class="consigne">
-  <strong>📋 Consigne :</strong> Ouvrez votre fichier <strong>PE_4sites_S11Atelier1_[Nom]_[Prenom].pkt</strong>. Enregistrez-le sous <strong>PE_4sites_S11Atelier2_[Nom]_[Prenom].pkt</strong>.
+  <strong>Consigne :</strong> Ouvrez votre fichier <strong>PE_4sites_S11Atelier1_[Nom]_[Prenom].pkt</strong>. Enregistrez-le sous <strong>PE_4sites_S11Atelier2_[Nom]_[Prenom].pkt</strong>.
 </div>
 
 <div class="pt-step"><span class="pt-num">Étape 1</span> Votre professeur va à présent introduire <strong>trois anomalies</strong> dans votre topologie (modification ou suppression de configuration). Ne les corrigez pas immédiatement : diagnostiquez-les méthodiquement, comme un technicien recevant un ticket d'incident.</div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Rappel de l'Atelier 1</div>
+  <div class="exercice-titre">Rappel de l'Atelier 1</div>
   <label class="qlabel">Q1.1 — D'après votre ébauche de plan de recette, combien de tests étaient déjà non conformes avant l'introduction des nouvelles pannes ?</label>
   <textarea class="rep rep-xs" id="ex1-q1" placeholder="… tests non conformes"></textarea>
 </div>
@@ -175,14 +175,14 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h2>2.1 Ticket #01 — Le tunnel VPN entre Apt et Roussillon est tombé</h2>
 
 <div class="erreur-scenario">
-  <div class="erreur-scenario-titre">🎫 Ticket d'incident #01 — Signalé par : Laurent Ferracci, PDG</div>
+  <div class="erreur-scenario-titre">Ticket d'incident #01 — Signalé par : Laurent Ferracci, PDG</div>
   <p><em>"Je n'arrive plus à consulter les données de Roussillon depuis le siège. Le réseau local d'Apt fonctionne normalement par ailleurs."</em></p>
 </div>
 
 <div class="pt-step"><span class="pt-num">Étape 2</span> Exécutez <code>show crypto isakmp sa</code> puis <code>show crypto ipsec sa</code> sur R-Apt et sur R-Roussillon.</div>
 
 <div class="exercice">
-  <div class="exercice-titre">🔍 Diagnostic — Ticket #01</div>
+  <div class="exercice-titre">Diagnostic — Ticket #01</div>
   <label class="qlabel">Q2.1 — Copiez l'état affiché par <code>show crypto isakmp sa</code> sur R-Apt. La phase 1 est-elle établie (état QM_IDLE) ?</label>
   <textarea class="rep rep-sm" id="ex2-q1" placeholder="dst             src             state          conn-id  …&#10;État observé : …"></textarea>
   <label class="qlabel">Q2.2 — Comparez la politique ISAKMP (<code>show crypto isakmp policy</code>) et la clé pré-partagée des deux routeurs. Quelle incohérence identifiez-vous ?</label>
@@ -190,23 +190,23 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <label class="qlabel">Q2.3 — Indiquez la commande de correction exacte à appliquer, et sur quel(s) équipement(s) :</label>
   <textarea class="rep rep-sm" id="ex2-q3" placeholder="Router(config)# crypto isakmp key …"></textarea>
   <label class="qlabel">Q2.4 — Après correction, vérifiez à nouveau le tunnel. Le test T12 du plan de recette (Atelier 1) est-il désormais conforme ?</label>
-  <textarea class="rep rep-xs" id="ex2-q4" placeholder="show crypto isakmp sa : … — T12 : ✅ / ❌"></textarea>
+  <textarea class="rep rep-xs" id="ex2-q4" placeholder="show crypto isakmp sa : … — T12 : /"></textarea>
 </div>
 
 <h2>2.2 Ticket #02 — Cucuron ne résout plus les noms internes</h2>
 
 <div class="erreur-scenario">
-  <div class="erreur-scenario-titre">🎫 Ticket d'incident #02 — Signalé par : Responsable site Cucuron</div>
+  <div class="erreur-scenario-titre">Ticket d'incident #02 — Signalé par : Responsable site Cucuron</div>
   <p><em>"Depuis ce matin, on ne peut plus accéder au serveur de fichiers en tapant son nom. En revanche, ça fonctionne si on tape directement son adresse IP."</em></p>
 </div>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 Indice méthodologique</div>
+  <div class="retenir-titre">Indice méthodologique</div>
   <p>Si l'accès fonctionne par adresse IP mais pas par nom, le problème ne se situe ni sur le routage, ni sur le service visé lui-même : il se situe très précisément au niveau de la <strong>résolution de noms</strong>.</p>
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">🔍 Diagnostic — Ticket #02</div>
+  <div class="exercice-titre">Diagnostic — Ticket #02</div>
   <label class="qlabel">Q2.5 — Quelle commande exécutez-vous en priorité sur un PC de Cucuron pour confirmer le diagnostic ? Quel en est le résultat ?</label>
   <textarea class="rep rep-sm" id="ex2-q5" placeholder="Commande : … — Résultat observé : …"></textarea>
   <label class="qlabel">Q2.6 — Sur le routeur de Cucuron, vérifiez la configuration du serveur DNS déclaré (<code>show running-config | include name-server</code> ou équivalent côté PC). Quelle adresse est actuellement configurée, et est-elle correcte ?</label>
@@ -218,19 +218,19 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h2>2.3 Ticket #03 — Le Personnel de Roussillon n'accède plus au serveur de fichiers</h2>
 
 <div class="erreur-scenario">
-  <div class="erreur-scenario-titre">🎫 Ticket d'incident #03 — Signalé par : Responsable site Roussillon</div>
+  <div class="erreur-scenario-titre">Ticket d'incident #03 — Signalé par : Responsable site Roussillon</div>
   <p><em>"Le partage réseau ne répond plus du tout pour notre équipe, alors qu'il fonctionnait très bien hier. Pourtant, on peut toujours pinger le serveur sans problème."</em></p>
 </div>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 Indice méthodologique</div>
+  <div class="retenir-titre">Indice méthodologique</div>
   <p>Le ping (ICMP) fonctionne mais le service applicatif (partage de fichiers) échoue : le problème ne vient ni du routage, ni de la résolution de noms. Il faut chercher du côté du <strong>filtrage</strong> — une ACL appliquée trop largement, ou une règle mal ordonnée, peut bloquer un protocole précis tout en laissant passer l'ICMP.</p>
 </div>
 
 <div class="pt-step"><span class="pt-num">Étape 3</span> Sur le routeur concerné, exécutez <code>show access-lists</code> et observez attentivement l'<strong>ordre</strong> des règles et les compteurs de correspondance (matches).</div>
 
 <div class="exercice">
-  <div class="exercice-titre">🔍 Diagnostic — Ticket #03</div>
+  <div class="exercice-titre">Diagnostic — Ticket #03</div>
   <label class="qlabel">Q2.8 — Copiez la sortie de <code>show access-lists</code> sur le routeur concerné. Quelle règle bloque le trafic du partage de fichiers (numéro de ligne, port ou protocole concerné) ?</label>
   <textarea class="rep rep-md" id="ex2-q8" placeholder="Extended IP access list … &#10;10 …&#10;20 …&#10;Règle en cause : ligne … car …"></textarea>
   <label class="qlabel">Q2.9 — Expliquez pourquoi l'ordre des règles dans une ACL est déterminant : pourquoi une règle placée trop haut peut-elle bloquer un trafic qui devrait être autorisé plus bas ?</label>
@@ -265,7 +265,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 Exercice 3.1 — Configurer la supervision sur les 4 sites</div>
+  <div class="exercice-titre">Exercice 3.1 — Configurer la supervision sur les 4 sites</div>
   <label class="qlabel">Configurez l'envoi des logs vers <code>192.168.10.20</code> sur les 4 routeurs (Apt, Roussillon, Saignon, Cucuron). Notez ici les commandes appliquées sur R-Apt :</label>
   <textarea class="rep rep-md" id="ex3-q1" placeholder="R-Apt(config)# logging host 192.168.10.20&#10;…"></textarea>
 </div>
@@ -294,14 +294,14 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </table>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 Exercice 3.2 — Interpréter le journal</div>
+  <div class="exercice-titre">Exercice 3.2 — Interpréter le journal</div>
   <label class="qlabel">Q3.2 — Parmi vos 4 événements capturés, lequel mériterait selon vous une <strong>alerte immédiate</strong> envoyée à un administrateur, et lequel peut simplement être archivé pour consultation ultérieure ? Justifiez.</label>
   <textarea class="rep rep-md" id="ex3-q2" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q3.3 — Si vous observiez, en quelques minutes, dix tentatives SSH avec mot de passe erroné sur le même équipement, que pourriez-vous suspecter ? Quelle action recommanderiez-vous ?</label>
   <textarea class="rep rep-sm" id="ex3-q3" placeholder="Votre réponse…"></textarea>
   <div class="upload-zone" onclick="document.getElementById('img-1').click()">
     <input type="file" id="img-1" accept="image/*" onchange="compresserImage(this.files[0],'prev-1','hint-1',d=>imgData['img1']=d)" style="display:none;">
-    <div class="upload-text">📎 Capture : journal du serveur SRV-Syslog-Apt avec au moins 4 messages visibles</div>
+    <div class="upload-text">Capture : journal du serveur SRV-Syslog-Apt avec au moins 4 messages visibles</div>
     <div class="upload-hint" id="hint-1">Formats : JPG, PNG – compression automatique</div>
     <img id="prev-1" style="display:none; max-width:100%; margin-top:10px">
   </div>
@@ -311,13 +311,13 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="pt-step"><span class="pt-num">Étape 7</span> Passez en mode <strong>Simulation</strong>. Lancez un ping d'un PC d'Apt vers un PC de Roussillon (liaison protégée par le tunnel VPN), puis un ping d'un PC d'Apt vers un PC de Cucuron (liaison non protégée). Inspectez le contenu du paquet sur chaque liaison WAN.</div>
 
 <div class="exercice">
-  <div class="exercice-titre">🔍 Exercice 3.3 — Visualiser l'effet du chiffrement</div>
+  <div class="exercice-titre">Exercice 3.3 — Visualiser l'effet du chiffrement</div>
   <label class="qlabel">Q3.4 — Décrivez la différence observée dans le contenu du paquet entre la liaison Apt-Roussillon (chiffrée) et la liaison Apt-Cucuron (non chiffrée) :</label>
   <textarea class="rep rep-md" id="ex3-q4" placeholder="Votre réponse…"></textarea>
 </div>
 
 <div class="attention">
-  <strong>⚠ Limite pédagogique :</strong> Le service Syslog simulé par Packet Tracer reste basique : il n'offre pas de filtrage par gravité ni d'alertes automatiques comme un véritable outil de supervision (Centreon, Nagios, PRTG…). Il vous permet cependant de comprendre le principe fondamental : centraliser et historiser les événements réseau en un point unique.
+  <strong>Limite pédagogique :</strong> Le service Syslog simulé par Packet Tracer reste basique : il n'offre pas de filtrage par gravité ni d'alertes automatiques comme un véritable outil de supervision (Centreon, Nagios, PRTG…). Il vous permet cependant de comprendre le principe fondamental : centraliser et historiser les événements réseau en un point unique.
 </div>
 
 <hr class="sep">
@@ -327,7 +327,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="dossier-section">
   <div class="dossier-titre">
-    <span>📄 Dossier de déploiement Provence Évasion</span>
+    <span>Dossier de déploiement Provence Évasion</span>
     <span class="dossier-num">Section 12</span>
   </div>
 
@@ -338,16 +338,16 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <table class="dossier-table">
     <tr><th>#</th><th>Catégorie</th><th>Statut final</th><th>Commentaire</th></tr>
     <tr><td class="td-fixe">T01-T12</td><td class="td-fixe">Connectivité réseau</td>
-      <td><select id="dos12-cat1"><option value="">—</option><option>✅ Tous conformes</option><option>⚠️ Conformes après correction</option><option>❌ Non conformes</option></select></td>
+      <td><select id="dos12-cat1"><option value="">—</option><option>Tous conformes</option><option>Conformes après correction</option><option>Non conformes</option></select></td>
       <td><input type="text" id="dos12-cat1-com" placeholder="Commentaire…"></td></tr>
     <tr><td class="td-fixe">T13-T20</td><td class="td-fixe">Services réseau</td>
-      <td><select id="dos12-cat2"><option value="">—</option><option>✅ Tous conformes</option><option>⚠️ Conformes après correction</option><option>❌ Non conformes</option></select></td>
+      <td><select id="dos12-cat2"><option value="">—</option><option>Tous conformes</option><option>Conformes après correction</option><option>Non conformes</option></select></td>
       <td><input type="text" id="dos12-cat2-com" placeholder="Commentaire…"></td></tr>
     <tr><td class="td-fixe">T21-T27</td><td class="td-fixe">Sécurité (ACL, SSH, VPN)</td>
-      <td><select id="dos12-cat3"><option value="">—</option><option>✅ Tous conformes</option><option>⚠️ Conformes après correction</option><option>❌ Non conformes</option></select></td>
+      <td><select id="dos12-cat3"><option value="">—</option><option>Tous conformes</option><option>Conformes après correction</option><option>Non conformes</option></select></td>
       <td><input type="text" id="dos12-cat3-com" placeholder="Commentaire…"></td></tr>
     <tr><td class="td-fixe">—</td><td class="td-fixe">Supervision Syslog</td>
-      <td><select id="dos12-cat4"><option value="">—</option><option>✅ Opérationnelle</option><option>⚠️ Partiellement opérationnelle</option><option>❌ Non opérationnelle</option></select></td>
+      <td><select id="dos12-cat4"><option value="">—</option><option>Opérationnelle</option><option>Partiellement opérationnelle</option><option>Non opérationnelle</option></select></td>
       <td><input type="text" id="dos12-cat4-com" placeholder="Commentaire…"></td></tr>
   </table>
 
@@ -356,17 +356,17 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <table class="dossier-table">
     <tr><th>Indicateur revérifié</th><th>Résultat</th></tr>
     <tr><td class="td-fixe">T04 — Roussillon ↔ Saignon (connectivité)</td>
-      <td><select id="dos12-crosscheck-1"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td></tr>
+      <td><select id="dos12-crosscheck-1"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td></tr>
     <tr><td class="td-fixe">T15 — Résolution DNS depuis Saignon (services)</td>
-      <td><select id="dos12-crosscheck-2"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td></tr>
+      <td><select id="dos12-crosscheck-2"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td></tr>
     <tr><td class="td-fixe">T18 — Accès partage depuis Roussillon (Ticket #03 corrigé)</td>
-      <td><select id="dos12-crosscheck-3"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td></tr>
+      <td><select id="dos12-crosscheck-3"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td></tr>
     <tr><td class="td-fixe">T12 — Tunnel VPN Apt ↔ Roussillon (Ticket #01 corrigé)</td>
-      <td><select id="dos12-crosscheck-4"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td></tr>
+      <td><select id="dos12-crosscheck-4"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td></tr>
     <tr><td class="td-fixe">DNS Cucuron (Ticket #02 corrigé)</td>
-      <td><select id="dos12-crosscheck-5"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td></tr>
+      <td><select id="dos12-crosscheck-5"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td></tr>
     <tr><td class="td-fixe">Serveur Syslog reçoit bien les événements des 4 sites</td>
-      <td><select id="dos12-crosscheck-6"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td></tr>
+      <td><select id="dos12-crosscheck-6"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td></tr>
   </table>
 
   <h2>12.3 Justification et bilan de la campagne de validation</h2>
@@ -391,21 +391,21 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   </table>
 
   <div class="approf">
-    <div class="approf-titre">🔬 Extension future envisagée</div>
+    <div class="approf-titre">Extension future envisagée</div>
     <p>Le Generic Server Syslog de Packet Tracer reste une simulation pédagogique. Proposez, en 3 à 4 phrases, une évolution réaliste de la supervision de Provence Évasion en exploitation réelle (outil professionnel envisagé, ajout du SNMP, fréquence de consultation, alertes automatiques…) :</p>
     <textarea class="rep rep-md" id="dos12-extension" placeholder="En exploitation réelle, on pourrait déployer un outil de supervision tel que…"></textarea>
   </div>
 
   <div class="upload-zone" onclick="document.getElementById('img-2').click()">
     <input type="file" id="img-2" accept="image/*" onchange="compresserImage(this.files[0],'prev-2','hint-2',d=>imgData['img2']=d)" style="display:none;">
-    <div class="upload-text">📎 Capture finale : topologie complète des 4 sites, infrastructure validée</div>
+    <div class="upload-text">Capture finale : topologie complète des 4 sites, infrastructure validée</div>
     <div class="upload-hint" id="hint-2">Formats : JPG, PNG – compression automatique</div>
     <img id="prev-2" style="display:none; max-width:100%; margin-top:10px">
   </div>
 </div>
 
 <!-- ══ SYNTHÈSE ══ -->
-<div class="section-synth-titre">🎯 Synthèse de l'Atelier 2</div>
+<div class="section-synth-titre">Synthèse de l'Atelier 2</div>
 
 <div class="conclusion">
   <p>Le Ticket #01 était causé par une incohérence dans la <input class="inline-field" id="synth-1" style="width:160px" placeholder="négociation ISAKMP">, le Ticket #02 par une mauvaise configuration du <input class="inline-field" id="synth-2" placeholder="serveur DNS">, et le Ticket #03 par une <input class="inline-field" id="synth-3" style="width:140px" placeholder="ACL mal ordonnée">.</p>
@@ -415,7 +415,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <!-- AUTO-ÉVALUATION -->
 <div class="autoeval">
-  <div class="autoeval-title">🌟 Auto-évaluation</div>
+  <div class="autoeval-title">Auto-évaluation</div>
   <div class="ae-row ae-header">
     <div>Critère</div>
     <div style="text-align:center">★★★ Maîtrisé</div>
@@ -459,9 +459,9 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <!-- BARRE STICKY -->
 <div class="send-bar">
   <div class="send-info">Vérifiez que tous les champs et captures sont complétés avant de générer le fichier.</div>
-  <button class="btn-send" onclick="genererJSON()">⬇ Télécharger mes réponses (.json)</button>
+  <button class="btn-send" onclick="genererJSON()">Télécharger mes réponses (.json)</button>
 </div>
-<div class="toast" id="toast">✅ Fichier téléchargé avec succès !</div>
+<div class="toast" id="toast">Fichier téléchargé avec succès !</div>
 
 <script>
 document.getElementById('eleve-date').valueAsDate = new Date();
@@ -905,7 +905,7 @@ function genererJSON(){
     b.className = 'pe-reprise-btn';
     b.setAttribute('data-pe-reprise', '');
     b.title = 'Recharger un fichier JSON téléchargé lors d\'une séance précédente pour continuer le travail';
-    b.textContent = '⬆ Reprendre mon travail (.json)';
+    b.textContent = 'Reprendre mon travail (.json)';
 
     var inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';

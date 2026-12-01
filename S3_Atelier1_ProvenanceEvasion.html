@@ -135,11 +135,11 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>1. Contexte et objectifs de l'atelier</h1>
 
 <div class="mise-en-situation">
-  <strong>📍 Mise en situation :</strong> Vous êtes technicien chez Axentis Informatique, mandaté pour déployer le réseau du site de Roussillon (Mas des Ocres, hôtel-restaurant). Le câblage physique est posé, les équipements sont en rack. Votre mission aujourd'hui : configurer les VLANs sur le switch Cisco 2960, affecter chaque port à son VLAN, et mettre en place l'interface de gestion du switch. À la fin de l'atelier, les équipements du même VLAN doivent pouvoir communiquer entre eux. Le routage inter-VLAN sera abordé en Atelier 2.
+  <strong>Mise en situation :</strong> Vous êtes technicien chez Axentis Informatique, mandaté pour déployer le réseau du site de Roussillon (Mas des Ocres, hôtel-restaurant). Le câblage physique est posé, les équipements sont en rack. Votre mission aujourd'hui : configurer les VLANs sur le switch Cisco 2960, affecter chaque port à son VLAN, et mettre en place l'interface de gestion du switch. À la fin de l'atelier, les équipements du même VLAN doivent pouvoir communiquer entre eux. Le routage inter-VLAN sera abordé en Atelier 2.
 </div>
 
 <div class="retenir">
-  <div class="retenir-titre">🎯 Objectifs de l'Atelier 1</div>
+  <div class="retenir-titre">Objectifs de l'Atelier 1</div>
   <ul>
     <li>Récupérer la topologie Packet Tracer construite en S2 (fichier <strong>PE_Roussillon_S2.pkt</strong>)</li>
     <li>Créer les 4 VLANs du site de Roussillon sur le switch (VLAN 21, 22, 23, 24)</li>
@@ -170,7 +170,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice préliminaire — Lecture de topologie</div>
+  <div class="exercice-titre">Exercice préliminaire — Lecture de topologie</div>
   <label class="qlabel">Q1.1 — Sur la topologie ci-dessus, combien de VLANs distincts vont être créés ? Listez-les avec leur numéro et leur usage.</label>
   <textarea class="rep rep-sm" id="ex1-q1" placeholder="VLAN 21 : … — VLAN 22 : … etc."></textarea>
   <label class="qlabel">Q1.2 — Quel port du switch sera configuré en mode Trunk (et non en Access) ? Pourquoi ?</label>
@@ -185,7 +185,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>2. Ouverture et enrichissement du fichier Packet Tracer</h1>
 
 <div class="consigne">
-  <strong>📋 Consigne :</strong> Ouvrez votre fichier <strong>PE_Roussillon_S2.pkt</strong> (créé en S2). Si vous ne l'avez pas, utilisez le fichier fourni par votre professeur. Sauvegardez-le immédiatement sous le nouveau nom <strong>PE_Roussillon_S3_Atelier1.pkt</strong> avant toute modification.
+  <strong>Consigne :</strong> Ouvrez votre fichier <strong>PE_Roussillon_S2.pkt</strong> (créé en S2). Si vous ne l'avez pas, utilisez le fichier fourni par votre professeur. Sauvegardez-le immédiatement sous le nouveau nom <strong>PE_Roussillon_S3_Atelier1.pkt</strong> avant toute modification.
 </div>
 
 <h2>2.1 Enrichissement de la topologie</h2>
@@ -257,7 +257,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>3. Création des VLANs sur le switch</h1>
 
 <div class="consigne">
-  <strong>📋 Consigne :</strong> Cliquez sur le switch dans Packet Tracer → onglet <strong>CLI</strong>. Passez en mode configuration globale (<code>enable</code> puis <code>configure terminal</code>). Effectuez les étapes suivantes dans l'ordre.
+  <strong>Consigne :</strong> Cliquez sur le switch dans Packet Tracer → onglet <strong>CLI</strong>. Passez en mode configuration globale (<code>enable</code> puis <code>configure terminal</code>). Effectuez les étapes suivantes dans l'ordre.
 </div>
 
 <h2>3.1 Création des 4 VLANs</h2>
@@ -265,7 +265,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="pt-step"><span class="pt-num">Étape 1</span> Créez les 4 VLANs du site de Roussillon en leur donnant des noms explicites. Référez-vous aux commandes vues en cours.</div>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 À faire — Écrivez la séquence de commandes complète</div>
+  <div class="exercice-titre">À faire — Écrivez la séquence de commandes complète</div>
   <label class="qlabel">Rédigez les commandes IOS pour créer les 4 VLANs (21, 22, 23, 24) avec leurs noms. Incluez le début (<code>enable</code>, <code>configure terminal</code>) et la sauvegarde finale (<code>write memory</code>).</label>
   <textarea class="rep rep-lg" id="ex3-cmd-vlan" placeholder="Switch> enable&#10;Switch# configure terminal&#10;Switch(config)# vlan 21&#10;…"></textarea>
 </div>
@@ -273,7 +273,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="pt-step"><span class="pt-num">Étape 2</span> Tapez ces commandes dans le CLI Packet Tracer. Puis vérifiez avec <code>show vlan brief</code>.</div>
 
 <div class="exercice">
-  <div class="exercice-titre">🔍 Vérification — show vlan brief</div>
+  <div class="exercice-titre">Vérification — show vlan brief</div>
   <label class="qlabel">Q3.1 — Que montre la commande <code>show vlan brief</code> ? Combien de VLANs sont listés (y compris les VLANs système) ?</label>
   <textarea class="rep rep-sm" id="ex3-q1" placeholder="Votre réponse + copie partielle du résultat…"></textarea>
   <label class="qlabel">Q3.2 — Dans quelle colonne voit-on les ports affectés à chaque VLAN ? À ce stade, vos VLANs 21/22/23/24 ont-ils des ports affectés ? Pourquoi ?</label>
@@ -291,7 +291,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="pt-step"><span class="pt-num">Étape 3</span> Configurez le port <strong>Fa0/1</strong> en mode Access, VLAN 21. Vérifiez ensuite avec <code>show interfaces Fa0/1 switchport</code>.</div>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 À faire — Port Fa0/1 (PC-Personnel-1)</div>
+  <div class="exercice-titre">À faire — Port Fa0/1 (PC-Personnel-1)</div>
   <label class="qlabel">Écrivez les commandes pour configurer Fa0/1 en mode Access, VLAN 21, avec une description :</label>
   <textarea class="rep rep-md" id="ex4-cmd-fa01" placeholder="Switch(config)# interface FastEthernet0/1&#10;…"></textarea>
   <label class="qlabel">Q4.1 — Après <code>show interfaces Fa0/1 switchport</code>, quelle ligne indique le mode Access ? Quelle ligne indique le VLAN d'accès configuré ?</label>
@@ -301,7 +301,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="pt-step"><span class="pt-num">Étape 4</span> Configurez maintenant <strong>tous les ports restants</strong> du tableau de câblage (Fa0/2, Fa0/9, Fa0/17, Fa0/21) en mode Access avec leur VLAN respectif.</div>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 À faire — Configuration de tous les ports Access</div>
+  <div class="exercice-titre">À faire — Configuration de tous les ports Access</div>
   <label class="qlabel">Écrivez la séquence complète pour configurer les ports Fa0/2 (VLAN 21), Fa0/9 (VLAN 22), Fa0/17 (VLAN 23) et Fa0/21 (VLAN 24) :</label>
   <textarea class="rep rep-lg" id="ex4-cmd-all" placeholder="Switch(config)# interface FastEthernet0/2&#10;Switch(config-if)# switchport mode access&#10;…"></textarea>
 </div>
@@ -311,7 +311,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="pt-step"><span class="pt-num">Étape 5</span> Tapez à nouveau <code>show vlan brief</code> après avoir configuré tous les ports.</div>
 
 <div class="exercice">
-  <div class="exercice-titre">🔍 Vérification — Après configuration des ports</div>
+  <div class="exercice-titre">Vérification — Après configuration des ports</div>
   <label class="qlabel">Q4.2 — Copiez le résultat de <code>show vlan brief</code>. Les ports sont-ils bien affectés aux bons VLANs ? Vérifiez que Fa0/1 et Fa0/2 apparaissent dans la ligne VLAN 21, etc.</label>
   <textarea class="rep rep-lg" id="ex4-q2" placeholder="Copiez ici le résultat de la commande Packet Tracer…"></textarea>
   <label class="qlabel">Q4.3 — Le port Gi0/1 (vers le routeur) apparaît-il dans un VLAN ? Pourquoi n'est-il pas dans le <code>show vlan brief</code> des VLANs normaux ?</label>
@@ -329,7 +329,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="pt-step"><span class="pt-num">Étape 6</span> Configurez l'interface VLAN 24 du switch avec l'adresse IP <strong>192.168.24.2 / 255.255.255.240</strong> et définissez la passerelle par défaut <strong>192.168.24.1</strong>.</div>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 À faire — Interface de gestion VLAN 24</div>
+  <div class="exercice-titre">À faire — Interface de gestion VLAN 24</div>
   <label class="qlabel">Écrivez les commandes complètes pour configurer la SVI du VLAN 24 et la passerelle par défaut :</label>
   <textarea class="rep rep-md" id="ex5-cmd-svi" placeholder="Switch(config)# interface vlan 24&#10;…"></textarea>
   <label class="qlabel">Q5.1 — Après la commande <code>show interfaces vlan 24</code>, quel est l'état de l'interface (ligne 1 : "Vlan24 is …" et ligne 2 : "line protocol is …") ? Si elle est "down", que faut-il vérifier ?</label>
@@ -337,7 +337,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Question d'analyse — VLAN de gestion</div>
+  <div class="exercice-titre">Question d'analyse — VLAN de gestion</div>
   <label class="qlabel">Q5.2 — Depuis le PC-Admin-1 (VLAN 24, IP 192.168.24.10), vous essayez de pinguer l'IP de gestion du switch (192.168.24.2). La communication fonctionne-t-elle ? Expliquez pourquoi en termes de VLAN.</label>
   <textarea class="rep rep-sm" id="ex5-q2" placeholder="Oui / Non — Explication : …"></textarea>
   <label class="qlabel">Q5.3 — Depuis le PC-Personnel-1 (VLAN 21, IP 192.168.21.10), vous essayez de pinguer l'IP de gestion du switch (192.168.24.2). Sans routage inter-VLAN, cela fonctionne-t-il ? Justifiez.</label>
@@ -355,30 +355,30 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="pt-step"><span class="pt-num">Étape 7</span> Dans Packet Tracer, ouvrez le PC-Personnel-1 → onglet Desktop → Command Prompt. Tapez <code>ping 192.168.21.11</code> (PC-Personnel-2).</div>
 
 <div class="exercice">
-  <div class="exercice-titre">🔍 Tests de ping — Tableau de résultats</div>
-  <p style="font-size:12px;margin-bottom:10px;">Effectuez les pings suivants et notez les résultats dans le tableau. Pour chaque ping, indiquez : Succès ✅ ou Échec ❌, et une explication courte.</p>
+  <div class="exercice-titre">Tests de ping — Tableau de résultats</div>
+  <p style="font-size:12px;margin-bottom:10px;">Effectuez les pings suivants et notez les résultats dans le tableau. Pour chaque ping, indiquez : Succès ou Échec, et une explication courte.</p>
   <table class="data-table">
     <tr>
       <th>Depuis</th><th>Vers</th><th>Adresse cible</th><th>Résultat</th><th>Explication</th>
     </tr>
     <tr>
       <td>PC-Personnel-1</td><td>PC-Personnel-2</td><td>192.168.21.11</td>
-      <td><select id="ping-t1-res"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+      <td><select id="ping-t1-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="ping-t1-exp" placeholder="Même VLAN, même réseau…"></td>
     </tr>
     <tr>
       <td>PC-Personnel-1</td><td>PC-WiFi-1</td><td>192.168.22.10</td>
-      <td><select id="ping-t2-res"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+      <td><select id="ping-t2-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="ping-t2-exp" placeholder="VLANs différents, pas de routeur…"></td>
     </tr>
     <tr>
       <td>PC-Personnel-1</td><td>PC-Camera-1</td><td>192.168.23.10</td>
-      <td><select id="ping-t3-res"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+      <td><select id="ping-t3-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="ping-t3-exp" placeholder="VLANs différents…"></td>
     </tr>
     <tr>
       <td>PC-Admin-1</td><td>Switch (SVI)</td><td>192.168.24.2</td>
-      <td><select id="ping-t4-res"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+      <td><select id="ping-t4-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="ping-t4-exp" placeholder="Même VLAN de gestion…"></td>
     </tr>
   </table>
@@ -393,7 +393,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="pt-step"><span class="pt-num">Étape 8</span> Sauvegardez la configuration du switch avec <code>write memory</code> (ou <code>copy running-config startup-config</code>). Sauvegardez également le fichier Packet Tracer.</div>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 Commande de sauvegarde</div>
+  <div class="exercice-titre">Commande de sauvegarde</div>
   <label class="qlabel">Q6.3 — Quelle est la différence entre la <code>running-config</code> et la <code>startup-config</code> sur un équipement Cisco ? Que se passe-t-il si on éteint le switch sans sauvegarder ?</label>
   <textarea class="rep rep-sm" id="ex6-q3" placeholder="running-config : configuration en cours (RAM) — startup-config : …"></textarea>
 </div>
@@ -453,7 +453,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <hr class="sep">
 
 <!-- ══ SYNTHÈSE ══ -->
-<div class="section-synth-titre">🎯 Synthèse de l'Atelier 1</div>
+<div class="section-synth-titre">Synthèse de l'Atelier 1</div>
 
 <div class="conclusion">
   <p>Sur le site de Roussillon, j'ai créé <input class="inline-field" id="synth-1" placeholder="..."> VLANs : <input class="inline-field" id="synth-2" style="width:200px" placeholder="liste des VLANs">.</p>
@@ -464,7 +464,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <!-- AUTO-ÉVALUATION -->
 <div class="autoeval">
-  <div class="autoeval-title">🌟 Auto-évaluation</div>
+  <div class="autoeval-title">Auto-évaluation</div>
   <div class="ae-row ae-header">
     <div>Critère</div>
     <div style="text-align:center">★★★ Maîtrisé</div>
@@ -509,9 +509,9 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <!-- BARRE STICKY -->
 <div class="send-bar">
   <div class="send-info">Vérifiez que tous les champs sont remplis avant de générer le fichier.</div>
-  <button class="btn-send" onclick="genererJSON()">⬇ Télécharger mes réponses (.json)</button>
+  <button class="btn-send" onclick="genererJSON()">Télécharger mes réponses (.json)</button>
 </div>
-<div class="toast" id="toast">✅ Fichier téléchargé avec succès !</div>
+<div class="toast" id="toast">Fichier téléchargé avec succès !</div>
 
 <script>
 document.getElementById('eleve-date').valueAsDate = new Date();
@@ -908,7 +908,7 @@ function genererJSON(){
     b.className = 'pe-reprise-btn';
     b.setAttribute('data-pe-reprise', '');
     b.title = 'Recharger un fichier JSON téléchargé lors d\'une séance précédente pour continuer le travail';
-    b.textContent = '⬆ Reprendre mon travail (.json)';
+    b.textContent = 'Reprendre mon travail (.json)';
 
     var inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';

@@ -120,14 +120,14 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="content">
 
 <div class="consigne">
-  <strong>📋 Consignes générales :</strong> Tu travailles en autonomie sur ta maquette Packet Tracer Provence Évasion issue de S7 (4 sites opérationnels, DNS fonctionnel). Tu suis les étapes dans l'ordre. Durée : 4h. Travail individuel.
+  <strong>Consignes générales :</strong> Tu travailles en autonomie sur ta maquette Packet Tracer Provence Évasion issue de S7 (4 sites opérationnels, DNS fonctionnel). Tu suis les étapes dans l'ordre. Durée : 4h. Travail individuel.
 </div>
 
 <!-- ══ PHASE A ══ -->
 <h1>Phase A — Préparation et vérification de la topologie S7 <span class="duree-badge">~30 min</span></h1>
 
 <div class="mise-en-situation">
-  <strong>🎯 Objectif :</strong> Avant d'ajouter quoi que ce soit, s'assurer que la maquette S7 est pleinement fonctionnelle : routage inter-sites opérationnel, DNS résolvant les noms, et VLAN 15 (Serveurs) accessible depuis tous les sites.
+  <strong>Objectif :</strong> Avant d'ajouter quoi que ce soit, s'assurer que la maquette S7 est pleinement fonctionnelle : routage inter-sites opérationnel, DNS résolvant les noms, et VLAN 15 (Serveurs) accessible depuis tous les sites.
 </div>
 
 <div class="etape">
@@ -144,7 +144,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <textarea class="rep rep-sm" id="a1-1" placeholder="Cause probable : …&#10;Correction : …"></textarea>
 <div class="upload-zone" onclick="document.getElementById('img-1').click()">
   <input type="file" id="img-1" accept="image/*" onchange="compresserImage(this.files[0],'prev-1','hint-1',d=>imgData['img1']=d)" style="display:none;">
-  <div class="upload-text">📎 Capture : 4 pings réussis depuis PC-Apt vers les 3 sites</div>
+  <div class="upload-text">Capture : 4 pings réussis depuis PC-Apt vers les 3 sites</div>
   <div class="upload-hint" id="hint-1">Formats : JPG, PNG – compression automatique</div>
   <img id="prev-1" style="display:none; max-width:100%; margin-top:10px">
 </div>
@@ -177,7 +177,7 @@ Switch-Apt# write memory</div>
   <textarea class="rep rep-xs" id="b1-2" placeholder="Commande…"></textarea>
 <div class="upload-zone" onclick="document.getElementById('img-2').click()">
   <input type="file" id="img-2" accept="image/*" onchange="compresserImage(this.files[0],'prev-2','hint-2',d=>imgData['img2']=d)" style="display:none;">
-  <div class="upload-text">📎 Capture : show vlan brief sur le switch d'Apt</div>
+  <div class="upload-text">Capture : show vlan brief sur le switch d'Apt</div>
   <div class="upload-hint" id="hint-2">Formats : JPG, PNG – compression automatique</div>
   <img id="prev-2" style="display:none; max-width:100%; margin-top:10px">
 </div>
@@ -199,7 +199,7 @@ Switch-Apt# write memory</div>
   <textarea class="rep rep-sm" id="b2-2" placeholder="Résultat : …&#10;Chemin : PC-Apt → Switch Apt (VLAN 11) → Routeur Apt (192.168.11.1 → 192.168.15.1) → Switch Apt (VLAN 15) → NAS-APT"></textarea>
 <div class="upload-zone" onclick="document.getElementById('img-3').click()">
   <input type="file" id="img-3" accept="image/*" onchange="compresserImage(this.files[0],'prev-3','hint-3',d=>imgData['img3']=d)" style="display:none;">
-  <div class="upload-text">📎 Capture : IP Configuration de NAS-APT + ping vers passerelle</div>
+  <div class="upload-text">Capture : IP Configuration de NAS-APT + ping vers passerelle</div>
   <div class="upload-hint" id="hint-3">Formats : JPG, PNG – compression automatique</div>
   <img id="prev-3" style="display:none; max-width:100%; margin-top:10px">
 </div>
@@ -220,7 +220,7 @@ Switch-Apt# write memory</div>
   <textarea class="rep rep-xs" id="b3-2" placeholder="Compte : …  — Justification : …"></textarea>
 <div class="upload-zone" onclick="document.getElementById('img-4').click()">
   <input type="file" id="img-4" accept="image/*" onchange="compresserImage(this.files[0],'prev-4','hint-4',d=>imgData['img4']=d)" style="display:none;">
-  <div class="upload-text">📎 Capture : service FTP avec les 3 comptes configurés sur NAS-APT</div>
+  <div class="upload-text">Capture : service FTP avec les 3 comptes configurés sur NAS-APT</div>
   <div class="upload-hint" id="hint-4">Formats : JPG, PNG – compression automatique</div>
   <img id="prev-4" style="display:none; max-width:100%; margin-top:10px">
 </div>
@@ -232,7 +232,7 @@ Switch-Apt# write memory</div>
 <h1>Phase C — Configuration de NAS-Roussillon (site secondaire) <span class="duree-badge">~40 min</span></h1>
 
 <div class="mise-en-situation">
-  <strong>🎯 Objectif :</strong> Axentis a prévu un deuxième NAS à Roussillon pour stocker les données locales de ce site (réservations Roussillon, plannings locaux). Il doit être accessible depuis Roussillon mais aussi depuis le siège d'Apt.
+  <strong>Objectif :</strong> Axentis a prévu un deuxième NAS à Roussillon pour stocker les données locales de ce site (réservations Roussillon, plannings locaux). Il doit être accessible depuis Roussillon mais aussi depuis le siège d'Apt.
 </div>
 
 <div class="etape">
@@ -271,7 +271,7 @@ ftp> <span class="cm-val">quit</span>
   <textarea class="rep rep-sm" id="c2-2" placeholder="Votre réponse…"></textarea>
 <div class="upload-zone" onclick="document.getElementById('img-5').click()">
   <input type="file" id="img-5" accept="image/*" onchange="compresserImage(this.files[0],'prev-5','hint-5',d=>imgData['img5']=d)" style="display:none;">
-  <div class="upload-text">📎 Capture : FTP local Roussillon → NAS-Roussillon + connexion depuis Apt</div>
+  <div class="upload-text">Capture : FTP local Roussillon → NAS-Roussillon + connexion depuis Apt</div>
   <div class="upload-hint" id="hint-5">Formats : JPG, PNG – compression automatique</div>
   <img id="prev-5" style="display:none; max-width:100%; margin-top:10px">
 </div>
@@ -310,7 +310,7 @@ ftp> <span class="cm-val">quit</span>
   <textarea class="rep rep-sm" id="d1-1" placeholder="Test 1 (employe) : …&#10;Test 2 (direction) : …&#10;Test 3 (lecture) : …"></textarea>
 <div class="upload-zone" onclick="document.getElementById('img-6').click()">
   <input type="file" id="img-6" accept="image/*" onchange="compresserImage(this.files[0],'prev-6','hint-6',d=>imgData['img6']=d)" style="display:none;">
-  <div class="upload-text">📎 Capture : les 3 sessions FTP depuis PC-Apt (employe, direction, lecture)</div>
+  <div class="upload-text">Capture : les 3 sessions FTP depuis PC-Apt (employe, direction, lecture)</div>
   <div class="upload-hint" id="hint-6">Formats : JPG, PNG – compression automatique</div>
   <img id="prev-6" style="display:none; max-width:100%; margin-top:10px">
 </div>
@@ -341,7 +341,7 @@ ftp> <span class="cm-val">quit</span>
   <textarea class="rep rep-sm" id="d2-1" placeholder="Votre réponse…"></textarea>
 <div class="upload-zone" onclick="document.getElementById('img-7').click()">
   <input type="file" id="img-7" accept="image/*" onchange="compresserImage(this.files[0],'prev-7','hint-7',d=>imgData['img7']=d)" style="display:none;">
-  <div class="upload-text">📎 Capture : dir sur NAS-APT montrant les fichiers des 3 sites</div>
+  <div class="upload-text">Capture : dir sur NAS-APT montrant les fichiers des 3 sites</div>
   <div class="upload-hint" id="hint-7">Formats : JPG, PNG – compression automatique</div>
   <img id="prev-7" style="display:none; max-width:100%; margin-top:10px">
 </div>
@@ -362,7 +362,7 @@ ftp> <span class="cm-val">quit</span>
 <h1>Phase E — Section 9 du dossier de déploiement <span class="duree-badge">~60 min</span></h1>
 
 <div class="exercice-synth">
-  <div class="exercice-titre">📝 Rédaction complète de la Section 9 — Organisation des partages réseau</div>
+  <div class="exercice-titre">Rédaction complète de la Section 9 — Organisation des partages réseau</div>
 
   <label class="qlabel">S1 — Description des serveurs NAS. Complète le tableau de la section 9 :</label>
   <table class="data-table">
@@ -403,9 +403,9 @@ ftp> <span class="cm-val">quit</span>
 </div>
 <div class="send-bar">
   <div class="send-info">Vérifiez que tous les champs et captures sont complétés avant de générer le fichier.</div>
-  <button class="btn-send" onclick="genererJSON()">⬇ Télécharger mes réponses (.json)</button>
+  <button class="btn-send" onclick="genererJSON()">Télécharger mes réponses (.json)</button>
 </div>
-<div class="toast" id="toast">✅ Fichier téléchargé avec succès !</div>
+<div class="toast" id="toast">Fichier téléchargé avec succès !</div>
 <script>
 
 document.getElementById('eleve-date').valueAsDate = new Date();
@@ -441,7 +441,7 @@ function buildAE(criteres) {
   const NIVEAUX = ['★★★ Maîtrisé','★★☆ En cours','★☆☆ À revoir','? Non traité'];
   const VALS    = ['maitrise','en_cours','a_revoir','non_traite'];
   const c = document.getElementById('ae-container');
-  let h = '<div class="autoeval-title">🎯 Auto-évaluation</div>';
+  let h = '<div class="autoeval-title">Auto-évaluation</div>';
   h += '<div class="ae-row ae-header"><span>Critère</span><span>★★★</span><span>★★☆</span><span>★☆☆</span><span>?</span></div>';
   criteres.forEach((cr,i)=>{
     h += `<div class="ae-row"><span>${cr}</span>`;
@@ -886,7 +886,7 @@ function genererJSON() {
     b.className = 'pe-reprise-btn';
     b.setAttribute('data-pe-reprise', '');
     b.title = 'Recharger un fichier JSON téléchargé lors d\'une séance précédente pour continuer le travail';
-    b.textContent = '⬆ Reprendre mon travail (.json)';
+    b.textContent = 'Reprendre mon travail (.json)';
 
     var inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';

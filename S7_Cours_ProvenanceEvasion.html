@@ -167,7 +167,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>1. Pourquoi a-t-on besoin du DNS ?</h1>
 
 <div class="mise-en-situation">
-  <strong>📍 Mise en situation :</strong> L'infrastructure de Provence Évasion est maintenant interconnectée. Le siège d'Apt héberge un serveur NAS accessible à l'adresse <code>192.168.15.2</code>, un NVR à l'adresse <code>192.168.15.3</code>, et bientôt d'autres services. Laurent Ferracci doit retenir ces adresses pour accéder à ses serveurs. Ce n'est pas réaliste — et surtout, si une adresse change, tous les postes qui l'utilisent en dur devront être reconfigurés. La solution : un <strong>serveur DNS</strong>, installé à Apt, qui permet d'accéder à <code>nas.provence-evasion.local</code> au lieu de mémoriser <code>192.168.15.2</code>.
+  <strong>Mise en situation :</strong> L'infrastructure de Provence Évasion est maintenant interconnectée. Le siège d'Apt héberge un serveur NAS accessible à l'adresse <code>192.168.15.2</code>, un NVR à l'adresse <code>192.168.15.3</code>, et bientôt d'autres services. Laurent Ferracci doit retenir ces adresses pour accéder à ses serveurs. Ce n'est pas réaliste — et surtout, si une adresse change, tous les postes qui l'utilisent en dur devront être reconfigurés. La solution : un <strong>serveur DNS</strong>, installé à Apt, qui permet d'accéder à <code>nas.provence-evasion.local</code> au lieu de mémoriser <code>192.168.15.2</code>.
 </div>
 
 <h2>1.1 Le problème des adresses IP</h2>
@@ -180,7 +180,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <p>Il fallait donc inventer un système permettant d'associer un <strong>nom lisible</strong> (appelé <strong>nom de domaine</strong>) à une adresse IP. Ce système, c'est le <strong>DNS</strong> — <em>Domain Name System</em>.</p>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 À retenir — Définition du DNS</div>
+  <div class="retenir-titre">À retenir — Définition du DNS</div>
   <p>Le <strong>DNS (Domain Name System)</strong> est un service réseau qui traduit des noms de domaine en adresses IP, et inversement. C'est l'annuaire téléphonique d'Internet : vous cherchez un nom, il vous donne le numéro (l'adresse IP).</p>
   <p>Exemple : quand vous tapez <code>www.google.com</code> dans votre navigateur, le DNS traduit ce nom en une adresse IP (par exemple <code>142.250.185.68</code>) que votre machine utilise pour établir la connexion.</p>
 </div>
@@ -190,11 +190,11 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <p>Avec la croissance d'Internet, cette approche est devenue ingérable : le fichier était mis à jour plusieurs fois par semaine, chaque machine devait le télécharger régulièrement, et les conflits de noms se multipliaient. Le DNS, inventé en 1983 par Paul Mockapetris, a résolu ce problème en créant un système hiérarchique et distribué.</p>
 
 <div class="attention">
-  <strong>📁 Le fichier hosts existe encore !</strong> Sur chaque machine (Windows, Linux, macOS), le fichier <code>/etc/hosts</code> (ou <code>C:\Windows\System32\drivers\etc\hosts</code>) est consulté <em>avant</em> le DNS. C'est un mécanisme de résolution locale prioritaire. On peut y forcer des associations nom/IP — utile pour les tests, mais dangereux si un logiciel malveillant le modifie.
+  <strong>Le fichier hosts existe encore !</strong> Sur chaque machine (Windows, Linux, macOS), le fichier <code>/etc/hosts</code> (ou <code>C:\Windows\System32\drivers\etc\hosts</code>) est consulté <em>avant</em> le DNS. C'est un mécanisme de résolution locale prioritaire. On peut y forcer des associations nom/IP — utile pour les tests, mais dangereux si un logiciel malveillant le modifie.
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 1 — Comprendre le besoin</div>
+  <div class="exercice-titre">Exercice 1 — Comprendre le besoin</div>
 
   <label class="qlabel">Q1.1 — Sur l'infrastructure Provence Évasion, citez deux inconvénients concrets d'obliger les techniciens à mémoriser les adresses IP des serveurs plutôt que des noms.</label>
   <textarea class="rep rep-sm" id="ex1-q1" placeholder="Inconvénient 1 : …&#10;Inconvénient 2 : …"></textarea>
@@ -240,7 +240,7 @@ Autre exemple :
 <p>Dans la pratique, pour ne pas interroger la racine à chaque demande, les serveurs DNS utilisent un <strong>cache</strong> : ils mémorisent les réponses pendant une durée définie par le <strong>TTL</strong> (Time To Live). Une fois le TTL expiré, l'information est considérée périmée et une nouvelle requête est effectuée.</p>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 À retenir — Résolution récursive vs itérative</div>
+  <div class="retenir-titre">À retenir — Résolution récursive vs itérative</div>
   <p>Quand un client demande à son serveur DNS la résolution d'un nom, deux modes existent :</p>
   <ul>
     <li><strong>Résolution récursive :</strong> le serveur DNS prend en charge toute la résolution pour le client — il interroge les autres serveurs DNS jusqu'à obtenir la réponse finale, puis la retourne au client. C'est le mode habituel pour les clients.</li>
@@ -262,11 +262,11 @@ Autre exemple :
 </table>
 
 <div class="attention">
-  <strong>⚠ Attention — l'extension <code>.local</code></strong> est réservée au réseau local (mDNS/Bonjour chez Apple). Dans Packet Tracer, elle fonctionne parfaitement pour nos exercices. En production réelle, certains techniciens préfèrent <code>.lan</code> ou un sous-domaine interne de leur domaine public (ex : <code>interne.provence-evasion.fr</code>) pour éviter des conflits.
+  <strong>Attention — l'extension <code>.local</code></strong> est réservée au réseau local (mDNS/Bonjour chez Apple). Dans Packet Tracer, elle fonctionne parfaitement pour nos exercices. En production réelle, certains techniciens préfèrent <code>.lan</code> ou un sous-domaine interne de leur domaine public (ex : <code>interne.provence-evasion.fr</code>) pour éviter des conflits.
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 2 — Hiérarchie et noms de domaine</div>
+  <div class="exercice-titre">Exercice 2 — Hiérarchie et noms de domaine</div>
 
   <label class="qlabel">Q2.1 — Décomposez le FQDN suivant en indiquant chaque partie :</label>
   <p style="font-size:12px;background:var(--ciel-bg);padding:8px 12px;border-radius:5px;margin-bottom:8px;font-family:'Courier New',monospace;"><strong>nvr.provence-evasion.local</strong></p>
@@ -300,7 +300,7 @@ Autre exemple :
 <h2>3.1 La zone de résolution directe</h2>
 
 <div class="zone-card directe">
-  <div class="zc-titre">✅ Zone directe (Forward Lookup Zone)</div>
+  <div class="zc-titre">Zone directe (Forward Lookup Zone)</div>
   <p>La zone de résolution directe répond à la question : <em>"Quelle est l'adresse IP de ce nom ?"</em></p>
   <p>C'est la zone la plus utilisée. Elle contient des enregistrements qui associent des noms de domaine à des adresses IP (enregistrements de type <strong>A</strong> principalement).</p>
   <p><strong>Exemple :</strong> <code>nas.provence-evasion.local</code> → <code>192.168.15.2</code></p>
@@ -309,14 +309,14 @@ Autre exemple :
 <h2>3.2 La zone de résolution inverse</h2>
 
 <div class="zone-card inverse">
-  <div class="zc-titre">🔁 Zone inverse (Reverse Lookup Zone)</div>
+  <div class="zc-titre">Zone inverse (Reverse Lookup Zone)</div>
   <p>La zone de résolution inverse répond à la question : <em>"Quel est le nom associé à cette adresse IP ?"</em></p>
   <p>C'est l'opération symétrique de la résolution directe. Elle utilise des enregistrements de type <strong>PTR</strong> (Pointer Record). Le nom de la zone inverse est construit en inversant les octets du réseau, suivi de <code>.in-addr.arpa</code>.</p>
   <p><strong>Exemple :</strong> Pour le réseau <code>192.168.15.0/24</code>, la zone inverse est <code>15.168.192.in-addr.arpa</code>. L'enregistrement PTR associe <code>2</code> (le dernier octet de <code>192.168.15.2</code>) à <code>nas.provence-evasion.local</code>.</p>
 </div>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 À retenir — Pourquoi la zone inverse ?</div>
+  <div class="retenir-titre">À retenir — Pourquoi la zone inverse ?</div>
   <p>La zone inverse est utilisée par :</p>
   <ul>
     <li>Les outils de diagnostic réseau (<code>nslookup</code>, <code>dig</code>, <code>ping -a</code>) qui affichent des noms au lieu d'adresses IP.</li>
@@ -340,7 +340,7 @@ Autre exemple :
 </table>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 3 — Zones DNS de Provence Évasion</div>
+  <div class="exercice-titre">Exercice 3 — Zones DNS de Provence Évasion</div>
 
   <label class="qlabel">Q3.1 — Complétez la table d'enregistrements DNS pour la zone directe <code>provence-evasion.local</code> :</label>
   <table class="fill-table">
@@ -419,12 +419,12 @@ PC-Roussillon ←── Réponse : 217.160.x.x
 <p>Le serveur DNS d'Apt est configuré avec un <strong>forwarder</strong> (redirecteur) — une adresse de serveur DNS externe (ex : <code>8.8.8.8</code> de Google, ou <code>1.1.1.1</code> de Cloudflare) vers lequel il transmet les requêtes qu'il ne peut pas résoudre lui-même.</p>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 À retenir — Le port 53</div>
+  <div class="retenir-titre">À retenir — Le port 53</div>
   <p>Le DNS utilise le port <strong>53</strong>, en <strong>UDP</strong> pour les requêtes classiques (réponses &lt; 512 octets) et en <strong>TCP</strong> pour les transferts de zone entre serveurs DNS ou les réponses volumineuses. En termes de sécurité réseau, les ACL de Provence Évasion devront autoriser le trafic UDP/TCP port 53 entre les postes clients et le serveur DNS d'Apt.</p>
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 4 — Résolution DNS et diagnostics</div>
+  <div class="exercice-titre">Exercice 4 — Résolution DNS et diagnostics</div>
 
   <label class="qlabel">Q4.1 — Numérotez dans le bon ordre les étapes de résolution DNS lorsqu'un poste de Saignon demande l'adresse IP de <code>nas.provence-evasion.local</code> :</label>
   <table class="fill-table">
@@ -539,11 +539,11 @@ Address: 192.168.15.2
 </div>
 
 <div class="attention">
-  <strong>⚠ Rappel routage inter-sites :</strong> Pour qu'un poste du VLAN 21 (Roussillon) puisse interroger le DNS sur <code>192.168.15.1</code> (VLAN 15, Apt), le routage inter-sites doit être fonctionnel (configuré en S5-S6). Si le ping vers <code>192.168.15.1</code> échoue depuis Roussillon, la résolution DNS échouera aussi.
+  <strong>Rappel routage inter-sites :</strong> Pour qu'un poste du VLAN 21 (Roussillon) puisse interroger le DNS sur <code>192.168.15.1</code> (VLAN 15, Apt), le routage inter-sites doit être fonctionnel (configuré en S5-S6). Si le ping vers <code>192.168.15.1</code> échoue depuis Roussillon, la résolution DNS échouera aussi.
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 5 — Configuration et intégration</div>
+  <div class="exercice-titre">Exercice 5 — Configuration et intégration</div>
 
   <label class="qlabel">Q5.1 — Sur quel site est hébergé le serveur DNS de Provence Évasion ? Dans quel VLAN ? Justifiez ce choix.</label>
   <textarea class="rep rep-sm" id="ex5-q1" placeholder="Site : …  VLAN : …&#10;Justification : …"></textarea>
@@ -575,7 +575,7 @@ Address: 192.168.15.2
 <hr class="sep">
 
 <!-- ══ SYNTHÈSE ══ -->
-<div class="section-synth-titre">🎯 Synthèse — Complétez les phrases</div>
+<div class="section-synth-titre">Synthèse — Complétez les phrases</div>
 
 <div class="conclusion">
   <p>Le DNS signifie <input class="inline-field" id="synth-1" placeholder="..." style="width:200px"> et permet de traduire un <input class="inline-field" id="synth-2" placeholder="..." style="width:130px"> en <input class="inline-field" id="synth-3" placeholder="..."> .</p>
@@ -593,7 +593,7 @@ Address: 192.168.15.2
 
 <!-- AUTO-ÉVALUATION -->
 <div class="autoeval" style="margin-top:22px;">
-  <div class="autoeval-title">🌟 Auto-évaluation</div>
+  <div class="autoeval-title">Auto-évaluation</div>
   <div class="ae-row ae-header">
     <div>Critère</div>
     <div style="text-align:center">★★★ Maîtrisé</div>
@@ -640,9 +640,9 @@ Address: 192.168.15.2
 <!-- BARRE STICKY -->
 <div class="send-bar">
   <div class="send-info">Vérifiez que tous les champs sont remplis avant de générer le fichier.</div>
-  <button class="btn-send" onclick="genererJSON()">⬇ Télécharger mes réponses (.json)</button>
+  <button class="btn-send" onclick="genererJSON()">Télécharger mes réponses (.json)</button>
 </div>
-<div class="toast" id="toast">✅ Fichier téléchargé avec succès !</div>
+<div class="toast" id="toast">Fichier téléchargé avec succès !</div>
 
 <script>
 document.getElementById('eleve-date').valueAsDate = new Date();
@@ -1097,7 +1097,7 @@ function genererJSON(){
     b.className = 'pe-reprise-btn';
     b.setAttribute('data-pe-reprise', '');
     b.title = 'Recharger un fichier JSON téléchargé lors d\'une séance précédente pour continuer le travail';
-    b.textContent = '⬆ Reprendre mon travail (.json)';
+    b.textContent = 'Reprendre mon travail (.json)';
 
     var inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';

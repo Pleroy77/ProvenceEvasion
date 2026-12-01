@@ -359,7 +359,7 @@ GigabitEthernet0/3    10.0.0.9       YES manual up                    up</div>
 <hr class="sep">
 
 <!-- ══════════════════════════════════════════════ -->
-<div class="section-synth-titre">🎯 Synthèse — Complétez les phrases clés</div>
+<div class="section-synth-titre">Synthèse — Complétez les phrases clés</div>
 <div class="conclusion">
   <p>Le routeur opère à la couche <input class="inline-field" id="synth-1" placeholder="?"> du modèle OSI et prend ses décisions en se basant sur les adresses <input class="inline-field" id="synth-2" placeholder="?">.</p>
   <p>Une route <em>Connected</em> (C) apparaît automatiquement quand une interface est <input class="inline-field" id="synth-3" placeholder="?"> et <input class="inline-field" id="synth-4" placeholder="?">.</p>
@@ -383,9 +383,9 @@ GigabitEthernet0/3    10.0.0.9       YES manual up                    up</div>
 
 <div class="send-bar">
   <div class="send-info">Vérifiez que tous les champs sont remplis avant de générer le fichier.</div>
-  <button class="btn-send" onclick="genererJSON()">⬇ Télécharger mes réponses (.json)</button>
+  <button class="btn-send" onclick="genererJSON()">Télécharger mes réponses (.json)</button>
 </div>
-<div id="toast">✅ Fichier JSON téléchargé avec succès !</div>
+<div id="toast">Fichier JSON téléchargé avec succès !</div>
 
 <script>
 document.getElementById('eleve-date').valueAsDate = new Date();
@@ -805,7 +805,7 @@ function genererJSON(){
     b.className = 'pe-reprise-btn';
     b.setAttribute('data-pe-reprise', '');
     b.title = 'Recharger un fichier JSON téléchargé lors d\'une séance précédente pour continuer le travail';
-    b.textContent = '⬆ Reprendre mon travail (.json)';
+    b.textContent = 'Reprendre mon travail (.json)';
 
     var inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';

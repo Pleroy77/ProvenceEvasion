@@ -108,7 +108,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     <input type="date" id="eleve-date">
   </div>
   <table class="comp-table">
-    <tr><th class="th-head">✔</th><th class="th-head">Code</th><th class="th-head">Compétence</th><th class="th-head">Bloc</th></tr>
+    <tr><th class="th-head"></th><th class="th-head">Code</th><th class="th-head">Compétence</th><th class="th-head">Bloc</th></tr>
     <tr class="tr-bloc"><td colspan="4">Bloc 1 — Concevoir, réaliser, maintenir</td></tr>
     <tr class="tr-odd"><td class="td-check"><span class="chk-off">☐</span></td><td class="td-code">C03</td><td>Participer à un projet</td><td>Bloc 1</td></tr>
     <tr class="tr-even"><td class="td-check"><span class="chk-on">☑</span></td><td class="td-code">C07</td><td>Réaliser des maquettes et prototypes</td><td>Bloc 1</td></tr>
@@ -129,7 +129,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>1. Contexte et objectifs de l'atelier</h1>
 
 <div class="mise-en-situation">
-  <strong>🏨 Mission Axentis :</strong> Après avoir configuré le DHCP sur le site d'Apt (Atelier 1), vous devez maintenant déployer le même service sur le site de Roussillon (Mas des Ocres). Ce deuxième atelier est plus exigeant : vous travaillerez en plus grande autonomie, vous créerez une réservation pour le NAS du site, et vous devrez diagnostiquer et corriger une configuration DHCP volontairement buguée fournie par votre professeur.
+  <strong>Mission Axentis :</strong> Après avoir configuré le DHCP sur le site d'Apt (Atelier 1), vous devez maintenant déployer le même service sur le site de Roussillon (Mas des Ocres). Ce deuxième atelier est plus exigeant : vous travaillerez en plus grande autonomie, vous créerez une réservation pour le NAS du site, et vous devrez diagnostiquer et corriger une configuration DHCP volontairement buguée fournie par votre professeur.
 </div>
 
 <p><strong>À l'issue de cet atelier, vous serez capable de :</strong></p>
@@ -142,7 +142,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </ul>
 
 <div class="consigne">
-  <strong>📋 Fichier de départ :</strong> Ouvrez le fichier <strong>PE_Roussillon_S3_Atelier2.pkt</strong> (topologie Roussillon avec VLANs et trunk configurés). Sauvegardez-le sous <strong>PE_Roussillon_S4_Atelier2.pkt</strong>.
+  <strong>Fichier de départ :</strong> Ouvrez le fichier <strong>PE_Roussillon_S3_Atelier2.pkt</strong> (topologie Roussillon avec VLANs et trunk configurés). Sauvegardez-le sous <strong>PE_Roussillon_S4_Atelier2.pkt</strong>.
 </div>
 
 <h2>1.1 Rappel du plan d'adressage — Site de Roussillon</h2>
@@ -156,7 +156,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </table>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Analyse préalable</div>
+  <div class="exercice-titre">Analyse préalable</div>
   <label class="qlabel">Q1.1 — Combien de pools DHCP allez-vous créer sur le routeur de Roussillon ? Pourquoi pas autant que de VLANs ?</label>
   <textarea class="rep rep-sm" id="q1-1" placeholder="Nombre de pools : …&#10;Raison : …"></textarea>
   <label class="qlabel">Q1.2 — Quel est le masque en notation décimale pour le VLAN 21 (/26) ? Et pour le VLAN 22 (/25) ?</label>
@@ -185,7 +185,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <label class="qlabel">DT1.3 — Capture : topologie Packet Tracer Roussillon avec les adresses IP affichées</label>
   <div class="upload-zone" onclick="document.getElementById('img-topo').click()">
     <input type="file" id="img-topo" accept="image/*" onchange="compresserImage(this,'prev-topo','hint-topo',function(b){imgs['topo']=b;})">
-    <div class="upload-text">📎 Déposer la capture de la topologie PT</div>
+    <div class="upload-text">Déposer la capture de la topologie PT</div>
     <div class="upload-hint" id="hint-topo">Formats : JPG, PNG – compression automatique</div>
     <img id="prev-topo" style="display:none;max-width:100%;margin-top:10px;">
   </div>
@@ -196,7 +196,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>3. Réservation DHCP — Le NAS de Roussillon</h1>
 
 <div class="mise-en-situation">
-  <strong>💾 Contexte :</strong> Le NAS (Network Attached Storage) du VLAN 21 (Personnel Roussillon) sert de serveur de fichiers partagés pour toute l'équipe du site. Il doit toujours être joignable à l'adresse fixe <strong>192.168.21.5</strong>. Son adresse MAC se trouve dans Packet Tracer : cliquez sur le NAS → Config → FastEthernet0.
+  <strong>Contexte :</strong> Le NAS (Network Attached Storage) du VLAN 21 (Personnel Roussillon) sert de serveur de fichiers partagés pour toute l'équipe du site. Il doit toujours être joignable à l'adresse fixe <strong>192.168.21.5</strong>. Son adresse MAC se trouve dans Packet Tracer : cliquez sur le NAS → Config → FastEthernet0.
 </div>
 
 <div class="dossier-section">
@@ -218,7 +218,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>4. Diagnostic et correction d'erreurs DHCP</h1>
 
 <div class="mise-en-situation">
-  <strong>🔧 Scénario :</strong> Votre professeur vous fournit un fichier Packet Tracer <strong>PE_Debug_S4.pkt</strong> contenant une configuration DHCP avec plusieurs erreurs volontaires. Les PC affichent des adresses incorrectes ou APIPA. Votre mission : identifier chaque erreur, expliquer ce qu'elle provoque, et la corriger.
+  <strong>Scénario :</strong> Votre professeur vous fournit un fichier Packet Tracer <strong>PE_Debug_S4.pkt</strong> contenant une configuration DHCP avec plusieurs erreurs volontaires. Les PC affichent des adresses incorrectes ou APIPA. Votre mission : identifier chaque erreur, expliquer ce qu'elle provoque, et la corriger.
 </div>
 
 <h2>4.1 Méthodologie de diagnostic</h2>
@@ -259,7 +259,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>5. Défi — Simulation d'une panne et renouvellement de bail</h1>
 
 <div class="defi-box">
-  <div class="defi-titre">🏆 Défi (pour aller plus loin)</div>
+  <div class="defi-titre">Défi (pour aller plus loin)</div>
   <p style="margin-bottom:10px;">Ce défi simule un scénario réel : un technicien Axentis vous appelle pour signaler qu'un PC du VLAN 21 (Personnel Roussillon) a obtenu une adresse en double avec une imprimante. La liaison réseau est instable.</p>
   <ol style="margin:0 0 10px 18px;line-height:1.9;">
     <li>Identifiez dans le binding quel bail est en conflit</li>
@@ -272,7 +272,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <label class="qlabel">D2 — Après résolution : résultat de <code>show ip dhcp binding</code> (vérification finale)</label>
   <div class="upload-zone" onclick="document.getElementById('img-defi').click()">
     <input type="file" id="img-defi" accept="image/*" onchange="compresserImage(this,'prev-defi','hint-defi',function(b){imgs['defi']=b;})">
-    <div class="upload-text">📎 Déposer la capture finale show ip dhcp binding</div>
+    <div class="upload-text">Déposer la capture finale show ip dhcp binding</div>
     <div class="upload-hint" id="hint-defi">Formats : JPG, PNG – compression automatique</div>
     <img id="prev-defi" style="display:none;max-width:100%;margin-top:10px;">
   </div>
@@ -287,14 +287,14 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <label class="qlabel">DT4.1 — Capture : <code>show ip dhcp binding</code> final sur Roussillon (tous baux corrects)</label>
   <div class="upload-zone" onclick="document.getElementById('img-binding').click()">
     <input type="file" id="img-binding" accept="image/*" onchange="compresserImage(this,'prev-binding','hint-binding',function(b){imgs['binding']=b;})">
-    <div class="upload-text">📎 Déposer la capture show ip dhcp binding</div>
+    <div class="upload-text">Déposer la capture show ip dhcp binding</div>
     <div class="upload-hint" id="hint-binding">Formats : JPG, PNG – compression automatique</div>
     <img id="prev-binding" style="display:none;max-width:100%;margin-top:10px;">
   </div>
   <label class="qlabel">DT4.2 — Capture : <code>show running-config | section dhcp</code> (configuration complète)</label>
   <div class="upload-zone" onclick="document.getElementById('img-config').click()">
     <input type="file" id="img-config" accept="image/*" onchange="compresserImage(this,'prev-config','hint-config',function(b){imgs['config']=b;})">
-    <div class="upload-text">📎 Déposer la capture show running-config section dhcp</div>
+    <div class="upload-text">Déposer la capture show running-config section dhcp</div>
     <div class="upload-hint" id="hint-config">Formats : JPG, PNG – compression automatique</div>
     <img id="prev-config" style="display:none;max-width:100%;margin-top:10px;">
   </div>
@@ -308,7 +308,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <!-- AUTO-ÉVALUATION -->
 <div class="autoeval">
-  <div class="autoeval-titre">⭐ Auto-évaluation — S4 Atelier 2</div>
+  <div class="autoeval-titre">Auto-évaluation — S4 Atelier 2</div>
   <div id="ae-container"></div>
 </div>
 
@@ -320,9 +320,9 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="send-bar">
   <div class="send-info">Remplissez toutes les zones et déposez vos captures avant de télécharger.</div>
-  <button class="btn-send" onclick="genererJSON()">⬇ Télécharger mes réponses (.json)</button>
+  <button class="btn-send" onclick="genererJSON()">Télécharger mes réponses (.json)</button>
 </div>
-<div class="toast" id="toast">✅ Fichier téléchargé avec succès !</div>
+<div class="toast" id="toast">Fichier téléchargé avec succès !</div>
 
 <script>
 document.getElementById('eleve-date').valueAsDate = new Date();
@@ -771,7 +771,7 @@ function genererJSON() {
     b.className = 'pe-reprise-btn';
     b.setAttribute('data-pe-reprise', '');
     b.title = 'Recharger un fichier JSON téléchargé lors d\'une séance précédente pour continuer le travail';
-    b.textContent = '⬆ Reprendre mon travail (.json)';
+    b.textContent = 'Reprendre mon travail (.json)';
 
     var inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';

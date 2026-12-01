@@ -142,7 +142,7 @@ footer{background:var(--marine);color:#fff;padding:8px 24px;display:flex;justify
 <div class="content">
 
 <div class="consigne">
-  <strong>📋 Point de départ :</strong> Ouvrez votre fichier <code>PE_S5A1_[Nom]_[Prenom].pkt</code> sauvegardé lors de l'Atelier 1. Router-Apt et Router-Roussillon sont déjà configurés. Aujourd'hui vous finalisez l'interconnexion avec Saignon et Cucuron, puis vous réalisez la campagne de tests complète pour la <strong>Section 6 du dossier</strong>.
+  <strong>Point de départ :</strong> Ouvrez votre fichier <code>PE_S5A1_[Nom]_[Prenom].pkt</code> sauvegardé lors de l'Atelier 1. Router-Apt et Router-Roussillon sont déjà configurés. Aujourd'hui vous finalisez l'interconnexion avec Saignon et Cucuron, puis vous réalisez la campagne de tests complète pour la <strong>Section 6 du dossier</strong>.
 </div>
 
 <!-- ══════════════════════════════════════════════ -->
@@ -154,11 +154,11 @@ footer{background:var(--marine);color:#fff;padding:8px 24px;display:flex;justify
   <tr><th>#</th><th>Source</th><th>Cible</th><th>Adresse</th><th>Résultat</th></tr>
   <tr>
     <td>V1</td><td><span class="badge-apt">PC-Apt-1</span></td><td>PC-Rous-1</td><td class="td-code">192.168.21.10</td>
-    <td><select id="v1"><option value="">—</option><option>✅ OK</option><option>❌ KO – à corriger</option></select></td>
+    <td><select id="v1"><option value="">—</option><option>OK</option><option>KO – à corriger</option></select></td>
   </tr>
   <tr>
     <td>V2</td><td><span class="badge-rous">PC-Rous-1</span></td><td>PC-Apt-1</td><td class="td-code">192.168.11.10</td>
-    <td><select id="v2"><option value="">—</option><option>✅ OK</option><option>❌ KO – à corriger</option></select></td>
+    <td><select id="v2"><option value="">—</option><option>OK</option><option>KO – à corriger</option></select></td>
   </tr>
 </table>
 
@@ -219,7 +219,7 @@ Router-Saig# write memory</div>
 <textarea class="rep rep-xl" id="q2-1" placeholder="Codes: C - connected, S - static …&#10;&#10;C  10.0.0.4/30 …&#10;C  192.168.31.0/26 …&#10;S* 0.0.0.0/0 [1/0] via 10.0.0.5"></textarea>
 
 <label class="qlabel"><span class="num-q">3</span>Testez le ping de Router-Saig vers Router-Apt (10.0.0.5). Notez le résultat et expliquez ce qu'il prouve.</label>
-<textarea class="rep rep-md" id="q2-2" placeholder="Résultat : ✅ / ❌ — Ce que ça prouve : …"></textarea>
+<textarea class="rep rep-md" id="q2-2" placeholder="Résultat : / — Ce que ça prouve : …"></textarea>
 
 <hr class="sep">
 
@@ -227,7 +227,7 @@ Router-Saig# write memory</div>
 <h1>Étape 3 — Configuration de Router-Cucuron (en autonomie)</h1>
 
 <div class="consigne">
-  <strong>📋 Consigne :</strong> Configurez Router-Cucuron de manière autonome. Utilisez les informations du plan d'adressage ci-dessous. La démarche est identique à Saignon.
+  <strong>Consigne :</strong> Configurez Router-Cucuron de manière autonome. Utilisez les informations du plan d'adressage ci-dessous. La démarche est identique à Saignon.
 </div>
 
 <table class="data-table">
@@ -293,7 +293,7 @@ Router-Apt# write memory</div>
 <label class="qlabel"><span class="num-q">8</span>Faites une capture d'écran de votre topologie Packet Tracer complète à ce stade (4 routeurs + 4 switches + 4 PCs + toutes les liaisons).</label>
 <div class="upload-zone" onclick="document.getElementById('img-topo').click()">
   <input type="file" id="img-topo" accept="image/*" onchange="compresserImage(this,'prev-topo','hint-topo',b64=>{imgData['topo']=b64})">
-  <div class="upload-text">📎 Déposer votre capture — topologie 4 sites complète</div>
+  <div class="upload-text">Déposer votre capture — topologie 4 sites complète</div>
   <div class="upload-hint" id="hint-topo">Formats : JPG, PNG – compression automatique</div>
   <img id="prev-topo" style="display:none;max-width:100%;margin-top:10px;border-radius:6px;">
 </div>
@@ -310,22 +310,22 @@ Router-Apt# write memory</div>
   <tr><th>#</th><th>Source</th><th>Cible</th><th>IP cible</th><th>Résultat</th><th>Commentaire</th></tr>
   <tr>
     <td>1</td><td><span class="badge-saig">PC-Saig-1</span></td><td>Passerelle VLAN 31</td><td class="td-code">192.168.31.1</td>
-    <td><select id="p1-r"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option><option>⚠ Partiel</option></select></td>
+    <td><select id="p1-r"><option value="">—</option><option>Succès</option><option>Échec</option><option>Partiel</option></select></td>
     <td><input class="inline-input" id="p1-c" placeholder="Commentaire…"></td>
   </tr>
   <tr>
     <td>2</td><td><span class="badge-cuc">PC-Cuc-1</span></td><td>Passerelle VLAN 41</td><td class="td-code">192.168.41.1</td>
-    <td><select id="p2-r"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option><option>⚠ Partiel</option></select></td>
+    <td><select id="p2-r"><option value="">—</option><option>Succès</option><option>Échec</option><option>Partiel</option></select></td>
     <td><input class="inline-input" id="p2-c" placeholder="Commentaire…"></td>
   </tr>
   <tr>
     <td>3</td><td><span class="badge-apt">Router-Apt</span></td><td>Router-Saig (WAN)</td><td class="td-code">10.0.0.6</td>
-    <td><select id="p3-r"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option><option>⚠ Partiel</option></select></td>
+    <td><select id="p3-r"><option value="">—</option><option>Succès</option><option>Échec</option><option>Partiel</option></select></td>
     <td><input class="inline-input" id="p3-c" placeholder="Commentaire…"></td>
   </tr>
   <tr>
     <td>4</td><td><span class="badge-apt">Router-Apt</span></td><td>Router-Cuc (WAN)</td><td class="td-code">10.0.0.10</td>
-    <td><select id="p4-r"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option><option>⚠ Partiel</option></select></td>
+    <td><select id="p4-r"><option value="">—</option><option>Succès</option><option>Échec</option><option>Partiel</option></select></td>
     <td><input class="inline-input" id="p4-c" placeholder="Commentaire…"></td>
   </tr>
 </table>
@@ -335,22 +335,22 @@ Router-Apt# write memory</div>
   <tr><th>#</th><th>Source</th><th>Cible</th><th>IP cible</th><th>Résultat</th><th>Routeurs traversés</th></tr>
   <tr>
     <td>5</td><td><span class="badge-apt">PC-Apt-1</span></td><td>PC-Saig-1</td><td class="td-code">192.168.31.10</td>
-    <td><select id="p5-r"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option><option>⚠ Partiel</option></select></td>
+    <td><select id="p5-r"><option value="">—</option><option>Succès</option><option>Échec</option><option>Partiel</option></select></td>
     <td><input class="inline-input" id="p5-c" placeholder="Apt → Saig"></td>
   </tr>
   <tr>
     <td>6</td><td><span class="badge-saig">PC-Saig-1</span></td><td>PC-Apt-1</td><td class="td-code">192.168.11.10</td>
-    <td><select id="p6-r"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option><option>⚠ Partiel</option></select></td>
+    <td><select id="p6-r"><option value="">—</option><option>Succès</option><option>Échec</option><option>Partiel</option></select></td>
     <td><input class="inline-input" id="p6-c" placeholder="Saig → Apt"></td>
   </tr>
   <tr>
     <td>7</td><td><span class="badge-apt">PC-Apt-1</span></td><td>PC-Cuc-1</td><td class="td-code">192.168.41.10</td>
-    <td><select id="p7-r"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option><option>⚠ Partiel</option></select></td>
+    <td><select id="p7-r"><option value="">—</option><option>Succès</option><option>Échec</option><option>Partiel</option></select></td>
     <td><input class="inline-input" id="p7-c" placeholder="Apt → Cuc"></td>
   </tr>
   <tr>
     <td>8</td><td><span class="badge-cuc">PC-Cuc-1</span></td><td>PC-Apt-1</td><td class="td-code">192.168.11.10</td>
-    <td><select id="p8-r"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option><option>⚠ Partiel</option></select></td>
+    <td><select id="p8-r"><option value="">—</option><option>Succès</option><option>Échec</option><option>Partiel</option></select></td>
     <td><input class="inline-input" id="p8-c" placeholder="Cuc → Apt"></td>
   </tr>
 </table>
@@ -363,22 +363,22 @@ Router-Apt# write memory</div>
   <tr><th>#</th><th>Source</th><th>Cible</th><th>IP cible</th><th>Résultat</th><th>Chemin complet</th></tr>
   <tr>
     <td>9</td><td><span class="badge-rous">PC-Rous-1</span></td><td>PC-Saig-1</td><td class="td-code">192.168.31.10</td>
-    <td><select id="p9-r"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option><option>⚠ Partiel</option></select></td>
+    <td><select id="p9-r"><option value="">—</option><option>Succès</option><option>Échec</option><option>Partiel</option></select></td>
     <td><input class="inline-input" id="p9-c" placeholder="Rous → Apt → Saig"></td>
   </tr>
   <tr>
     <td>10</td><td><span class="badge-rous">PC-Rous-1</span></td><td>PC-Cuc-1</td><td class="td-code">192.168.41.10</td>
-    <td><select id="p10-r"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option><option>⚠ Partiel</option></select></td>
+    <td><select id="p10-r"><option value="">—</option><option>Succès</option><option>Échec</option><option>Partiel</option></select></td>
     <td><input class="inline-input" id="p10-c" placeholder="Rous → Apt → Cuc"></td>
   </tr>
   <tr>
     <td>11</td><td><span class="badge-saig">PC-Saig-1</span></td><td>PC-Cuc-1</td><td class="td-code">192.168.41.10</td>
-    <td><select id="p11-r"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option><option>⚠ Partiel</option></select></td>
+    <td><select id="p11-r"><option value="">—</option><option>Succès</option><option>Échec</option><option>Partiel</option></select></td>
     <td><input class="inline-input" id="p11-c" placeholder="Saig → Apt → Cuc"></td>
   </tr>
   <tr>
     <td>12</td><td><span class="badge-cuc">PC-Cuc-1</span></td><td>PC-Rous-1</td><td class="td-code">192.168.21.10</td>
-    <td><select id="p12-r"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option><option>⚠ Partiel</option></select></td>
+    <td><select id="p12-r"><option value="">—</option><option>Succès</option><option>Échec</option><option>Partiel</option></select></td>
     <td><input class="inline-input" id="p12-c" placeholder="Cuc → Apt → Rous"></td>
   </tr>
 </table>
@@ -386,7 +386,7 @@ Router-Apt# write memory</div>
 <label class="qlabel"><span class="num-q">9</span>Faites une capture d'écran montrant un ping réussi entre deux sites secondaires (test 11 ou 12 de préférence).</label>
 <div class="upload-zone" onclick="document.getElementById('img-ping').click()">
   <input type="file" id="img-ping" accept="image/*" onchange="compresserImage(this,'prev-ping','hint-ping',b64=>{imgData['ping']=b64})">
-  <div class="upload-text">📎 Déposer votre capture — ping inter-sites secondaires</div>
+  <div class="upload-text">Déposer votre capture — ping inter-sites secondaires</div>
   <div class="upload-hint" id="hint-ping">Formats : JPG, PNG – compression automatique</div>
   <img id="prev-ping" style="display:none;max-width:100%;margin-top:10px;border-radius:6px;">
 </div>
@@ -434,7 +434,7 @@ Router-Apt# write memory</div>
 <label class="qlabel"><span class="num-q">12</span>Faites une capture d'écran de la topologie Packet Tracer finale avec les annotations d'adresses IP (au moins les IPs WAN visibles). Ce schéma sera collé dans la Section 6 du dossier.</label>
 <div class="upload-zone" onclick="document.getElementById('img-final').click()">
   <input type="file" id="img-final" accept="image/*" onchange="compresserImage(this,'prev-final','hint-final',b64=>{imgData['final']=b64})">
-  <div class="upload-text">📎 Déposer votre schéma de topologie finale (Section 6)</div>
+  <div class="upload-text">Déposer votre schéma de topologie finale (Section 6)</div>
   <div class="upload-hint" id="hint-final">Formats : JPG, PNG – compression automatique</div>
   <img id="prev-final" style="display:none;max-width:100%;margin-top:10px;border-radius:6px;">
 </div>
@@ -451,13 +451,13 @@ Router-Apt# write memory</div>
 <textarea class="rep rep-md" id="q8-2" placeholder="Avantage principal : …"></textarea>
 
 <div class="consigne">
-  <strong>💾 Sauvegarde finale :</strong> Enregistrez votre fichier Packet Tracer sous le nom <code>PE_S5_FINAL_[Nom]_[Prenom].pkt</code>. Il servira de point de départ pour la S6 (tests de conformité et débogage).
+  <strong>Sauvegarde finale :</strong> Enregistrez votre fichier Packet Tracer sous le nom <code>PE_S5_FINAL_[Nom]_[Prenom].pkt</code>. Il servira de point de départ pour la S6 (tests de conformité et débogage).
 </div>
 
 <hr class="sep">
 
 <!-- SYNTHÈSE -->
-<div class="section-synth-titre">🎯 Bilan de l'atelier 2 — Complétez</div>
+<div class="section-synth-titre">Bilan de l'atelier 2 — Complétez</div>
 <div class="conclusion">
   <p>Au total, Router-Apt possède <input class="inline-field" id="s1" placeholder="?"> routes statiques vers les sites secondaires, réparties en <input class="inline-field" id="s2" placeholder="?"> par site × <input class="inline-field" id="s3" placeholder="?"> sites.</p>
   <p>Les routeurs secondaires n'ont besoin que d'<input class="inline-field" id="s4" placeholder="?"> route(s) car ils n'ont qu'un seul chemin de sortie : la <input class="inline-field" id="s5" placeholder="?">.</p>
@@ -478,9 +478,9 @@ Router-Apt# write memory</div>
 
 <div class="send-bar">
   <div class="send-info">Sauvegardez PE_S5_FINAL_[Nom]_[Prenom].pkt avant de générer le JSON !</div>
-  <button class="btn-send" onclick="genererJSON()">⬇ Télécharger mes réponses (.json)</button>
+  <button class="btn-send" onclick="genererJSON()">Télécharger mes réponses (.json)</button>
 </div>
-<div id="toast">✅ Fichier JSON téléchargé avec succès !</div>
+<div id="toast">Fichier JSON téléchargé avec succès !</div>
 
 <script>
 document.getElementById('eleve-date').valueAsDate = new Date();
@@ -940,7 +940,7 @@ function genererJSON(){
     b.className = 'pe-reprise-btn';
     b.setAttribute('data-pe-reprise', '');
     b.title = 'Recharger un fichier JSON téléchargé lors d\'une séance précédente pour continuer le travail';
-    b.textContent = '⬆ Reprendre mon travail (.json)';
+    b.textContent = 'Reprendre mon travail (.json)';
 
     var inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';

@@ -122,19 +122,19 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>1. Pourquoi valider une infrastructure avant sa mise en service</h1>
 
 <div class="mise-en-situation">
-  <strong>📍 Mise en situation :</strong> Depuis S1, vous avez construit pas à pas l'ensemble de l'infrastructure réseau de Provence Évasion : adressage IP, VLANs, routage inter-sites, DNS, partages de fichiers, ACL de sécurité, SSH et VPN. Sur le papier, tout est prêt. Mais avant qu'Axentis Informatique ne remette officiellement le réseau à Laurent Ferracci, une étape reste obligatoire : <strong>prouver</strong>, de façon méthodique et documentée, que chaque fonction attendue marche réellement. C'est le rôle du <strong>plan de recette</strong>.
+  <strong>Mise en situation :</strong> Depuis S1, vous avez construit pas à pas l'ensemble de l'infrastructure réseau de Provence Évasion : adressage IP, VLANs, routage inter-sites, DNS, partages de fichiers, ACL de sécurité, SSH et VPN. Sur le papier, tout est prêt. Mais avant qu'Axentis Informatique ne remette officiellement le réseau à Laurent Ferracci, une étape reste obligatoire : <strong>prouver</strong>, de façon méthodique et documentée, que chaque fonction attendue marche réellement. C'est le rôle du <strong>plan de recette</strong>.
 </div>
 
 <h2>1.1 Le plan de recette : une méthode, pas une improvisation</h2>
 <p>Un <strong>plan de recette</strong> est un document qui liste, de façon systématique, l'ensemble des tests à effectuer pour vérifier qu'une installation est conforme au cahier des charges. Contrairement à un test « au hasard » lancé pendant la configuration, le plan de recette est <strong>préparé en amont</strong> à partir des besoins exprimés par le client (ici, le cahier des charges Axentis), puis exécuté méthodiquement, et enfin <strong>signé</strong> pour acter la conformité de la livraison.</p>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 Structure d'une ligne de plan de recette</div>
+  <div class="retenir-titre">Structure d'une ligne de plan de recette</div>
   <p>Chaque test du plan de recette comporte au minimum : un <strong>identifiant</strong> (ex. T01), une <strong>description</strong> du test à réaliser, le <strong>résultat attendu</strong> (déduit du cahier des charges), le <strong>résultat obtenu</strong> (constaté pendant le test), et un <strong>statut</strong> (conforme / non conforme). On y ajoute généralement la date du test et le nom du testeur.</p>
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 1 — Comprendre le rôle du plan de recette</div>
+  <div class="exercice-titre">Exercice 1 — Comprendre le rôle du plan de recette</div>
   <label class="qlabel">Q1.1 — Pourquoi le plan de recette doit-il être préparé <em>avant</em> de commencer les tests, et non pendant ?</label>
   <textarea class="rep rep-sm" id="ex1-q1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q1.2 — Le cahier des charges Axentis (besoin B1) exige que le WiFi clients soit « totalement séparé » du réseau interne. Formulez un test de plan de recette qui permettrait de vérifier ce besoin précis, avec son résultat attendu.</label>
@@ -181,7 +181,7 @@ Serial0/0/0            10.0.12.1       YES manual up       up
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 Exercice 2 — Lire des sorties de diagnostic</div>
+  <div class="exercice-titre">Exercice 2 — Lire des sorties de diagnostic</div>
   <label class="qlabel">Q2.1 — Dans la sortie de <code>traceroute</code> ci-dessus, combien de routeurs intermédiaires sont traversés entre R-Apt et 192.168.40.10 ? Justifiez avec les adresses affichées.</label>
   <textarea class="rep rep-sm" id="ex2-q1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q2.2 — La sortie de <code>show access-lists</code> indique 14 matches sur la première règle <code>deny</code>. Que pouvez-vous en déduire sur l'activité du réseau, en lien avec le contexte VLAN WiFi (24) → Serveurs (10) ?</label>
@@ -199,18 +199,18 @@ Serial0/0/0            10.0.12.1       YES manual up       up
 
 <table class="data-table">
   <tr><th>ID</th><th>Test</th><th>Résultat attendu</th><th>Résultat obtenu</th><th>Statut</th></tr>
-  <tr><td class="center">T01</td><td class="left">Ping PC-Accueil-Apt (VLAN 10) → Serveur DNS (VLAN 10)</td><td class="left">Réponse ICMP, 0 % de perte</td><td class="left">5/5 réponses reçues</td><td class="center">✅ Conforme</td></tr>
-  <tr><td class="center">T02</td><td class="left">Connexion SSH depuis PC-Admin-1 vers SW-Roussillon</td><td class="left">Authentification réussie, session chiffrée</td><td class="left">Connexion établie en SSHv2</td><td class="center">✅ Conforme</td></tr>
-  <tr><td class="center">T03</td><td class="left">Ping VLAN 24 (WiFi clients, Apt) → VLAN 10 (Serveurs, Apt)</td><td class="left">Échec — paquet bloqué par l'ACL de sécurité</td><td class="left">Délai d'attente dépassé (timeout)</td><td class="center">✅ Conforme</td></tr>
-  <tr><td class="center">T04</td><td class="left">Connexion Telnet vers R-Apt</td><td class="left">Échec — Telnet désactivé sur les lignes vty</td><td class="left">Connexion refusée</td><td class="center">✅ Conforme</td></tr>
+  <tr><td class="center">T01</td><td class="left">Ping PC-Accueil-Apt (VLAN 10) → Serveur DNS (VLAN 10)</td><td class="left">Réponse ICMP, 0 % de perte</td><td class="left">5/5 réponses reçues</td><td class="center">Conforme</td></tr>
+  <tr><td class="center">T02</td><td class="left">Connexion SSH depuis PC-Admin-1 vers SW-Roussillon</td><td class="left">Authentification réussie, session chiffrée</td><td class="left">Connexion établie en SSHv2</td><td class="center">Conforme</td></tr>
+  <tr><td class="center">T03</td><td class="left">Ping VLAN 24 (WiFi clients, Apt) → VLAN 10 (Serveurs, Apt)</td><td class="left">Échec — paquet bloqué par l'ACL de sécurité</td><td class="left">Délai d'attente dépassé (timeout)</td><td class="center">Conforme</td></tr>
+  <tr><td class="center">T04</td><td class="left">Connexion Telnet vers R-Apt</td><td class="left">Échec — Telnet désactivé sur les lignes vty</td><td class="left">Connexion refusée</td><td class="center">Conforme</td></tr>
 </table>
 
 <div class="attention">
-  <strong>⚠ Un résultat « attendu » peut être un échec :</strong> Le test T03 est <strong>conforme</strong> alors que le ping échoue ! Dans un plan de recette, ce qui compte n'est pas que tout fonctionne, mais que le comportement <strong>observé corresponde au comportement voulu</strong> par le cahier des charges. Un test mal interprété (« ça ne marche pas, c'est un problème ») peut faire passer une sécurité correctement configurée pour une anomalie.
+  <strong>Un résultat « attendu » peut être un échec :</strong> Le test T03 est <strong>conforme</strong> alors que le ping échoue ! Dans un plan de recette, ce qui compte n'est pas que tout fonctionne, mais que le comportement <strong>observé corresponde au comportement voulu</strong> par le cahier des charges. Un test mal interprété (« ça ne marche pas, c'est un problème ») peut faire passer une sécurité correctement configurée pour une anomalie.
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 Exercice 3 — Compléter le plan de recette</div>
+  <div class="exercice-titre">Exercice 3 — Compléter le plan de recette</div>
   <label class="qlabel">Q3.1 — Rédigez une ligne T05 de plan de recette qui vérifierait le bon fonctionnement du serveur de fichiers partagé pour le VLAN Personnel d'un site (description, résultat attendu) :</label>
   <textarea class="rep rep-md" id="ex3-q1" placeholder="Description du test : … — Résultat attendu : …"></textarea>
   <label class="qlabel">Q3.2 — Rédigez une ligne T06 qui vérifierait que les caméras IP (VLAN dédié) restent isolées du reste du réseau interne :</label>
@@ -228,7 +228,7 @@ Serial0/0/0            10.0.12.1       YES manual up       up
 <p>Le plan de recette répond à une question précise : « à un instant donné, le réseau est-il conforme ? ». Mais un réseau professionnel évolue en permanence : un câble se débranche, un service tombe en panne à 3 h du matin, une interface sature. La <strong>supervision réseau</strong> consiste à observer <strong>en continu</strong> l'état des équipements et des services, afin de détecter une anomalie le plus tôt possible — idéalement avant que l'utilisateur ne s'en aperçoive.</p>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 Deux démarches complémentaires</div>
+  <div class="retenir-titre">Deux démarches complémentaires</div>
   <p><strong>Test de conformité (recette)</strong> : ponctuel, réalisé à la livraison ou après une modification, documenté dans un plan de recette signé.<br>
   <strong>Supervision</strong> : continue, automatisée, réalisée tout au long de l'exploitation du réseau, généralement via des outils dédiés qui centralisent et historisent les informations.</p>
 </div>
@@ -242,11 +242,11 @@ Serial0/0/0            10.0.12.1       YES manual up       up
 </ul>
 
 <div class="attention">
-  <strong>⚠ Limite pédagogique :</strong> Cisco Packet Tracer ne simule pas correctement SNMP ni un véritable tableau de bord de supervision. En revanche, il simule un <strong>serveur Syslog</strong> fonctionnel via le service « Syslog » d'un Generic Server. C'est donc cet outil que vous mettrez en pratique dans l'Atelier 2 de cette séance, pour comprendre le principe de la supervision sans en avoir tous les outils professionnels.
+  <strong>Limite pédagogique :</strong> Cisco Packet Tracer ne simule pas correctement SNMP ni un véritable tableau de bord de supervision. En revanche, il simule un <strong>serveur Syslog</strong> fonctionnel via le service « Syslog » d'un Generic Server. C'est donc cet outil que vous mettrez en pratique dans l'Atelier 2 de cette séance, pour comprendre le principe de la supervision sans en avoir tous les outils professionnels.
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 4 — Comprendre la supervision</div>
+  <div class="exercice-titre">Exercice 4 — Comprendre la supervision</div>
   <label class="qlabel">Q4.1 — Un technicien affirme : « Puisque j'ai fait passer tous les tests du plan de recette avec succès le jour de la livraison, le réseau n'a plus besoin d'être surveillé ensuite. » Expliquez en quoi ce raisonnement est incorrect.</label>
   <textarea class="rep rep-sm" id="ex4-q1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q4.2 — Quelle est la différence fondamentale entre la façon dont SNMP et Syslog collectent l'information (qui interroge qui) ?</label>
@@ -261,7 +261,7 @@ Serial0/0/0            10.0.12.1       YES manual up       up
 <h1>5. Application au contexte Provence Évasion</h1>
 
 <div class="securite-box">
-  <div class="sec-titre">✅ Plan de validation — S11</div>
+  <div class="sec-titre">Plan de validation — S11</div>
   <p>Ce que vous allez mettre en place dans les deux ateliers de cette séance :</p>
 </div>
 
@@ -274,7 +274,7 @@ Serial0/0/0            10.0.12.1       YES manual up       up
 <p>Ce travail correspond à la <strong>Section 12 du dossier de déploiement</strong> : « Plan de recette complété et signé ». Elle sera finalisée à l'issue de l'Atelier 2, et marquera la dernière étape technique avant la remise du dossier en S12.</p>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 Exercice 5 — Se projeter sur les ateliers</div>
+  <div class="exercice-titre">Exercice 5 — Se projeter sur les ateliers</div>
   <label class="qlabel">Q5.1 — Pourquoi la campagne de tests de l'Atelier 1 doit-elle couvrir les <strong>4 sites</strong>, et pas seulement le siège d'Apt ?</label>
   <textarea class="rep rep-sm" id="ex5-q1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q5.2 — Pourquoi place-t-on le serveur Syslog centralisé au siège d'Apt plutôt que sur un site secondaire ?</label>
@@ -282,7 +282,7 @@ Serial0/0/0            10.0.12.1       YES manual up       up
 </div>
 
 <!-- ══ SYNTHÈSE ══ -->
-<div class="section-synth-titre">🎯 Synthèse de la séance</div>
+<div class="section-synth-titre">Synthèse de la séance</div>
 
 <div class="conclusion">
   <p>Un <input class="inline-field" id="synth-1" style="width:150px" placeholder="plan de recette"> liste systématiquement les tests à effectuer pour vérifier la conformité d'une installation, avec pour chaque ligne un résultat <input class="inline-field" id="synth-2" placeholder="attendu"> et un résultat <input class="inline-field" id="synth-3" placeholder="obtenu">.</p>
@@ -293,7 +293,7 @@ Serial0/0/0            10.0.12.1       YES manual up       up
 
 <!-- AUTO-ÉVALUATION -->
 <div class="autoeval">
-  <div class="autoeval-title">🌟 Auto-évaluation</div>
+  <div class="autoeval-title">Auto-évaluation</div>
   <div class="ae-row ae-header">
     <div>Critère</div>
     <div style="text-align:center">★★★ Maîtrisé</div>
@@ -337,9 +337,9 @@ Serial0/0/0            10.0.12.1       YES manual up       up
 <!-- BARRE STICKY -->
 <div class="send-bar">
   <div class="send-info">Vérifiez que tous les champs sont remplis avant de générer le fichier.</div>
-  <button class="btn-send" onclick="genererJSON()">⬇ Télécharger mes réponses (.json)</button>
+  <button class="btn-send" onclick="genererJSON()">Télécharger mes réponses (.json)</button>
 </div>
-<div class="toast" id="toast">✅ Fichier téléchargé avec succès !</div>
+<div class="toast" id="toast">Fichier téléchargé avec succès !</div>
 
 <script>
 document.getElementById('eleve-date').valueAsDate = new Date();
@@ -729,7 +729,7 @@ function genererJSON(){
     b.className = 'pe-reprise-btn';
     b.setAttribute('data-pe-reprise', '');
     b.title = 'Recharger un fichier JSON téléchargé lors d\'une séance précédente pour continuer le travail';
-    b.textContent = '⬆ Reprendre mon travail (.json)';
+    b.textContent = 'Reprendre mon travail (.json)';
 
     var inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';

@@ -122,7 +122,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="content">
 
 <div class="mise-en-situation">
-  <strong>🎯 Objectif de cet atelier</strong><br>
+  <strong>Objectif de cet atelier</strong><br>
   Lors du cours, vous avez découvert Provence Évasion et ses besoins. Dans cet atelier, vous allez aller plus loin : <strong>auditer le réseau actuel</strong> site par site, <strong>recenser tous les équipements et utilisateurs</strong>, puis poser les <strong>premières bases du plan d'adressage IP</strong> qui sera utilisé tout au long du projet. Ce travail alimentera directement votre dossier de déploiement.
 </div>
 
@@ -132,7 +132,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h2>1.1 Compte-rendu de la réunion d'audit</h2>
 
 <div class="doc-contexte">
-  <div class="doc-titre">📄 Compte-rendu — Réunion d'audit Provence Évasion (extrait)</div>
+  <div class="doc-titre">Compte-rendu — Réunion d'audit Provence Évasion (extrait)</div>
   <p><strong>Date :</strong> 6 janvier 2025 &nbsp;|&nbsp; <strong>Lieu :</strong> Siège, 14 rue des Aiguiers, Apt<br>
   <strong>Présents :</strong> Laurent Ferracci (PDG), Sophie Marchand (comptable), votre équipe technique</p>
   <p><strong>Siège Apt :</strong> 1 Livebox Pro Orange (4 ans d'ancienneté). 6 PC fixes reliés par un switch 8 ports non manageable de marque inconnue. 2 imprimantes réseau. Pas de WiFi professionnel : les employés utilisent leur téléphone en partage de connexion. La comptable stocke les fichiers sur son PC personnel. Aucune sauvegarde automatique.</p>
@@ -142,7 +142,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 Exercice 1 — Inventaire du réseau existant</div>
+  <div class="exercice-titre">Exercice 1 — Inventaire du réseau existant</div>
   <label class="qlabel">Q1.1 — À partir du compte-rendu, complétez le tableau d'inventaire pour chaque site :</label>
   <table class="data-table">
     <tr><th>Site</th><th>Box internet (modèle)</th><th>Nb switches</th><th>Switch manageable ?</th><th>Nb PC</th><th>Nb caméras IP</th><th>WiFi clients ?</th></tr>
@@ -202,7 +202,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <p>Pour concevoir un réseau efficace et sécurisé, il faut d'abord recenser <strong>tous les types d'utilisateurs</strong> et comprendre comment ils utilisent le réseau. Chaque type d'utilisateur aura son propre VLAN.</p>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 Exercice 2 — Cartographie des utilisateurs</div>
+  <div class="exercice-titre">Exercice 2 — Cartographie des utilisateurs</div>
 
   <label class="qlabel">Q2.1 — Pour le site du Mas des Ocres (Roussillon), listez tous les types d'utilisateurs possibles du réseau. Pour chacun, précisez leur besoin réseau principal et leur niveau d'accès requis.</label>
   <table class="data-table">
@@ -228,7 +228,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <p>Un <strong>flux réseau</strong> est un échange de données entre deux points du réseau. Identifier les flux permet de dimensionner correctement le réseau et de définir les règles de sécurité.</p>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 Exercice 3 — Analyse des flux réseau</div>
+  <div class="exercice-titre">Exercice 3 — Analyse des flux réseau</div>
   <label class="qlabel">Q3.1 — Pour chaque flux listé ci-dessous, indiquez sa source, sa destination, si ce flux doit être autorisé ou bloqué, et pourquoi :</label>
   <table class="data-table">
     <tr><th>Flux</th><th>Source</th><th>Destination</th><th>Autorisé / Bloqué</th><th>Justification</th></tr>
@@ -261,7 +261,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h2>3.1 Rappel — Calcul de sous-réseaux</h2>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 À retenir — Notation CIDR et nombre d'hôtes</div>
+  <div class="retenir-titre">À retenir — Notation CIDR et nombre d'hôtes</div>
   <p>La notation CIDR (ex : <strong>/24</strong>) indique combien de bits sont utilisés pour la partie réseau de l'adresse. Les bits restants sont pour les hôtes.</p>
   <ul>
     <li><strong>/24</strong> → 8 bits hôtes → 2⁸ − 2 = <strong>254 hôtes</strong> utilisables</li>
@@ -274,7 +274,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 Exercice 4 — Calculs de sous-réseaux</div>
+  <div class="exercice-titre">Exercice 4 — Calculs de sous-réseaux</div>
 
   <label class="qlabel">Q4.1 — Complétez le tableau suivant :</label>
   <table class="data-table">
@@ -327,7 +327,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <p>Nous allons utiliser la plage d'adresses <strong>192.168.0.0/16</strong> pour l'ensemble du réseau Provence Évasion. Les adresses seront organisées par site et par VLAN selon la convention suivante :</p>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 Convention d'adressage du projet</div>
+  <div class="retenir-titre">Convention d'adressage du projet</div>
   <p><strong>192.168.[site].[vlan].x</strong> où :</p>
   <ul>
     <li>Site 10 = Apt (siège) &nbsp;|&nbsp; Site 20 = Roussillon &nbsp;|&nbsp; Site 30 = Saignon &nbsp;|&nbsp; Site 40 = Cucuron</li>
@@ -337,7 +337,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 Exercice 5 — Construction du plan d'adressage du site de Roussillon</div>
+  <div class="exercice-titre">Exercice 5 — Construction du plan d'adressage du site de Roussillon</div>
   <label class="qlabel">Q5.1 — En appliquant la convention d'adressage, complétez le plan d'adressage pour le site du Mas des Ocres (Roussillon). Choisissez le masque le plus adapté au nombre d'hôtes prévu.</label>
   <table class="data-table">
     <tr><th>VLAN</th><th>Nom</th><th>Adresse réseau</th><th>Masque CIDR</th><th>Nb hôtes max</th><th>Passerelle (1ère IP)</th><th>Plage hôtes</th></tr>
@@ -387,7 +387,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <p>Un schéma réseau utilise des symboles normalisés pour représenter les équipements. Les principaux symboles à connaître sont :</p>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 Symboles réseau courants</div>
+  <div class="retenir-titre">Symboles réseau courants</div>
   <table class="data-table">
     <tr><th>Équipement</th><th>Symbole textuel simplifié</th><th>Rôle</th></tr>
     <tr><td>Routeur</td><td class="center">[ R ]</td><td>Interconnecte des réseaux différents, gère le trafic entre sites</td></tr>
@@ -396,17 +396,17 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     <tr><td>PC / Poste de travail</td><td class="center">[ PC ]</td><td>Poste utilisateur filaire</td></tr>
     <tr><td>Serveur</td><td class="center">[ SRV ]</td><td>Fournit des services réseau (fichiers, DHCP, DNS...)</td></tr>
     <tr><td>Caméra IP</td><td class="center">[ CAM ]</td><td>Équipement de surveillance connecté au réseau</td></tr>
-    <tr><td>Internet / WAN</td><td class="center">[ ☁ WAN ]</td><td>Réseau étendu (Internet ou liaison inter-sites)</td></tr>
+    <tr><td>Internet / WAN</td><td class="center">[ WAN ]</td><td>Réseau étendu (Internet ou liaison inter-sites)</td></tr>
   </table>
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 Exercice 6 — Schémas réseau</div>
+  <div class="exercice-titre">Exercice 6 — Schémas réseau</div>
   <label class="qlabel">Q6.1 — Représentez le réseau actuel du Mas des Ocres (Roussillon) sous forme de schéma textuel (utilisez les symboles du tableau ci-dessus). Placez tous les équipements recensés lors de l'audit et reliez-les avec des traits.</label>
-  <textarea class="rep rep-xl" id="ex6-q1" placeholder="Exemple de représentation textuelle :&#10;&#10;[ ☁ WAN ]&#10;     |&#10;  [ R Freebox ]&#10;     |&#10;  [ SW 5 ports ]&#10;  /    \&#10;[PC1] [PC2]&#10;&#10;Représentez ici le réseau ACTUEL de Roussillon..."></textarea>
+  <textarea class="rep rep-xl" id="ex6-q1" placeholder="Exemple de représentation textuelle :&#10;&#10;[ WAN ]&#10;     |&#10;  [ R Freebox ]&#10;     |&#10;  [ SW 5 ports ]&#10;  /    \&#10;[PC1] [PC2]&#10;&#10;Représentez ici le réseau ACTUEL de Roussillon..."></textarea>
 
   <label class="qlabel">Q6.2 — Représentez maintenant le réseau FUTUR du Mas des Ocres, tel qu'il devrait être après votre intervention. Faites apparaître les VLANs que vous avez définis à l'exercice 5 en les indiquant entre parenthèses à côté de chaque équipement.</label>
-  <textarea class="rep rep-xl" id="ex6-q2" placeholder="Exemple :&#10;&#10;[ ☁ WAN ]&#10;     |&#10;  [ R ]&#10;     |&#10;[ SW manageable ]&#10;  /    |    \&#10;(VLAN 10) (VLAN 30) (VLAN 40)&#10;[PC Accueil] [AP Clients] [CAM ×4]&#10;&#10;Représentez ici le réseau FUTUR de Roussillon..."></textarea>
+  <textarea class="rep rep-xl" id="ex6-q2" placeholder="Exemple :&#10;&#10;[ WAN ]&#10;     |&#10;  [ R ]&#10;     |&#10;[ SW manageable ]&#10;  /    |    \&#10;(VLAN 10) (VLAN 30) (VLAN 40)&#10;[PC Accueil] [AP Clients] [CAM ×4]&#10;&#10;Représentez ici le réseau FUTUR de Roussillon..."></textarea>
 
   <label class="qlabel">Q6.3 — Quelle est la principale différence structurelle entre le réseau actuel et le réseau futur ? Qu'est-ce que cela change concrètement pour les utilisateurs ?</label>
   <textarea class="rep rep-md" id="ex6-q3"></textarea>
@@ -415,7 +415,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <hr class="sep">
 
 <!-- ══ DOSSIER ══ -->
-<div class="section-synth-titre">📂 Dossier de déploiement — Section 2 : Audit et plan d'adressage</div>
+<div class="section-synth-titre">Dossier de déploiement — Section 2 : Audit et plan d'adressage</div>
 
 <div class="exercice-synth">
   <div class="exercice-titre">Complétez la section 2 de votre dossier de déploiement</div>
@@ -438,7 +438,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <!-- ══ AUTO-ÉVALUATION ══ -->
 <div class="autoeval">
-  <div class="autoeval-title">🌟 Auto-évaluation</div>
+  <div class="autoeval-title">Auto-évaluation</div>
   <div class="ae-row ae-header">
     <div>Critère</div>
     <div style="text-align:center">★★★ Maîtrisé</div>
@@ -458,9 +458,9 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="send-bar">
   <div class="send-info">Vérifiez que tous les champs sont remplis avant de générer le fichier.</div>
-  <button class="btn-send" onclick="genererJSON()">⬇ Télécharger mes réponses (.json)</button>
+  <button class="btn-send" onclick="genererJSON()">Télécharger mes réponses (.json)</button>
 </div>
-<div class="toast" id="toast">✅ Fichier téléchargé avec succès !</div>
+<div class="toast" id="toast">Fichier téléchargé avec succès !</div>
 
 <script>
 document.getElementById('eleve-date').valueAsDate = new Date();
@@ -947,7 +947,7 @@ function genererJSON() {
     b.className = 'pe-reprise-btn';
     b.setAttribute('data-pe-reprise', '');
     b.title = 'Recharger un fichier JSON téléchargé lors d\'une séance précédente pour continuer le travail';
-    b.textContent = '⬆ Reprendre mon travail (.json)';
+    b.textContent = 'Reprendre mon travail (.json)';
 
     var inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';

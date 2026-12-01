@@ -129,7 +129,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="content">
 
 <div class="mise-en-situation">
-  <strong>📍 Contexte :</strong> En S5, vous avez interconnecté Apt, Roussillon et Saignon. Il reste à brancher <strong>Cucuron</strong> et à vérifier que <em>toutes</em> les communications autorisées fonctionnent entre les 4 sites. C'est l'objet de cet atelier : finaliser la topologie, corriger les éventuels problèmes de routage, puis remplir le premier tableau de tests de conformité inter-sites du dossier de déploiement (Section 7).
+  <strong>Contexte :</strong> En S5, vous avez interconnecté Apt, Roussillon et Saignon. Il reste à brancher <strong>Cucuron</strong> et à vérifier que <em>toutes</em> les communications autorisées fonctionnent entre les 4 sites. C'est l'objet de cet atelier : finaliser la topologie, corriger les éventuels problèmes de routage, puis remplir le premier tableau de tests de conformité inter-sites du dossier de déploiement (Section 7).
 </div>
 
 <hr class="sep">
@@ -165,7 +165,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 Récapitulatif du plan d'adressage WAN</div>
+  <div class="retenir-titre">Récapitulatif du plan d'adressage WAN</div>
   <table class="data-table">
     <tr><th>Liaison</th><th>Réseau</th><th>Apt (source)</th><th>Site distant</th></tr>
     <tr><td class="center"><span class="badge-site">Apt</span>↔<span class="badge-site">Roussillon</span></td><td class="center">10.0.0.0/30</td><td class="center">10.0.0.1 (Serial0/0/0)</td><td class="center">10.0.0.2 (Serial0/0/0)</td></tr>
@@ -182,7 +182,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h2>2.1 Vérification de l'état actuel</h2>
 
 <div class="consigne">
-  <strong>📋 Consigne :</strong> Ouvrez votre fichier Packet Tracer de la séance S5. Avant toute modification, faites une capture de l'état actuel.
+  <strong>Consigne :</strong> Ouvrez votre fichier Packet Tracer de la séance S5. Avant toute modification, faites une capture de l'état actuel.
 </div>
 
 <div class="pt-step"><span class="pt-num">Étape 1</span> Sur le routeur d'Apt, tapez <code>show ip route</code> et notez ci-dessous les routes actuellement présentes.</div>
@@ -198,7 +198,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h2>2.2 Ajout du routeur de Cucuron dans Packet Tracer</h2>
 
 <div class="consigne">
-  <strong>📋 Consigne :</strong> Si le routeur de Cucuron n'est pas encore présent dans votre topologie, ajoutez-le maintenant. Utilisez un routeur <strong>Cisco 1941</strong> avec un module Serial.
+  <strong>Consigne :</strong> Si le routeur de Cucuron n'est pas encore présent dans votre topologie, ajoutez-le maintenant. Utilisez un routeur <strong>Cisco 1941</strong> avec un module Serial.
 </div>
 
 <div class="pt-step"><span class="pt-num">Étape 3</span> Ajoutez le routeur de Cucuron (Cisco 1941). Reliez-le au routeur d'Apt par une liaison Serial (câble DCE/DTE). Vérifiez que l'horloge DCE est bien côté Apt.</div>
@@ -232,7 +232,7 @@ Routeur-Cucuron(config-if)# <span class="cm-val">end</span>
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Vérification étape 5</div>
+  <div class="exercice-titre">Vérification étape 5</div>
   <label class="qlabel">Après avoir tapé <code>show ip interface brief</code> sur Routeur-Cucuron, que devez-vous observer pour Serial0/0/0 ? Notez ce que vous voyez réellement.</label>
   <textarea class="rep rep-xs" id="ex2-v5" placeholder="Serial0/0/0 : IP=… Status=… Protocol=…"></textarea>
 </div>
@@ -292,7 +292,7 @@ Routeur-Apt# <span class="cm-val">write memory</span>
 <textarea class="rep rep-lg" id="pt8-routes" placeholder="ip route 192.168.10.0 …&#10;ip route 192.168.20.0 …&#10;ip route 192.168.30.0 …&#10;ip route 0.0.0.0 …"></textarea>
 
 <div class="attention">
-  <strong>⚠ Ne pas oublier !</strong> Vérifiez également que tous les autres routeurs (Roussillon, Saignon) n'ont pas de route statique manquante vers le réseau 192.168.40.0/22 de Cucuron. Si vous avez ajouté une route agrégée 0.0.0.0/0 pointant vers Apt, cette vérification est inutile — Apt se charge du relais.
+  <strong>Ne pas oublier !</strong> Vérifiez également que tous les autres routeurs (Roussillon, Saignon) n'ont pas de route statique manquante vers le réseau 192.168.40.0/22 de Cucuron. Si vous avez ajouté une route agrégée 0.0.0.0/0 pointant vers Apt, cette vérification est inutile — Apt se charge du relais.
 </div>
 
 <hr class="sep">
@@ -303,7 +303,7 @@ Routeur-Apt# <span class="cm-val">write memory</span>
 <h2>3.1 Consignes de test</h2>
 
 <div class="consigne">
-  <strong>📋 Consigne :</strong> Effectuez chaque test depuis le PC ou le routeur indiqué. Notez le résultat (✅ Succès / ❌ Échec) et, en cas d'échec, l'hypothèse de cause. Ce tableau constituera la <strong>Section 7</strong> de votre dossier de déploiement.
+  <strong>Consigne :</strong> Effectuez chaque test depuis le PC ou le routeur indiqué. Notez le résultat (Succès / Échec) et, en cas d'échec, l'hypothèse de cause. Ce tableau constituera la <strong>Section 7</strong> de votre dossier de déploiement.
 </div>
 
 <h2>3.2 Tests de connectivité Apt ↔ autres sites</h2>
@@ -314,32 +314,32 @@ Routeur-Apt# <span class="cm-val">write memory</span>
   </tr>
   <tr>
     <td>1</td><td>Routeur-Apt</td><td>Routeur-Roussillon (WAN)</td><td>10.0.0.2</td>
-    <td><select id="t-apt1"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+    <td><select id="t-apt1"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
     <td><input type="text" id="t-apt1-c" placeholder="—"></td>
   </tr>
   <tr>
     <td>2</td><td>Routeur-Apt</td><td>PC-Personnel-Roussillon</td><td>192.168.21.10</td>
-    <td><select id="t-apt2"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+    <td><select id="t-apt2"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
     <td><input type="text" id="t-apt2-c" placeholder="—"></td>
   </tr>
   <tr>
     <td>3</td><td>Routeur-Apt</td><td>Routeur-Saignon (WAN)</td><td>10.0.1.2</td>
-    <td><select id="t-apt3"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+    <td><select id="t-apt3"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
     <td><input type="text" id="t-apt3-c" placeholder="—"></td>
   </tr>
   <tr>
     <td>4</td><td>Routeur-Apt</td><td>PC-Personnel-Saignon</td><td>192.168.31.10</td>
-    <td><select id="t-apt4"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+    <td><select id="t-apt4"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
     <td><input type="text" id="t-apt4-c" placeholder="—"></td>
   </tr>
   <tr>
     <td>5</td><td>Routeur-Apt</td><td>Routeur-Cucuron (WAN)</td><td>10.0.2.2</td>
-    <td><select id="t-apt5"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+    <td><select id="t-apt5"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
     <td><input type="text" id="t-apt5-c" placeholder="—"></td>
   </tr>
   <tr>
     <td>6</td><td>Routeur-Apt</td><td>PC-Personnel-Cucuron</td><td>192.168.41.10</td>
-    <td><select id="t-apt6"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+    <td><select id="t-apt6"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
     <td><input type="text" id="t-apt6-c" placeholder="—"></td>
   </tr>
 </table>
@@ -352,38 +352,38 @@ Routeur-Apt# <span class="cm-val">write memory</span>
   </tr>
   <tr>
     <td>7</td><td>PC-Personnel-Roussillon (21.10)</td><td>PC-Personnel-Saignon</td><td>192.168.31.10</td>
-    <td><select id="t-i7"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+    <td><select id="t-i7"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
     <td><input type="text" id="t-i7-c" placeholder="—"></td>
   </tr>
   <tr>
     <td>8</td><td>PC-Personnel-Roussillon (21.10)</td><td>PC-Personnel-Cucuron</td><td>192.168.41.10</td>
-    <td><select id="t-i8"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+    <td><select id="t-i8"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
     <td><input type="text" id="t-i8-c" placeholder="—"></td>
   </tr>
   <tr>
     <td>9</td><td>PC-Personnel-Saignon (31.10)</td><td>PC-Personnel-Cucuron</td><td>192.168.41.10</td>
-    <td><select id="t-i9"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+    <td><select id="t-i9"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
     <td><input type="text" id="t-i9-c" placeholder="—"></td>
   </tr>
   <tr>
     <td>10</td><td>PC-WiFi-Roussillon (22.10)</td><td>PC-Personnel-Apt</td><td>192.168.10.10</td>
-    <td><select id="t-i10"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+    <td><select id="t-i10"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
     <td><input type="text" id="t-i10-c" placeholder="—"></td>
   </tr>
   <tr>
     <td>11</td><td>PC-Camera-Saignon (33.10)</td><td>PC-Camera-Cucuron</td><td>192.168.43.10</td>
-    <td><select id="t-i11"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+    <td><select id="t-i11"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
     <td><input type="text" id="t-i11-c" placeholder="—"></td>
   </tr>
   <tr>
     <td>12</td><td>PC-Admin-Cucuron (44.10)</td><td>PC-Admin-Apt</td><td>192.168.14.10</td>
-    <td><select id="t-i12"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+    <td><select id="t-i12"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
     <td><input type="text" id="t-i12-c" placeholder="—"></td>
   </tr>
 </table>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Analyse des résultats de tests</div>
+  <div class="exercice-titre">Analyse des résultats de tests</div>
   <label class="qlabel">Q3.1 — Combien de tests sont en succès sur 12 ? Si des tests ont échoué, identifiez le ou les routeurs où des routes sont manquantes.</label>
   <textarea class="rep rep-sm" id="ex3-q1" placeholder="X/12 tests réussis. Problèmes identifiés : …"></textarea>
   <label class="qlabel">Q3.2 — Pour le test n°8 (Roussillon → Cucuron), décrivez le chemin complet emprunté par le paquet aller, routeur par routeur.</label>
@@ -399,7 +399,7 @@ Routeur-Apt# <span class="cm-val">write memory</span>
 
 <div class="dossier-section">
   <div class="dossier-titre">
-    <span>📂 Section 7 — Tableau de tests de conformité inter-sites</span>
+    <span>Section 7 — Tableau de tests de conformité inter-sites</span>
     <span class="dossier-num">Dossier S7</span>
   </div>
 
@@ -419,7 +419,7 @@ Routeur-Apt# <span class="cm-val">write memory</span>
 
 <!-- AUTO-ÉVALUATION -->
 <div class="autoeval">
-  <div class="autoeval-title">🌟 Auto-évaluation</div>
+  <div class="autoeval-title">Auto-évaluation</div>
   <div class="ae-row ae-header">
     <div>Critère</div>
     <div style="text-align:center">★★★ Maîtrisé</div>
@@ -463,9 +463,9 @@ Routeur-Apt# <span class="cm-val">write memory</span>
 <!-- BARRE STICKY -->
 <div class="send-bar">
   <div class="send-info">Remplissez tous les tableaux de tests avant de télécharger.</div>
-  <button class="btn-send" onclick="genererJSON()">⬇ Télécharger mes réponses (.json)</button>
+  <button class="btn-send" onclick="genererJSON()">Télécharger mes réponses (.json)</button>
 </div>
-<div class="toast" id="toast">✅ Fichier téléchargé avec succès !</div>
+<div class="toast" id="toast">Fichier téléchargé avec succès !</div>
 
 <script>
 document.getElementById('eleve-date').valueAsDate = new Date();
@@ -858,7 +858,7 @@ function genererJSON(){
     b.className = 'pe-reprise-btn';
     b.setAttribute('data-pe-reprise', '');
     b.title = 'Recharger un fichier JSON téléchargé lors d\'une séance précédente pour continuer le travail';
-    b.textContent = '⬆ Reprendre mon travail (.json)';
+    b.textContent = 'Reprendre mon travail (.json)';
 
     var inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';

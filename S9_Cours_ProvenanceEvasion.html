@@ -146,14 +146,14 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>1. Pourquoi sécuriser un réseau segmenté ?</h1>
 
 <div class="mise-en-situation">
-  <strong>📍 Mise en situation :</strong> Provence Évasion dispose désormais de son réseau complet — 4 sites interconnectés, VLANs opérationnels, DHCP, DNS et partages réseau en service. Laurent Ferracci, PDG, soulève une inquiétude légitime : <em>« Maintenant que tout est connecté, qui peut accéder à quoi ? Un client WiFi de l'hôtel de Roussillon peut-il atteindre les données comptables du siège d'Apt ? »</em><br>
+  <strong>Mise en situation :</strong> Provence Évasion dispose désormais de son réseau complet — 4 sites interconnectés, VLANs opérationnels, DHCP, DNS et partages réseau en service. Laurent Ferracci, PDG, soulève une inquiétude légitime : <em>« Maintenant que tout est connecté, qui peut accéder à quoi ? Un client WiFi de l'hôtel de Roussillon peut-il atteindre les données comptables du siège d'Apt ? »</em><br>
   Votre rôle chez Axentis Informatique : définir et implémenter la politique de sécurité réseau via des <strong>listes de contrôle d'accès (ACL)</strong>.
 </div>
 
 <p>Les VLANs séparent logiquement les équipements sur le même switch. Mais dès qu'il y a du routage inter-VLAN ou inter-sites, tous les flux sont théoriquement possibles. Sans contrôle, un client WiFi peut potentiellement atteindre le serveur comptable. Les <strong>ACL</strong> (Access Control Lists) sont la réponse à ce problème : elles filtrent les paquets IP en entrée ou en sortie d'une interface de routeur.</p>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 À retenir — Définition ACL</div>
+  <div class="retenir-titre">À retenir — Définition ACL</div>
   Une ACL est une liste ordonnée de règles (permit / deny) appliquée sur une interface de routeur. Chaque règle examine les paquets IP et décide de les <span class="badge-permit">autoriser</span> ou de les <span class="badge-deny">bloquer</span>. Le routeur parcourt les règles dans l'ordre et s'arrête à la première qui correspond (<strong>first match</strong>). Toute ACL Cisco se termine implicitement par un <strong>deny any</strong> (tout ce qui n'est pas autorisé explicitement est bloqué).
 </div>
 
@@ -166,7 +166,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="strategie-grid">
   <div class="strat-card permit-all">
-    <div class="sc-titre">🔵 ACL standard (1–99 ou 1300–1999)</div>
+    <div class="sc-titre">ACL standard (1–99 ou 1300–1999)</div>
     <ul>
       <li>Filtre uniquement sur <strong>l'adresse IP source</strong></li>
       <li>Syntaxe simple, peu de contrôle</li>
@@ -175,7 +175,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     </ul>
   </div>
   <div class="strat-card deny-all">
-    <div class="sc-titre">🟠 ACL étendue (100–199 ou 2000–2699)</div>
+    <div class="sc-titre">ACL étendue (100–199 ou 2000–2699)</div>
     <ul>
       <li>Filtre sur <strong>IP source, IP destination, protocole, port</strong></li>
       <li>Beaucoup plus précise et flexible</li>
@@ -186,7 +186,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="attention">
-  <strong>⚠️ Règle de placement :</strong> Une ACL standard ne connaît pas la destination → placez-la près de la destination pour éviter de bloquer des flux légitimes. Une ACL étendue connaît tout → placez-la près de la source pour économiser de la bande passante.
+  <strong>Règle de placement :</strong> Une ACL standard ne connaît pas la destination → placez-la près de la destination pour éviter de bloquer des flux légitimes. Une ACL étendue connaît tout → placez-la près de la source pour économiser de la bande passante.
 </div>
 
 <hr class="sep">
@@ -197,7 +197,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <p>Les ACL Cisco utilisent un <strong>wildcard mask</strong> (masque générique), différent du masque de sous-réseau. Il s'obtient en inversant bit à bit le masque habituel :</p>
 
 <div class="wildcard-box">
-  <div class="wc-titre">📐 Calcul du wildcard mask</div>
+  <div class="wc-titre">Calcul du wildcard mask</div>
   <p><strong>Règle :</strong> wildcard = 255.255.255.255 − masque de sous-réseau</p>
   <table class="data-table">
     <tr>
@@ -263,7 +263,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <span class="cm-prompt">Router#</span> show running-config | include access   <span class="cm-com">! config ACL dans la running</span></div>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 À retenir — Sens d'application (IN / OUT)</div>
+  <div class="retenir-titre">À retenir — Sens d'application (IN / OUT)</div>
   <ul>
     <li><strong>IN</strong> : le paquet est filtré <em>avant</em> d'entrer dans le routeur (il vient du réseau attaché à l'interface).</li>
     <li><strong>OUT</strong> : le paquet est filtré <em>après</em> que le routeur l'ait routé, avant qu'il ressorte par l'interface.</li>
@@ -287,7 +287,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </table>
 
 <div class="attention">
-  <strong>⚠️ Piège classique :</strong> si vous mettez <code>permit ip any any</code> en premier, toutes les règles <code>deny</code> suivantes ne seront jamais évaluées. Placez toujours les règles les plus spécifiques (<code>deny</code> précis) <strong>avant</strong> les règles générales (<code>permit any any</code>).
+  <strong>Piège classique :</strong> si vous mettez <code>permit ip any any</code> en premier, toutes les règles <code>deny</code> suivantes ne seront jamais évaluées. Placez toujours les règles les plus spécifiques (<code>deny</code> précis) <strong>avant</strong> les règles générales (<code>permit any any</code>).
 </div>
 
 <hr class="sep">
@@ -296,7 +296,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>6. Stratégie de sécurité de Provence Évasion</h1>
 
 <div class="mise-en-situation">
-  <strong>📋 Cahier des charges sécurité — Laurent Ferracci :</strong>
+  <strong>Cahier des charges sécurité — Laurent Ferracci :</strong>
   <ul>
     <li>Les <strong>clients WiFi</strong> (VLAN 24) ne doivent pas accéder aux serveurs internes (VLAN 10, siège Apt).</li>
     <li>Les <strong>caméras IP</strong> (VLAN 23) doivent être totalement isolées — elles ne peuvent communiquer qu'avec le serveur de surveillance dédié.</li>
@@ -332,7 +332,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>7. Exercices de compréhension</h1>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 Exercice 1 — Wildcard mask</div>
+  <div class="exercice-titre">Exercice 1 — Wildcard mask</div>
   <label class="qlabel">Q1.1 — Donnez le wildcard mask correspondant au réseau 172.16.21.0/24 :</label>
   <textarea class="rep rep-xs" id="ex1-q1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q1.2 — Pour filtrer uniquement l'hôte 172.16.22.5 (le PC du directeur), quel wildcard utilisez-vous ? Et quelle syntaxe Cisco courte peut-on utiliser ?</label>
@@ -342,7 +342,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 Exercice 2 — Ordre des règles</div>
+  <div class="exercice-titre">Exercice 2 — Ordre des règles</div>
   <p>Voici une ACL étendue pour Roussillon. Deux règles sont dans le mauvais ordre.</p>
   <div class="cli">ip access-list extended ROUSSILLON-SEC
  permit ip any any
@@ -355,7 +355,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 Exercice 3 — ACL étendue et protocoles</div>
+  <div class="exercice-titre">Exercice 3 — ACL étendue et protocoles</div>
   <label class="qlabel">Q3.1 — Écrivez la règle ACL étendue qui bloque tout accès SSH (TCP port 22) depuis le VLAN WiFi (172.16.24.0/24) vers n'importe quelle destination :</label>
   <textarea class="rep rep-sm" id="ex3-q1" placeholder="deny tcp …"></textarea>
   <label class="qlabel">Q3.2 — Écrivez la règle qui autorise le VLAN Direction (172.16.22.0/24) à accéder au serveur de fichiers (172.16.10.50) sur le port SMB (TCP 445) :</label>
@@ -365,7 +365,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 Exercice 4 — Analyse de politique</div>
+  <div class="exercice-titre">Exercice 4 — Analyse de politique</div>
   <label class="qlabel">Q4.1 — Laurent Ferracci demande : « Je veux que mes caméras IP ne puissent envoyer des données qu'au serveur de vidéosurveillance (172.16.10.20), et à personne d'autre. » Rédigez les deux règles ACL nécessaires (dans le bon ordre) :</label>
   <textarea class="rep rep-md" id="ex4-q1" placeholder="Règle 1 : permit …&#10;Règle 2 : deny …"></textarea>
   <label class="qlabel">Q4.2 — Après avoir configuré une ACL, vous tapez <code>show access-lists</code> et vous voyez que tous les compteurs de paquets sont à 0. Qu'est-ce que cela signifie ? Deux hypothèses possibles ?</label>
@@ -378,7 +378,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="section-synth-titre">Synthèse — S9 : ACL et contrôle d'accès</div>
 
 <div class="exercice-synth">
-  <div class="exercice-titre">🧩 Bilan à compléter</div>
+  <div class="exercice-titre">Bilan à compléter</div>
   <label class="qlabel">S1 — Une ACL est une liste ordonnée de règles qui filtre le trafic sur la base de :</label>
   <textarea class="rep rep-xs" id="synth-1" placeholder="…"></textarea>
   <label class="qlabel">S2 — La différence principale entre une ACL standard et étendue est :</label>
@@ -403,7 +403,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <!-- AUTO-ÉVALUATION -->
 <div class="autoeval">
-  <div class="autoeval-title">📊 Auto-évaluation</div>
+  <div class="autoeval-title">Auto-évaluation</div>
   <div class="ae-row ae-header">
     <span>Critère</span><span style="text-align:center">★★★ Maîtrisé</span><span style="text-align:center">★★☆ En cours</span><span style="text-align:center">★☆☆ À revoir</span><span style="text-align:center">? Non traité</span>
   </div>
@@ -411,7 +411,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="conclusion">
-  <strong>✅ Ce que vous savez faire après S9 :</strong><br>
+  <strong>Ce que vous savez faire après S9 :</strong><br>
   • Expliquer la différence entre ACL standard et ACL étendue<br>
   • Calculer un wildcard mask à partir d'un masque de sous-réseau<br>
   • Construire une politique de sécurité (tableau flux permit/deny)<br>
@@ -429,9 +429,9 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="send-bar">
   <div class="send-info">Vérifiez que tous les champs sont remplis avant de générer le fichier.</div>
-  <button class="btn-send" onclick="genererJSON()">⬇ Télécharger mes réponses (.json)</button>
+  <button class="btn-send" onclick="genererJSON()">Télécharger mes réponses (.json)</button>
 </div>
-<div class="toast" id="toast">✅ Fichier téléchargé avec succès !</div>
+<div class="toast" id="toast">Fichier téléchargé avec succès !</div>
 
 <script>
 document.getElementById('eleve-date').valueAsDate = new Date();
@@ -871,7 +871,7 @@ function genererJSON() {
     b.className = 'pe-reprise-btn';
     b.setAttribute('data-pe-reprise', '');
     b.title = 'Recharger un fichier JSON téléchargé lors d\'une séance précédente pour continuer le travail';
-    b.textContent = '⬆ Reprendre mon travail (.json)';
+    b.textContent = 'Reprendre mon travail (.json)';
 
     var inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';

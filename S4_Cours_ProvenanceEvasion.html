@@ -153,7 +153,7 @@ input[type="radio"].ae-radio{display:none;}
 
   <!-- Tableau des compétences -->
   <table class="comp-table">
-    <tr><th class="th-head">✔</th><th class="th-head">Code</th><th class="th-head">Compétence</th><th class="th-head">Bloc</th></tr>
+    <tr><th class="th-head"></th><th class="th-head">Code</th><th class="th-head">Compétence</th><th class="th-head">Bloc</th></tr>
     <tr class="tr-bloc"><td colspan="4">Bloc 1 — Concevoir, réaliser, maintenir</td></tr>
     <tr class="tr-odd"><td class="td-check"><span class="chk-off">☐</span></td><td class="td-code">C03</td><td>Participer à un projet</td><td>Bloc 1</td></tr>
     <tr class="tr-even"><td class="td-check"><span class="chk-off">☐</span></td><td class="td-code">C07</td><td>Réaliser des maquettes et prototypes</td><td>Bloc 1</td></tr>
@@ -178,7 +178,7 @@ input[type="radio"].ae-radio{display:none;}
 <h2>1.1 Le problème de l'adressage manuel</h2>
 
 <div class="mise-en-situation">
-  <strong>🏨 Situation Provence Évasion :</strong> Le groupe dispose de 4 sites (Apt, Roussillon, Saignon, Cucuron). Rien que sur le site d'Apt (le siège), on compte une cinquantaine de postes : PCs du personnel, téléphones IP, imprimantes réseau, tablettes WiFi, caméras IP… Si un technicien devait configurer manuellement l'adresse IP de chaque équipement, il passerait des heures sur chaque site, avec un risque élevé d'erreur ou de doublon d'adresse.
+  <strong>Situation Provence Évasion :</strong> Le groupe dispose de 4 sites (Apt, Roussillon, Saignon, Cucuron). Rien que sur le site d'Apt (le siège), on compte une cinquantaine de postes : PCs du personnel, téléphones IP, imprimantes réseau, tablettes WiFi, caméras IP… Si un technicien devait configurer manuellement l'adresse IP de chaque équipement, il passerait des heures sur chaque site, avec un risque élevé d'erreur ou de doublon d'adresse.
 </div>
 
 <p>Sans DHCP, chaque équipement réseau doit être configuré <strong>à la main</strong> avec :</p>
@@ -196,7 +196,7 @@ input[type="radio"].ae-radio{display:none;}
 <p>Son rôle est simple : quand un équipement se connecte au réseau, il <strong>demande automatiquement</strong> une configuration IP à un serveur DHCP. Ce serveur lui attribue une adresse disponible, ainsi que toutes les informations nécessaires.</p>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 À retenir — Ce que le DHCP fournit automatiquement</div>
+  <div class="retenir-titre">À retenir — Ce que le DHCP fournit automatiquement</div>
   Un serveur DHCP distribue à chaque client qui en fait la demande :<br><br>
   &nbsp;&nbsp;• Une <strong>adresse IP disponible</strong> dans la plage définie<br>
   &nbsp;&nbsp;• Le <strong>masque de sous-réseau</strong><br>
@@ -206,7 +206,7 @@ input[type="radio"].ae-radio{display:none;}
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 1 — Analyse du besoin</div>
+  <div class="exercice-titre">Exercice 1 — Analyse du besoin</div>
   <label class="qlabel">Q1.1 — Sur le site d'Apt (siège), on dénombre 12 PCs administration, 8 PCs accueil, 30 clients WiFi simultanés maximum et 6 caméras IP. Citez deux raisons concrètes pour lesquelles l'adressage statique serait problématique dans ce contexte.</label>
   <textarea class="rep rep-md" id="q1-1" placeholder="Raison 1 :&#10;Raison 2 :"></textarea>
   <label class="qlabel">Q1.2 — Parmi les équipements suivants, lesquels devraient selon vous garder une adresse IP fixe (statique), et pourquoi ? Routeur, PC d'un employé, serveur DHCP lui-même, imprimante réseau partagée, tablette invité WiFi, caméra IP.</label>
@@ -287,7 +287,7 @@ input[type="radio"].ae-radio{display:none;}
 </ul>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 À retenir — Durée de bail recommandée selon l'usage</div>
+  <div class="retenir-titre">À retenir — Durée de bail recommandée selon l'usage</div>
   &nbsp;&nbsp;• <strong>Courte (1h à 4h)</strong> : VLAN clients WiFi (nombreux appareils éphémères, forte rotation)<br>
   &nbsp;&nbsp;• <strong>Moyenne (8h)</strong> : VLAN personnel (journée de travail, poste souvent le même)<br>
   &nbsp;&nbsp;• <strong>Longue (24h à 7j)</strong> : équipements quasi-fixes (imprimantes réseau par exemple)<br>
@@ -295,7 +295,7 @@ input[type="radio"].ae-radio{display:none;}
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 2 — Comprendre DORA</div>
+  <div class="exercice-titre">Exercice 2 — Comprendre DORA</div>
   <label class="qlabel">Q2.1 — Pourquoi le message DISCOVER est-il envoyé en broadcast (vers 255.255.255.255) et non vers l'adresse du serveur DHCP directement ?</label>
   <textarea class="rep rep-sm" id="q2-1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q2.2 — Que se passe-t-il si deux serveurs DHCP répondent simultanément à un DISCOVER ? Quelle étape du protocole permet de gérer ce cas ?</label>
@@ -315,7 +315,7 @@ input[type="radio"].ae-radio{display:none;}
 
 <div class="compare-grid">
   <div class="compare-card dedie">
-    <div class="cc-titre">🖥 Serveur DHCP dédié</div>
+    <div class="cc-titre">Serveur DHCP dédié</div>
     Un équipement (PC, NAS, machine virtuelle…) est configuré spécifiquement pour faire office de serveur DHCP sur le réseau.<br><br>
     <strong>Avantages :</strong><br>
     &nbsp;• Performances et fiabilité élevées<br>
@@ -327,7 +327,7 @@ input[type="radio"].ae-radio{display:none;}
     &nbsp;• Plus complexe à configurer au départ
   </div>
   <div class="compare-card routeur">
-    <div class="cc-titre">🔌 DHCP sur routeur Cisco IOS</div>
+    <div class="cc-titre">DHCP sur routeur Cisco IOS</div>
     Le routeur Cisco intègre une fonction DHCP native. Aucun serveur supplémentaire n'est nécessaire.<br><br>
     <strong>Avantages :</strong><br>
     &nbsp;• Pas d'équipement supplémentaire<br>
@@ -341,7 +341,7 @@ input[type="radio"].ae-radio{display:none;}
 </div>
 
 <div class="mise-en-situation">
-  <strong>🏨 Choix pour Provence Évasion :</strong> Dans le cadre de ce projet, nous utiliserons la <strong>fonction DHCP intégrée aux routeurs Cisco IOS</strong> (émulés dans Packet Tracer). Dans une infrastructure réelle de la taille de Provence Évasion, Axentis préconiserait un serveur DHCP dédié (type Windows Server DHCP ou ISC DHCP sous Linux) pour plus de fiabilité.
+  <strong>Choix pour Provence Évasion :</strong> Dans le cadre de ce projet, nous utiliserons la <strong>fonction DHCP intégrée aux routeurs Cisco IOS</strong> (émulés dans Packet Tracer). Dans une infrastructure réelle de la taille de Provence Évasion, Axentis préconiserait un serveur DHCP dédié (type Windows Server DHCP ou ISC DHCP sous Linux) pour plus de fiabilité.
 </div>
 
 <h2>3.2 Le problème du broadcast et les VLANs</h2>
@@ -367,7 +367,7 @@ input[type="radio"].ae-radio{display:none;}
 <p>Dans Packet Tracer, comme nous configurons le DHCP directement <strong>sur le routeur</strong>, le relay n'est pas nécessaire : le routeur est à la fois le relay et le serveur.</p>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 3 — DHCP et VLANs</div>
+  <div class="exercice-titre">Exercice 3 — DHCP et VLANs</div>
   <label class="qlabel">Q3.1 — Expliquez en vos propres mots pourquoi un client dans le VLAN 12 ne reçoit pas directement les réponses DHCP d'un serveur placé dans le VLAN 11.</label>
   <textarea class="rep rep-sm" id="q3-1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q3.2 — Quelle est l'utilité de la commande ip helper-address sur un routeur Cisco ?</label>
@@ -437,7 +437,7 @@ input[type="radio"].ae-radio{display:none;}
 </table>
 
 <div class="attention">
-  <strong>⚠ Important :</strong> Les caméras IP et les serveurs ont des adresses statiques. On ne configure pas de pool DHCP pour ces VLANs. Les adresses de la passerelle (.1) et des équipements fixes sont également <strong>exclues</strong> de la distribution DHCP pour éviter tout conflit.
+  <strong>Important :</strong> Les caméras IP et les serveurs ont des adresses statiques. On ne configure pas de pool DHCP pour ces VLANs. Les adresses de la passerelle (.1) et des équipements fixes sont également <strong>exclues</strong> de la distribution DHCP pour éviter tout conflit.
 </div>
 
 <h2>4.2 Étape 1 — Exclure les adresses réservées</h2>
@@ -462,7 +462,7 @@ Router(config)# <span class="cm-val">end</span>
 </div>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 Syntaxe — ip dhcp excluded-address</div>
+  <div class="retenir-titre">Syntaxe — ip dhcp excluded-address</div>
   <code>ip dhcp excluded-address [première adresse] [dernière adresse]</code><br><br>
   Si une seule adresse est à exclure : <code>ip dhcp excluded-address 192.168.11.1</code><br>
   Si une plage : <code>ip dhcp excluded-address 192.168.11.1 192.168.11.9</code>
@@ -506,7 +506,7 @@ Router(dhcp-config)# <span class="cm-val">exit</span>
 </div>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 Syntaxe de la commande lease</div>
+  <div class="retenir-titre">Syntaxe de la commande lease</div>
   <code>lease [jours] [heures] [minutes]</code><br><br>
   Exemples :<br>
   &nbsp;• <code>lease 0 8 0</code> → bail de 8 heures<br>
@@ -516,7 +516,7 @@ Router(dhcp-config)# <span class="cm-val">exit</span>
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 4 — Rédiger des commandes DHCP</div>
+  <div class="exercice-titre">Exercice 4 — Rédiger des commandes DHCP</div>
   <label class="qlabel">Q4.1 — Rédigez la commande d'exclusion pour le VLAN 13 Clients WiFi, en excluant la passerelle (.1), l'adresse du point d'accès WiFi (.2) et les 7 adresses suivantes.</label>
   <textarea class="rep rep-xs" id="q4-1" placeholder="ip dhcp excluded-address …"></textarea>
   <label class="qlabel">Q4.2 — Complétez les commandes manquantes pour créer le pool DHCP du VLAN 12 (Personnel Accueil Apt, réseau 192.168.12.0/27, passerelle .1, DNS interne 192.168.15.2, bail 8h) :</label>
@@ -537,7 +537,7 @@ Router(dhcp-config)# <span class="cm-val">exit</span>
 <p>La solution : la <strong>réservation DHCP</strong>. On associe l'<strong>adresse MAC</strong> (l'identifiant matériel unique) d'un équipement à une adresse IP fixe. Chaque fois que cet équipement demande une adresse, le serveur DHCP lui donne toujours la même.</p>
 
 <div class="mise-en-situation">
-  <strong>🏨 Exemple Provence Évasion :</strong> L'imprimante réseau du VLAN 12 (Accueil Apt) doit toujours avoir l'adresse 192.168.12.5 pour que tous les postes puissent l'atteindre. Son adresse MAC est <code>0050.7966.6800</code>. On crée une réservation DHCP pour garantir cette attribution.
+  <strong>Exemple Provence Évasion :</strong> L'imprimante réseau du VLAN 12 (Accueil Apt) doit toujours avoir l'adresse 192.168.12.5 pour que tous les postes puissent l'atteindre. Son adresse MAC est <code>0050.7966.6800</code>. On crée une réservation DHCP pour garantir cette attribution.
 </div>
 
 <h2>5.2 Commandes de réservation sur Cisco IOS</h2>
@@ -556,11 +556,11 @@ Router(dhcp-config)# <span class="cm-val">exit</span>
 </div>
 
 <div class="attention">
-  <strong>⚠ Important :</strong> L'adresse réservée (ici 192.168.12.5) doit <strong>aussi figurer dans les exclusions</strong> du pool général du VLAN 12, sinon le routeur pourrait l'attribuer à un autre client avant que l'imprimante ne se connecte. Vérifiez toujours la cohérence entre exclusions et réservations.
+  <strong>Important :</strong> L'adresse réservée (ici 192.168.12.5) doit <strong>aussi figurer dans les exclusions</strong> du pool général du VLAN 12, sinon le routeur pourrait l'attribuer à un autre client avant que l'imprimante ne se connecte. Vérifiez toujours la cohérence entre exclusions et réservations.
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 5 — Créer une réservation</div>
+  <div class="exercice-titre">Exercice 5 — Créer une réservation</div>
   <label class="qlabel">Q5.1 — Une caméra IP de surveillance du hall d'Apt (VLAN 14, adresse MAC 0060.3E9A.1200) doit toujours recevoir l'adresse 192.168.14.10 via DHCP. Rédigez les commandes IOS complètes pour créer cette réservation.</label>
   <textarea class="rep rep-md" id="q5-1" placeholder="Router(config)# ip dhcp pool …&#10;Router(dhcp-config)# host …&#10;Router(dhcp-config)# hardware-address …&#10;…"></textarea>
   <label class="qlabel">Q5.2 — Quelle commande d'exclusion complémentaire faudra-t-il ajouter (ou vérifier) pour que cette adresse 192.168.14.10 ne soit jamais attribuée à un autre équipement ?</label>
@@ -651,12 +651,12 @@ C:\> <span class="cm-val">ipconfig /renew</span>    <span class="cm-com">← dem
 </table>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 APIPA — 169.254.x.x</div>
+  <div class="retenir-titre">APIPA — 169.254.x.x</div>
   Quand un client ne reçoit aucune réponse DHCP après plusieurs tentatives, il s'attribue <strong>automatiquement</strong> une adresse dans la plage <strong>169.254.0.0/16</strong> (APIPA — Automatic Private IP Addressing). C'est le signe que le serveur DHCP est inaccessible ou mal configuré.
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 6 — Lecture de show ip dhcp binding</div>
+  <div class="exercice-titre">Exercice 6 — Lecture de show ip dhcp binding</div>
   <label class="qlabel">Q6.1 — Après avoir configuré les pools DHCP du site d'Apt, vous tapez <code>show ip dhcp binding</code> et vous observez que l'adresse 192.168.12.5 est marquée "Manual" alors que toutes les autres sont "Automatic". Qu'est-ce que cela signifie ?</label>
   <textarea class="rep rep-sm" id="q6-1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q6.2 — Un PC du VLAN 12 démarre et obtient l'adresse 169.254.87.33. Listez les causes possibles et les vérifications à effectuer (au moins 3).</label>
@@ -795,7 +795,7 @@ Router# <span class="cm-val">show ip dhcp pool</span>                           
 
 <!-- ══════════════════════════════════ EXERCICE SYNTHÈSE ══════════════════════════════════ -->
 <div class="exercice-synth">
-  <div class="exercice-titre">📋 Exercice de synthèse — Site de Roussillon</div>
+  <div class="exercice-titre">Exercice de synthèse — Site de Roussillon</div>
   <p style="margin-bottom:12px;">Le site de <span class="badge-site">Roussillon</span> possède les VLANs suivants avec le plan d'adressage ci-dessous. Vous devez configurer le DHCP complet sur le routeur de Roussillon.</p>
 
   <table class="data-table" style="margin-bottom:14px;">
@@ -866,7 +866,7 @@ Router# <span class="cm-val">show ip dhcp pool</span>                           
 
 <!-- ══════════════════════════════════ AUTO-ÉVALUATION ══════════════════════════════════ -->
 <div class="autoeval">
-  <div class="autoeval-titre">⭐ Auto-évaluation — S4 Cours DHCP</div>
+  <div class="autoeval-titre">Auto-évaluation — S4 Cours DHCP</div>
   <div id="ae-container"></div>
 </div>
 
@@ -880,9 +880,9 @@ Router# <span class="cm-val">show ip dhcp pool</span>                           
 <!-- ══ BARRE STICKY ══ -->
 <div class="send-bar">
   <div class="send-info">Remplissez toutes les zones avant de télécharger vos réponses.</div>
-  <button class="btn-send" onclick="genererJSON()">⬇ Télécharger mes réponses (.json)</button>
+  <button class="btn-send" onclick="genererJSON()">Télécharger mes réponses (.json)</button>
 </div>
-<div class="toast" id="toast">✅ Fichier téléchargé avec succès !</div>
+<div class="toast" id="toast">Fichier téléchargé avec succès !</div>
 
 <script>
 /* ── Date du jour ── */
@@ -1357,7 +1357,7 @@ function genererJSON() {
     b.className = 'pe-reprise-btn';
     b.setAttribute('data-pe-reprise', '');
     b.title = 'Recharger un fichier JSON téléchargé lors d\'une séance précédente pour continuer le travail';
-    b.textContent = '⬆ Reprendre mon travail (.json)';
+    b.textContent = 'Reprendre mon travail (.json)';
 
     var inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';

@@ -122,18 +122,18 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>1. Une faille de sécurité identifiée depuis l'audit</h1>
 
 <div class="mise-en-situation">
-  <strong>📍 Mise en situation :</strong> Depuis S1, vous administrez tous les équipements de Provence Évasion (switches, routeurs) en local, sur le réseau de l'établissement. Mais l'audit initial d'Axentis Informatique pointait déjà un manque : <em>« Aucun accès distant sécurisé — Laurent Ferracci ne peut pas consulter les données de ses sites depuis l'extérieur. »</em> Et il y a un problème plus immédiat encore : jusqu'à présent, vous vous êtes connectés aux équipements via <strong>Telnet</strong>, un protocole vieux de plus de 40 ans qui ne chiffre rien. Aujourd'hui, on corrige les deux problèmes : sécuriser l'administration locale (SSH) et préparer l'accès distant sécurisé (VPN).
+  <strong>Mise en situation :</strong> Depuis S1, vous administrez tous les équipements de Provence Évasion (switches, routeurs) en local, sur le réseau de l'établissement. Mais l'audit initial d'Axentis Informatique pointait déjà un manque : <em>« Aucun accès distant sécurisé — Laurent Ferracci ne peut pas consulter les données de ses sites depuis l'extérieur. »</em> Et il y a un problème plus immédiat encore : jusqu'à présent, vous vous êtes connectés aux équipements via <strong>Telnet</strong>, un protocole vieux de plus de 40 ans qui ne chiffre rien. Aujourd'hui, on corrige les deux problèmes : sécuriser l'administration locale (SSH) et préparer l'accès distant sécurisé (VPN).
 </div>
 
 <h2>1.1 Telnet : un protocole non sécurisé</h2>
 <p>Telnet (port TCP 23) permet d'ouvrir une session d'administration à distance sur un équipement réseau. Il a été conçu dans les années 1970, à une époque où la sécurité n'était pas une priorité : <strong>toutes les données transitent en clair</strong>, y compris les identifiants et mots de passe.</p>
 
 <div class="attention">
-  <strong>⚠ Danger concret :</strong> Si un attaquant a accès à un point quelconque du chemin réseau entre le poste d'administration et l'équipement (un commutateur compromis, un point d'accès WiFi mal sécurisé, un câble sur lequel on branche un répéteur réseau...), il peut utiliser un analyseur de trames (sniffer) comme Wireshark et lire directement le mot de passe administrateur dans les paquets capturés. Une fois ce mot de passe obtenu, il peut prendre le contrôle total de l'équipement.
+  <strong>Danger concret :</strong> Si un attaquant a accès à un point quelconque du chemin réseau entre le poste d'administration et l'équipement (un commutateur compromis, un point d'accès WiFi mal sécurisé, un câble sur lequel on branche un répéteur réseau...), il peut utiliser un analyseur de trames (sniffer) comme Wireshark et lire directement le mot de passe administrateur dans les paquets capturés. Une fois ce mot de passe obtenu, il peut prendre le contrôle total de l'équipement.
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 1 — Comprendre le risque Telnet</div>
+  <div class="exercice-titre">Exercice 1 — Comprendre le risque Telnet</div>
   <label class="qlabel">Q1.1 — Sur quel port TCP fonctionne Telnet ? Les données échangées (y compris les mots de passe) sont-elles chiffrées ?</label>
   <textarea class="rep rep-xs" id="ex1-q1" placeholder="Port : … — Chiffrement : …"></textarea>
   <label class="qlabel">Q1.2 — Un attaquant capture une session Telnet avec Wireshark. Quelles informations sensibles risque-t-il de récupérer en clair ?</label>
@@ -151,7 +151,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <p>SSH (port TCP 22) remplace Telnet en apportant ce qui lui manque totalement : la sécurité. À l'ouverture d'une session SSH, le client et l'équipement négocient d'abord un échange de clés (chiffrement asymétrique) qui permet de générer une clé de session partagée, sans jamais la faire transiter en clair sur le réseau. Toute la suite de la session est ensuite chiffrée avec cette clé (chiffrement symétrique, plus rapide). SSH garantit ainsi trois choses : la confidentialité (personne ne peut lire les échanges), l'intégrité (les données ne peuvent pas être modifiées sans être détectées) et l'authentification (on peut vérifier l'identité de l'équipement et de l'utilisateur).</p>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 SSH vs Telnet</div>
+  <div class="retenir-titre">SSH vs Telnet</div>
   <p><strong>Telnet</strong> : port 23, aucun chiffrement, données en clair, à proscrire sur un équipement de production.<br>
   <strong>SSH</strong> : port 22, chiffrement des échanges (clés asymétriques puis symétriques), authentification renforcée, standard actuel pour toute administration à distance.</p>
 </div>
@@ -176,7 +176,7 @@ How many bits in the modulus [512]: <span class="cm-val">1024</span>
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 Exercice 2 — Activer SSH sur le routeur du siège</div>
+  <div class="exercice-titre">Exercice 2 — Activer SSH sur le routeur du siège</div>
   <label class="qlabel">Écrivez la séquence complète de commandes pour activer SSH version 2 sur le routeur <strong>R-Apt</strong>, avec le nom de domaine <code>provence-evasion.local</code>, un utilisateur <code>admin</code>, une clé RSA de 1024 bits, et l'interdiction explicite du Telnet sur les lignes vty :</label>
   <textarea class="rep rep-lg" id="ex2-cmd" placeholder="Router&gt; enable&#10;Router# configure terminal&#10;…"></textarea>
   <label class="qlabel">Q2.1 — Pourquoi la commande <code>crypto key generate rsa</code> nécessite-t-elle que le <code>hostname</code> et le <code>domain-name</code> soient déjà configurés ?</label>
@@ -196,21 +196,21 @@ How many bits in the modulus [512]: <span class="cm-val">1024</span>
 <h2>3.2 Deux grandes familles de VPN</h2>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 VPN site-à-site</div>
+  <div class="retenir-titre">VPN site-à-site</div>
   <p>Relie de façon <strong>permanente</strong> deux réseaux d'entreprise à travers un équipement de passerelle à chaque extrémité (typiquement deux routeurs). Aucune action n'est requise côté utilisateur final : la communication est automatiquement chiffrée dès qu'elle traverse le tunnel. C'est la solution adaptée pour relier en continu le réseau d'Apt à celui de Roussillon, par exemple.</p>
 </div>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 VPN d'accès distant (client-to-site)</div>
+  <div class="retenir-titre">VPN d'accès distant (client-to-site)</div>
   <p>Permet à un utilisateur <strong>isolé</strong> (un poste, un smartphone) de se connecter <strong>temporairement</strong> au réseau de l'entreprise via un logiciel client VPN. C'est la solution adaptée pour Laurent Ferracci, qui souhaite consulter les données du siège depuis son domicile de façon occasionnelle.</p>
 </div>
 
 <div class="attention">
-  <strong>⚠ Limite pédagogique :</strong> Cisco Packet Tracer permet de configurer un véritable tunnel <strong>VPN site-à-site IPsec</strong> en CLI sur les routeurs, mais ne simule pas correctement un client VPN d'accès distant (type Cisco AnyConnect). C'est pourquoi, dans l'atelier de cette séance, vous configurerez uniquement le <strong>VPN site-à-site entre Apt et Roussillon</strong>. Le cas d'usage de Laurent Ferracci reste traité ici au niveau conceptuel : vous devez en comprendre le principe, sans le configurer dans Packet Tracer.
+  <strong>Limite pédagogique :</strong> Cisco Packet Tracer permet de configurer un véritable tunnel <strong>VPN site-à-site IPsec</strong> en CLI sur les routeurs, mais ne simule pas correctement un client VPN d'accès distant (type Cisco AnyConnect). C'est pourquoi, dans l'atelier de cette séance, vous configurerez uniquement le <strong>VPN site-à-site entre Apt et Roussillon</strong>. Le cas d'usage de Laurent Ferracci reste traité ici au niveau conceptuel : vous devez en comprendre le principe, sans le configurer dans Packet Tracer.
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 3 — Site-à-site ou accès distant ?</div>
+  <div class="exercice-titre">Exercice 3 — Site-à-site ou accès distant ?</div>
   <label class="qlabel">Q3.1 — Quelle est la différence fondamentale entre un VPN site-à-site et un VPN d'accès distant ?</label>
   <textarea class="rep rep-sm" id="ex3-q1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q3.2 — Pour relier en permanence le réseau d'Apt à celui de Roussillon à travers Internet, quel type de VPN faut-il mettre en place ?</label>
@@ -249,7 +249,7 @@ How many bits in the modulus [512]: <span class="cm-val">1024</span>
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 4 — Comprendre les deux phases</div>
+  <div class="exercice-titre">Exercice 4 — Comprendre les deux phases</div>
   <label class="qlabel">Q4.1 — À quoi sert la phase 1 (ISAKMP/IKE) d'une négociation IPsec ? Que se passe-t-il si les deux routeurs n'ont pas la même clé pré-partagée ?</label>
   <textarea class="rep rep-sm" id="ex4-q1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q4.2 — Quel est le rôle exact de l'ACL « trafic intéressant » dans une configuration IPsec site-à-site ? Que devient le trafic qui ne correspond pas à cette ACL ?</label>
@@ -264,7 +264,7 @@ How many bits in the modulus [512]: <span class="cm-val">1024</span>
 <h1>5. Application au contexte Provence Évasion</h1>
 
 <div class="securite-box">
-  <div class="sec-titre">🔒 Plan de sécurisation des accès — S10</div>
+  <div class="sec-titre">Plan de sécurisation des accès — S10</div>
   <p>Ce que vous allez mettre en place dans les deux ateliers de cette séance :</p>
 </div>
 
@@ -277,7 +277,7 @@ How many bits in the modulus [512]: <span class="cm-val">1024</span>
 <p>Ce travail correspond à la <strong>Section 11 du dossier de déploiement</strong> : « Sécurisation des accès d'administration ». Elle sera complétée à la fin de l'Atelier 2.</p>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 Exercice 5 — Se projeter sur les ateliers</div>
+  <div class="exercice-titre">Exercice 5 — Se projeter sur les ateliers</div>
   <label class="qlabel">Q5.1 — Combien d'équipements au total seront concernés par le passage à SSH en Atelier 1 (en comptant routeurs et switches sur les 4 sites) ?</label>
   <textarea class="rep rep-xs" id="ex5-q1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q5.2 — Pourquoi le choix s'est-il porté sur Apt et Roussillon pour le tunnel VPN de l'Atelier 2, plutôt que sur un autre couple de sites ?</label>
@@ -285,7 +285,7 @@ How many bits in the modulus [512]: <span class="cm-val">1024</span>
 </div>
 
 <!-- ══ SYNTHÈSE ══ -->
-<div class="section-synth-titre">🎯 Synthèse de la séance</div>
+<div class="section-synth-titre">Synthèse de la séance</div>
 
 <div class="conclusion">
   <p>Telnet transmet les données en clair, ce qui en fait un protocole <input class="inline-field" id="synth-1" placeholder="dangereux / sécurisé">. SSH chiffre les échanges grâce à un <input class="inline-field" id="synth-2" style="width:170px" placeholder="échange de clés..."> initial, puis un chiffrement <input class="inline-field" id="synth-3" placeholder="symétrique"> de la session.</p>
@@ -296,7 +296,7 @@ How many bits in the modulus [512]: <span class="cm-val">1024</span>
 
 <!-- AUTO-ÉVALUATION -->
 <div class="autoeval">
-  <div class="autoeval-title">🌟 Auto-évaluation</div>
+  <div class="autoeval-title">Auto-évaluation</div>
   <div class="ae-row ae-header">
     <div>Critère</div>
     <div style="text-align:center">★★★ Maîtrisé</div>
@@ -340,9 +340,9 @@ How many bits in the modulus [512]: <span class="cm-val">1024</span>
 <!-- BARRE STICKY -->
 <div class="send-bar">
   <div class="send-info">Vérifiez que tous les champs sont remplis avant de générer le fichier.</div>
-  <button class="btn-send" onclick="genererJSON()">⬇ Télécharger mes réponses (.json)</button>
+  <button class="btn-send" onclick="genererJSON()">Télécharger mes réponses (.json)</button>
 </div>
-<div class="toast" id="toast">✅ Fichier téléchargé avec succès !</div>
+<div class="toast" id="toast">Fichier téléchargé avec succès !</div>
 
 <script>
 document.getElementById('eleve-date').valueAsDate = new Date();
@@ -732,7 +732,7 @@ function genererJSON(){
     b.className = 'pe-reprise-btn';
     b.setAttribute('data-pe-reprise', '');
     b.title = 'Recharger un fichier JSON téléchargé lors d\'une séance précédente pour continuer le travail';
-    b.textContent = '⬆ Reprendre mon travail (.json)';
+    b.textContent = 'Reprendre mon travail (.json)';
 
     var inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';

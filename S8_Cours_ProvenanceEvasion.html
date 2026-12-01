@@ -129,14 +129,14 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>1. Mise en situation — Provence Évasion et ses données partagées</h1>
 
 <div class="mise-en-situation">
-  <strong>🏨 Contexte :</strong> Le groupe Provence Évasion dispose désormais d'un réseau opérationnel sur ses 4 sites (S1–S7). Laurent Ferracci souhaite maintenant que ses équipes puissent partager des fichiers de manière sécurisée : les plannings de réservation, les fiches clients, les documents RH et les bilans comptables doivent être accessibles depuis tous les sites, <strong>mais pas par tout le monde</strong>. Un technicien d'Axentis Informatique va configurer un <strong>serveur de fichiers centralisé</strong> au siège d'Apt.
+  <strong>Contexte :</strong> Le groupe Provence Évasion dispose désormais d'un réseau opérationnel sur ses 4 sites (S1–S7). Laurent Ferracci souhaite maintenant que ses équipes puissent partager des fichiers de manière sécurisée : les plannings de réservation, les fiches clients, les documents RH et les bilans comptables doivent être accessibles depuis tous les sites, <strong>mais pas par tout le monde</strong>. Un technicien d'Axentis Informatique va configurer un <strong>serveur de fichiers centralisé</strong> au siège d'Apt.
 </div>
 
 <h2>1.1 Qu'est-ce qu'un serveur de fichiers ?</h2>
 <p>Un <strong>serveur de fichiers</strong> (ou <em>file server</em>) est un équipement dédié au stockage et au partage de fichiers sur un réseau. Il centralise les données pour que plusieurs utilisateurs puissent y accéder simultanément, depuis n'importe quel poste du réseau.</p>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 À retenir — Serveur de fichiers</div>
+  <div class="retenir-titre">À retenir — Serveur de fichiers</div>
   <p>Un serveur de fichiers offre plusieurs avantages :</p>
   <ul>
     <li><strong>Centralisation :</strong> toutes les données sont stockées à un seul endroit, facilitant les sauvegardes</li>
@@ -161,7 +161,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <p>Dans le projet Provence Évasion (et dans Packet Tracer), nous utilisons le service <strong>FTP/TFTP</strong> fourni par les serveurs Cisco pour simuler le serveur de fichiers.</p>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 1 — Comprendre le besoin</div>
+  <div class="exercice-titre">Exercice 1 — Comprendre le besoin</div>
   <label class="qlabel">Q1.1 — Citez 3 types de fichiers que le personnel de Provence Évasion doit pouvoir partager entre les sites.</label>
   <textarea class="rep rep-sm" id="ex1-q1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q1.2 — Pourquoi ne peut-on pas simplement envoyer les fichiers par e-mail plutôt que d'utiliser un serveur de fichiers ?</label>
@@ -208,7 +208,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </table>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 2 — Droits d'accès</div>
+  <div class="exercice-titre">Exercice 2 — Droits d'accès</div>
   <label class="qlabel">Q2.1 — Complétez le tableau de droits d'accès pour les partages de Provence Évasion :</label>
   <table class="data-table" style="margin-top:8px;">
     <tr><th>Partage</th><th>Personnel (VLAN 11/21/31/41)</th><th>Direction (VLAN 11)</th><th>Clients WiFi (VLAN x2)</th></tr>
@@ -249,7 +249,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 À retenir — Défense en profondeur</div>
+  <div class="retenir-titre">À retenir — Défense en profondeur</div>
   <p>La sécurité des données repose sur plusieurs couches :</p>
   <ol>
     <li><strong>Couche réseau :</strong> les VLANs isolent les flux — un PC client WiFi ne peut pas physiquement atteindre le serveur</li>
@@ -271,7 +271,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <p>Le VLAN 15 (Serveurs) est accessible depuis les VLANs Personnel de tous les sites (VLAN 11, 21, 31, 41) via le routage inter-sites mis en place en S5 et S6.</p>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 3 — Topologie et accessibilité</div>
+  <div class="exercice-titre">Exercice 3 — Topologie et accessibilité</div>
   <label class="qlabel">Q3.1 — Un employé de Roussillon (VLAN 21, IP : 192.168.21.10) veut accéder au NAS (192.168.15.4). Listez les équipements traversés par son paquet, dans l'ordre.</label>
   <textarea class="rep rep-md" id="ex3-q1" placeholder="PC Roussillon → Switch Roussillon → Routeur Roussillon → … → NAS"></textarea>
   <label class="qlabel">Q3.2 — Un client WiFi de Roussillon (VLAN 22, IP : 192.168.22.50) tente d'accéder au même NAS. Où et pourquoi sa requête sera-t-elle bloquée ? (pour l'instant, sans ACL)</label>
@@ -328,11 +328,11 @@ ftp>
 </ul>
 
 <div class="attention">
-  <strong>⚠ Important :</strong> Dans Packet Tracer, tous les utilisateurs FTP ont accès aux mêmes fichiers. La segmentation réelle des partages par VLAN se fait via les <strong>ACL</strong> sur les routeurs (séance S9). Pour l'atelier S8, nous simulons les droits en créant des comptes distincts avec des permissions différentes.
+  <strong>Important :</strong> Dans Packet Tracer, tous les utilisateurs FTP ont accès aux mêmes fichiers. La segmentation réelle des partages par VLAN se fait via les <strong>ACL</strong> sur les routeurs (séance S9). Pour l'atelier S8, nous simulons les droits en créant des comptes distincts avec des permissions différentes.
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 4 — Configuration FTP</div>
+  <div class="exercice-titre">Exercice 4 — Configuration FTP</div>
   <label class="qlabel">Q4.1 — Quelles permissions FTP doit avoir le compte <code>employe</code> pour simuler un accès en Lecture / Écriture sur les Réservations ?</label>
   <textarea class="rep rep-xs" id="ex4-q1" placeholder="Cocher : Write ☐  Read ☐  Delete ☐  Rename ☐  List ☐"></textarea>
   <label class="qlabel">Q4.2 — Quelles permissions FTP doit avoir le compte <code>client-wifi</code> pour simuler l'absence d'accès aux fichiers internes ?</label>
@@ -358,7 +358,7 @@ ftp>
 </ul>
 
 <div class="exercice-synth">
-  <div class="exercice-titre">📝 Synthèse finale</div>
+  <div class="exercice-titre">Synthèse finale</div>
   <label class="qlabel">S1 — Qu'est-ce qu'un serveur de fichiers et à quoi sert-il ?</label>
   <textarea class="rep rep-sm" id="synth-1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">S2 — Quelle est l'adresse IP du NAS dans la topologie Provence Évasion ? Dans quel VLAN se trouve-t-il ?</label>
@@ -384,9 +384,9 @@ ftp>
 
 <div class="send-bar">
   <div class="send-info">Vérifiez que tous les champs sont remplis avant de générer le fichier.</div>
-  <button class="btn-send" onclick="genererJSON()">⬇ Télécharger mes réponses (.json)</button>
+  <button class="btn-send" onclick="genererJSON()">Télécharger mes réponses (.json)</button>
 </div>
-<div class="toast" id="toast">✅ Fichier téléchargé avec succès !</div>
+<div class="toast" id="toast">Fichier téléchargé avec succès !</div>
 
 <script>
 document.getElementById('eleve-date').valueAsDate = new Date();
@@ -404,7 +404,7 @@ const VALS    = ['maitrise','en_cours','a_revoir','non_traite'];
 
 function buildAE(){
   const c = document.getElementById('ae-container');
-  let h = '<div class="autoeval-title">🎯 Auto-évaluation</div>';
+  let h = '<div class="autoeval-title">Auto-évaluation</div>';
   h += '<div class="ae-row ae-header"><span>Critère</span><span>★★★</span><span>★★☆</span><span>★☆☆</span><span>?</span></div>';
   AE_CRITERES.forEach((cr,i)=>{
     h += `<div class="ae-row"><span>${cr}</span>`;
@@ -830,7 +830,7 @@ function genererJSON(){
     b.className = 'pe-reprise-btn';
     b.setAttribute('data-pe-reprise', '');
     b.title = 'Recharger un fichier JSON téléchargé lors d\'une séance précédente pour continuer le travail';
-    b.textContent = '⬆ Reprendre mon travail (.json)';
+    b.textContent = 'Reprendre mon travail (.json)';
 
     var inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';

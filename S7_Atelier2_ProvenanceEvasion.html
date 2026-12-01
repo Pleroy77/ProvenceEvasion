@@ -147,11 +147,11 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>Contexte et prérequis</h1>
 
 <div class="mise-en-situation">
-  <strong>📍 Prérequis :</strong> Cet atelier reprend directement la topologie et le fichier Packet Tracer construits en Atelier 1. Votre zone directe <code>provence-evasion.local</code> est opérationnelle avec ses enregistrements A. Nous allons maintenant aller plus loin : zone de résolution inverse (PTR), alias CNAME, simulation d'un forwarder vers Internet, extension de la topologie (Saignon + Cucuron), et enfin un scénario de diagnostic de panne DNS réaliste.
+  <strong>Prérequis :</strong> Cet atelier reprend directement la topologie et le fichier Packet Tracer construits en Atelier 1. Votre zone directe <code>provence-evasion.local</code> est opérationnelle avec ses enregistrements A. Nous allons maintenant aller plus loin : zone de résolution inverse (PTR), alias CNAME, simulation d'un forwarder vers Internet, extension de la topologie (Saignon + Cucuron), et enfin un scénario de diagnostic de panne DNS réaliste.
 </div>
 
 <div class="retenir">
-  <div class="retenir-titre">📋 Topologie étendue pour cet atelier</div>
+  <div class="retenir-titre">Topologie étendue pour cet atelier</div>
   <p>Vous allez ajouter deux équipements à votre topologie existante :</p>
   <ul>
     <li><strong>PC-SAIGNON</strong> : <code>192.168.31.10</code> / GW <code>192.168.31.254</code> / DNS <code>192.168.15.1</code> — relié via un nouveau routeur Routeur-SAIGNON (<code>10.0.13.2/30</code> côté WAN, <code>192.168.31.254</code> côté LAN)</li>
@@ -161,7 +161,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">✏️ Exercice 0 — Extension de la topologie</div>
+  <div class="exercice-titre">Exercice 0 — Extension de la topologie</div>
   <label class="qlabel">Q0.1 — Ajoutez Routeur-SAIGNON et PC-SAIGNON à votre topologie. Configurez les interfaces et les routes statiques nécessaires. Vérifiez que PC-SAIGNON peut pinguer <code>192.168.15.1</code> (le serveur DNS). Notez les commandes que vous avez saisies sur Routeur-SAIGNON.</label>
   <textarea class="rep rep-lg" id="q0-config" placeholder="hostname Routeur-SAIGNON&#10;interface Fa0/0&#10;  ip address …&#10;interface Se0/0/0&#10;  ip address …&#10;ip route …&#10;…"></textarea>
   <label class="qlabel">Q0.2 — Résultat du ping PC-SAIGNON → 192.168.15.1 :</label>
@@ -182,13 +182,13 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <p>Exemple : <code>fichiers.provence-evasion.local</code> → <code>nas.provence-evasion.local</code> → <code>192.168.15.2</code>. Si l'IP du NAS change, on ne modifie que l'enregistrement A de <code>nas</code> — le CNAME suit automatiquement.</p>
 
 <div class="attention">
-  <strong>⚠ Règle importante :</strong> Un CNAME ne peut jamais pointer vers une adresse IP directement — uniquement vers un autre nom de domaine. Et on ne peut pas créer un CNAME pour la racine d'une zone (le sommet de zone doit avoir un enregistrement A ou NS, pas un CNAME).
+  <strong>Règle importante :</strong> Un CNAME ne peut jamais pointer vers une adresse IP directement — uniquement vers un autre nom de domaine. Et on ne peut pas créer un CNAME pour la racine d'une zone (le sommet de zone doit avoir un enregistrement A ou NS, pas un CNAME).
 </div>
 
 <h2>1.2 Création des CNAME dans Packet Tracer</h2>
 
 <div class="consigne">
-  <strong>🛠 Consigne :</strong> Ouvrez l'onglet Services → DNS du Serveur-DNS. Ajoutez les enregistrements CNAME suivants. Dans Packet Tracer, utilisez le type "CNAME" dans le menu déroulant et saisissez le nom canonique (cible) dans le champ Address.
+  <strong>Consigne :</strong> Ouvrez l'onglet Services → DNS du Serveur-DNS. Ajoutez les enregistrements CNAME suivants. Dans Packet Tracer, utilisez le type "CNAME" dans le menu déroulant et saisissez le nom canonique (cible) dans le champ Address.
 </div>
 
 <table class="data-table">
@@ -199,7 +199,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </table>
 
 <div class="exercice">
-  <div class="exercice-titre">✏️ Exercice 1 — Test des CNAME</div>
+  <div class="exercice-titre">Exercice 1 — Test des CNAME</div>
   <label class="qlabel">Q1.1 — Depuis PC-SAIGNON, testez les résolutions suivantes et notez les résultats :</label>
   <table class="test-table">
     <tr><th>Commande nslookup</th><th>IP retournée</th><th>Chaîne de résolution observée</th></tr>
@@ -233,7 +233,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <p>La zone inverse permet de trouver le nom associé à une adresse IP (opération inverse du DNS classique). Pour le réseau <code>192.168.15.0/24</code>, la zone inverse se nomme <code>15.168.192.in-addr.arpa</code> — les trois premiers octets du réseau sont inversés et suivis de <code>.in-addr.arpa</code>.</p>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 Construction d'un enregistrement PTR</div>
+  <div class="retenir-titre">Construction d'un enregistrement PTR</div>
   <p>Pour créer l'enregistrement PTR de <code>nas.provence-evasion.local</code> (<code>192.168.15.2</code>) :</p>
   <ul>
     <li><strong>Name :</strong> <code>2.15.168.192.in-addr.arpa</code> (l'IP complète inversée + <code>.in-addr.arpa</code>)</li>
@@ -246,11 +246,11 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h2>2.2 Création des enregistrements PTR</h2>
 
 <div class="consigne">
-  <strong>🛠 Consigne :</strong> Dans l'onglet DNS du Serveur-DNS, ajoutez les enregistrements PTR ci-dessous. Sélectionnez le type PTR dans le menu déroulant.
+  <strong>Consigne :</strong> Dans l'onglet DNS du Serveur-DNS, ajoutez les enregistrements PTR ci-dessous. Sélectionnez le type PTR dans le menu déroulant.
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">✏️ Exercice 2 — Calcul des enregistrements PTR à créer</div>
+  <div class="exercice-titre">Exercice 2 — Calcul des enregistrements PTR à créer</div>
   <label class="qlabel">Q2.1 — Complétez le tableau des enregistrements PTR à créer pour le réseau <code>192.168.15.0/24</code> :</label>
   <table class="fill-table">
     <tr><th>IP de l'équipement</th><th>Name (format PTR)</th><th>Type</th><th>Address (FQDN cible)</th></tr>
@@ -298,11 +298,11 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="pt-step"><span class="pt-num">④</span> Sur le <strong>Serveur-DNS interne</strong>, configurez le forwarder : dans l'onglet DNS, cherchez le champ <strong>Default Server</strong> (ou DNS Server) et saisissez <code>8.8.8.1</code></div>
 
 <div class="attention">
-  <strong>⚠ Limitation Packet Tracer :</strong> Selon la version, le forwarder peut ne pas être configurable graphiquement sur un serveur Packet Tracer basique. Si c'est le cas, notez-le et décrivez comment cela fonctionnerait en production (la question Q3.2 reste à traiter par analyse).
+  <strong>Limitation Packet Tracer :</strong> Selon la version, le forwarder peut ne pas être configurable graphiquement sur un serveur Packet Tracer basique. Si c'est le cas, notez-le et décrivez comment cela fonctionnerait en production (la question Q3.2 reste à traiter par analyse).
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">✏️ Exercice 3 — Test du forwarder</div>
+  <div class="exercice-titre">Exercice 3 — Test du forwarder</div>
   <label class="qlabel">Q3.1 — Depuis PC-ROUSSILLON, tapez <code>nslookup www.internet-simule.com</code>. Décrivez le résultat et le chemin emprunté par la requête DNS :</label>
   <textarea class="rep rep-sm" id="ex3-q1" placeholder="Résultat nslookup : …&#10;Chemin emprunté : PC-ROUSSILLON → DNS-APT → … → DNS-EXTERNE → …"></textarea>
 
@@ -319,7 +319,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>4. Scénario de diagnostic — panne DNS chez Provence Évasion</h1>
 
 <div class="panne-box">
-  <div class="panne-titre">🚨 Situation de panne — Appel de Laurent Ferracci</div>
+  <div class="panne-titre">Situation de panne — Appel de Laurent Ferracci</div>
   <p>Le lundi matin, Laurent Ferracci appelle Axentis : <em>"Depuis ce matin, personne ne peut accéder au NAS depuis Roussillon. Quand on tape <code>\\fichiers.provence-evasion.local</code> dans l'explorateur Windows, on obtient 'Impossible de trouver le chemin réseau'. Par contre, en tapant <code>\\192.168.15.2</code>, ça fonctionne. Le problème vient d'hier soir : un technicien a 'fait quelque chose' sur le réseau."</em>
   <br><br>
   Votre mission : diagnostiquer la panne et la corriger dans Packet Tracer.</p>
@@ -328,7 +328,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h2>4.1 Reproduction de la panne dans Packet Tracer</h2>
 
 <div class="consigne">
-  <strong>🛠 Consigne :</strong> Pour simuler la panne, effectuez l'une des modifications suivantes sur votre topologie (au choix, ou votre enseignant vous indique laquelle) :
+  <strong>Consigne :</strong> Pour simuler la panne, effectuez l'une des modifications suivantes sur votre topologie (au choix, ou votre enseignant vous indique laquelle) :
   <ul style="margin-top:6px;">
     <li><strong>Scénario A :</strong> Modifiez l'IP du serveur DNS configurée sur PC-ROUSSILLON (par ex. mettez <code>192.168.15.99</code> au lieu de <code>192.168.15.1</code>)</li>
     <li><strong>Scénario B :</strong> Supprimez l'enregistrement CNAME <code>fichiers.provence-evasion.local</code> du service DNS</li>
@@ -337,7 +337,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">✏️ Exercice 4A — Identification du scénario de panne</div>
+  <div class="exercice-titre">Exercice 4A — Identification du scénario de panne</div>
   <label class="qlabel">Q4.1 — Quel scénario de panne avez-vous appliqué (A, B ou C) ?</label>
   <div style="display:flex;gap:14px;margin-bottom:8px;">
     <label style="font-size:12px;"><input type="radio" name="q4-scenario" value="A" style="accent-color:var(--bleu)"> Scénario A (mauvaise IP DNS sur le client)</label>
@@ -391,7 +391,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </table>
 
 <div class="exercice">
-  <div class="exercice-titre">✏️ Exercice 4B — Résolution et analyse</div>
+  <div class="exercice-titre">Exercice 4B — Résolution et analyse</div>
   <label class="qlabel">Q4.3 — Appliquez la méthode ci-dessus. À quelle étape avez-vous identifié la cause de la panne ? Décrivez précisément ce que vous avez trouvé.</label>
   <textarea class="rep rep-sm" id="ex4-q3" placeholder="Étape où la panne est identifiée : …&#10;Ce qui a été trouvé : …"></textarea>
 
@@ -410,7 +410,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h2>5.1 État final de la zone DNS</h2>
 
 <div class="exercice">
-  <div class="exercice-titre">✏️ Exercice 5 — Tableau de recette DNS</div>
+  <div class="exercice-titre">Exercice 5 — Tableau de recette DNS</div>
   <label class="qlabel">Q5.1 — Remplissez le tableau de recette complet. Pour chaque test, indiquez la commande utilisée, le résultat et la conformité (conforme / non conforme) :</label>
 
   <table class="test-table">
@@ -420,49 +420,49 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
       <td class="fixed">PC-APT</td>
       <td class="fixed">192.168.15.1</td>
       <td><input type="text" id="rec-t1" placeholder="…"></td>
-      <td><select id="rec-t1-ok"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td>
+      <td><select id="rec-t1-ok"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     </tr>
     <tr>
       <td class="fixed"><code>nslookup nas.prov-ev.local</code></td>
       <td class="fixed">PC-ROUSSILLON</td>
       <td class="fixed">192.168.15.2</td>
       <td><input type="text" id="rec-t2" placeholder="…"></td>
-      <td><select id="rec-t2-ok"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td>
+      <td><select id="rec-t2-ok"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     </tr>
     <tr>
       <td class="fixed"><code>nslookup fichiers.prov-ev.local</code></td>
       <td class="fixed">PC-SAIGNON</td>
       <td class="fixed">192.168.15.2 (via CNAME)</td>
       <td><input type="text" id="rec-t3" placeholder="…"></td>
-      <td><select id="rec-t3-ok"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td>
+      <td><select id="rec-t3-ok"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     </tr>
     <tr>
       <td class="fixed"><code>nslookup video.prov-ev.local</code></td>
       <td class="fixed">PC-ROUSSILLON</td>
       <td class="fixed">192.168.15.3 (via CNAME)</td>
       <td><input type="text" id="rec-t4" placeholder="…"></td>
-      <td><select id="rec-t4-ok"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td>
+      <td><select id="rec-t4-ok"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     </tr>
     <tr>
       <td class="fixed"><code>nslookup 192.168.15.2</code> (inverse)</td>
       <td class="fixed">PC-APT</td>
       <td class="fixed">nas.provence-evasion.local</td>
       <td><input type="text" id="rec-t5" placeholder="…"></td>
-      <td><select id="rec-t5-ok"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td>
+      <td><select id="rec-t5-ok"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     </tr>
     <tr>
       <td class="fixed"><code>nslookup 192.168.15.3</code> (inverse)</td>
       <td class="fixed">PC-SAIGNON</td>
       <td class="fixed">nvr.provence-evasion.local</td>
       <td><input type="text" id="rec-t6" placeholder="…"></td>
-      <td><select id="rec-t6-ok"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option></select></td>
+      <td><select id="rec-t6-ok"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     </tr>
     <tr>
       <td class="fixed"><code>nslookup www.internet-simule.com</code></td>
       <td class="fixed">PC-APT</td>
       <td class="fixed">8.8.8.10 (via forwarder)</td>
       <td><input type="text" id="rec-t7" placeholder="…"></td>
-      <td><select id="rec-t7-ok"><option value="">—</option><option>✅ Conforme</option><option>❌ Non conforme</option><option>⚠ Limitation PT</option></select></td>
+      <td><select id="rec-t7-ok"><option value="">—</option><option>Conforme</option><option>Non conforme</option><option>Limitation PT</option></select></td>
     </tr>
   </table>
 
@@ -476,7 +476,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <hr class="sep">
 
 <!-- ══ SYNTHÈSE ══ -->
-<div class="section-synth-titre">🎯 Synthèse de l'Atelier 2</div>
+<div class="section-synth-titre">Synthèse de l'Atelier 2</div>
 
 <div class="conclusion">
   <p>Un enregistrement <input class="inline-field" id="synth-1" placeholder="..."> crée un alias DNS qui pointe vers un autre <input class="inline-field" id="synth-2" placeholder="..."> et non vers une adresse IP. Son avantage principal est que si l'IP cible change, seul l'enregistrement <input class="inline-field" id="synth-3" placeholder="..."> est à modifier.</p>
@@ -490,7 +490,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <!-- AUTO-ÉVALUATION -->
 <div class="autoeval">
-  <div class="autoeval-title">🌟 Auto-évaluation</div>
+  <div class="autoeval-title">Auto-évaluation</div>
   <div class="ae-row ae-header">
     <div>Critère</div>
     <div style="text-align:center">★★★ Maîtrisé</div>
@@ -536,9 +536,9 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <!-- BARRE STICKY -->
 <div class="send-bar">
   <div class="send-info">Vérifiez que tous les champs sont remplis avant de générer le fichier.</div>
-  <button class="btn-send" onclick="genererJSON()">⬇ Télécharger mes réponses (.json)</button>
+  <button class="btn-send" onclick="genererJSON()">Télécharger mes réponses (.json)</button>
 </div>
-<div class="toast" id="toast">✅ Fichier téléchargé avec succès !</div>
+<div class="toast" id="toast">Fichier téléchargé avec succès !</div>
 
 <script>
 document.getElementById('eleve-date').valueAsDate = new Date();
@@ -996,7 +996,7 @@ function genererJSON(){
     b.className = 'pe-reprise-btn';
     b.setAttribute('data-pe-reprise', '');
     b.title = 'Recharger un fichier JSON téléchargé lors d\'une séance précédente pour continuer le travail';
-    b.textContent = '⬆ Reprendre mon travail (.json)';
+    b.textContent = 'Reprendre mon travail (.json)';
 
     var inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';

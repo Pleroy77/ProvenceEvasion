@@ -142,11 +142,11 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>1. Contexte et objectifs de l'atelier</h1>
 
 <div class="mise-en-situation">
-  <strong>📍 Mise en situation :</strong> En Atelier 1, vous avez créé les VLANs sur le switch de Roussillon et affecté les ports Access. Les équipements d'un même VLAN peuvent se parler, mais pas ceux de VLANs différents. Aujourd'hui, vous allez franchir l'étape suivante : configurer le port Trunk entre le switch et le routeur, puis mettre en place le Router-on-a-Stick pour permettre un routage inter-VLAN contrôlé. En fin de séance, vous rédigerez la Section 4 du dossier de déploiement.
+  <strong>Mise en situation :</strong> En Atelier 1, vous avez créé les VLANs sur le switch de Roussillon et affecté les ports Access. Les équipements d'un même VLAN peuvent se parler, mais pas ceux de VLANs différents. Aujourd'hui, vous allez franchir l'étape suivante : configurer le port Trunk entre le switch et le routeur, puis mettre en place le Router-on-a-Stick pour permettre un routage inter-VLAN contrôlé. En fin de séance, vous rédigerez la Section 4 du dossier de déploiement.
 </div>
 
 <div class="retenir">
-  <div class="retenir-titre">🎯 Objectifs de l'Atelier 2</div>
+  <div class="retenir-titre">Objectifs de l'Atelier 2</div>
   <ul>
     <li>Ouvrir le fichier <strong>PE_Roussillon_S3_Atelier1.pkt</strong> et sauvegarder sous <strong>PE_Roussillon_S3_Atelier2.pkt</strong></li>
     <li>Configurer le port Trunk (Gi0/1) sur le switch avec le bon VLAN natif</li>
@@ -159,7 +159,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Rappel de l'Atelier 1 — Vérification préalable</div>
+  <div class="exercice-titre">Rappel de l'Atelier 1 — Vérification préalable</div>
   <label class="qlabel">Q1.1 — Avant de commencer, vérifiez sur votre fichier Packet Tracer que les VLANs 21, 22, 23 et 24 existent sur le switch. Quelle commande utilisez-vous ? Notez le résultat ici.</label>
   <textarea class="rep rep-sm" id="ex1-q1" placeholder="Commande : … — Résultat : …"></textarea>
   <label class="qlabel">Q1.2 — Vérifiez que le port Fa0/1 est bien en mode Access, VLAN 21. Quelle commande utilisez-vous pour vérifier un port spécifique ?</label>
@@ -190,7 +190,7 @@ VLAN natif : 99 (inutilisé) — sécurité contre le VLAN hopping.
 <div class="pt-step"><span class="pt-num">Étape 1</span> Sur le switch Cisco 2960, configurez le port <strong>GigabitEthernet0/1</strong> en mode Trunk. Autorisez uniquement les VLANs 21, 22, 23 et 24. Définissez le VLAN natif sur <strong>99</strong> (créez-le d'abord !).</div>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 À faire — Port Trunk sur le switch</div>
+  <div class="exercice-titre">À faire — Port Trunk sur le switch</div>
   <label class="qlabel">Écrivez les commandes complètes pour configurer le port Trunk Gi0/1 (incluez la création du VLAN 99 natif) :</label>
   <textarea class="rep rep-lg" id="ex2-cmd-trunk" placeholder="Switch(config)# vlan 99&#10;Switch(config-vlan)# name NATIF-inutilise&#10;Switch(config-vlan)# exit&#10;Switch(config)# interface GigabitEthernet0/1&#10;…"></textarea>
   <label class="qlabel">Q2.1 — Après la commande <code>show interfaces trunk</code>, que voyez-vous ? Quel port est listé ? Quels VLANs sont autorisés ?</label>
@@ -210,7 +210,7 @@ VLAN natif : 99 (inutilisé) — sécurité contre le VLAN hopping.
 <div class="pt-step"><span class="pt-num">Étape 2</span> Sur le routeur, passez en mode de configuration. Accédez à l'interface Gi0/0 et activez-la (<code>no shutdown</code>). Ne lui attribuez aucune adresse IP.</div>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 À faire — Activation Gi0/0</div>
+  <div class="exercice-titre">À faire — Activation Gi0/0</div>
   <label class="qlabel">Écrivez les commandes pour activer l'interface physique Gi0/0 du routeur :</label>
   <textarea class="rep rep-sm" id="ex3-cmd-gi00" placeholder="Router(config)# interface GigabitEthernet0/0&#10;…"></textarea>
   <label class="qlabel">Q3.1 — Que signifie "no shutdown" ? Quel est l'état par défaut d'une interface sur un routeur Cisco neuf (administrativement up ou down) ?</label>
@@ -223,7 +223,7 @@ VLAN natif : 99 (inutilisé) — sécurité contre le VLAN hopping.
 <div class="pt-step"><span class="pt-num">Étape 3</span> Créez les 4 sous-interfaces (Gi0/0.21, Gi0/0.22, Gi0/0.23, Gi0/0.24) avec les bonnes encapsulations et adresses IP.</div>
 
 <div class="exercice">
-  <div class="exercice-titre">📝 À faire — 4 sous-interfaces Router-on-a-Stick</div>
+  <div class="exercice-titre">À faire — 4 sous-interfaces Router-on-a-Stick</div>
   <label class="qlabel">Écrivez la séquence complète de configuration des 4 sous-interfaces :</label>
   <textarea class="rep rep-lg" id="ex3-cmd-roas" placeholder="Router(config)# interface GigabitEthernet0/0.21&#10;Router(config-subif)# encapsulation dot1Q 21&#10;Router(config-subif)# ip address 192.168.21.1 255.255.255.192&#10;Router(config-subif)# exit&#10;…&#10;(continuer pour .22, .23, .24)"></textarea>
   <label class="qlabel">Q3.2 — Quelle adresse IP doit-on attribuer à la sous-interface Gi0/0.22 (VLAN 22 Clients WiFi, réseau 192.168.22.0/25) ?</label>
@@ -242,7 +242,7 @@ VLAN natif : 99 (inutilisé) — sécurité contre le VLAN hopping.
 <div class="pt-step"><span class="pt-num">Étape 4</span> Sur le routeur, tapez <code>show ip interface brief</code> puis <code>show ip route</code>.</div>
 
 <div class="exercice">
-  <div class="exercice-titre">🔍 Vérification — show ip interface brief</div>
+  <div class="exercice-titre">Vérification — show ip interface brief</div>
   <label class="qlabel">Q4.1 — Copiez le résultat de <code>show ip interface brief</code>. Combien de lignes apparaissent pour les sous-interfaces ? Quel est l'état (Status / Protocol) attendu pour chaque sous-interface ?</label>
   <textarea class="rep rep-md" id="ex4-q1" placeholder="Gi0/0      unassigned   up/up&#10;Gi0/0.21   192.168.21.1   up/up&#10;…"></textarea>
   <label class="qlabel">Q4.2 — Copiez le résultat de <code>show ip route</code>. Combien de routes "Connected" (marquées C) apparaissent ? À quoi correspondent-elles ?</label>
@@ -256,7 +256,7 @@ VLAN natif : 99 (inutilisé) — sécurité contre le VLAN hopping.
 <div class="pt-step"><span class="pt-num">Étape 5</span> Sur le switch, tapez <code>show interfaces trunk</code> pour vérifier le trunk actif.</div>
 
 <div class="exercice">
-  <div class="exercice-titre">🔍 Vérification — show interfaces trunk</div>
+  <div class="exercice-titre">Vérification — show interfaces trunk</div>
   <label class="qlabel">Q4.4 — Dans le résultat de <code>show interfaces trunk</code>, quelles colonnes voyez-vous ? Quels VLANs sont "active in management domain" ?</label>
   <textarea class="rep rep-sm" id="ex4-q4" placeholder="Colonnes : Port / Mode / Encapsulation / Status / Native vlan&#10;VLANs actifs : …"></textarea>
 </div>
@@ -277,38 +277,38 @@ VLAN natif : 99 (inutilisé) — sécurité contre le VLAN hopping.
   </tr>
   <tr>
     <td>1</td><td>PC-Personnel-1 (21.10)</td><td>PC-Personnel-2 (21.11)</td><td>VLAN 21</td>
-    <td><select id="t1-res"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+    <td><select id="t1-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
     <td><input type="text" id="t1-exp" placeholder="Intra-VLAN, via switch…"></td>
   </tr>
   <tr>
     <td>2</td><td>PC-Personnel-1 (21.10)</td><td>Passerelle VLAN 21 (.21.1)</td><td>Routeur</td>
-    <td><select id="t2-res"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+    <td><select id="t2-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
     <td><input type="text" id="t2-exp" placeholder="Sous-interface du routeur…"></td>
   </tr>
   <tr>
     <td>3</td><td>PC-Personnel-1 (21.10)</td><td>PC-WiFi-1 (22.10)</td><td>VLAN 22</td>
-    <td><select id="t3-res"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+    <td><select id="t3-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
     <td><input type="text" id="t3-exp" placeholder="Inter-VLAN via routeur…"></td>
   </tr>
   <tr>
     <td>4</td><td>PC-Personnel-1 (21.10)</td><td>PC-Camera-1 (23.10)</td><td>VLAN 23</td>
-    <td><select id="t4-res"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+    <td><select id="t4-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
     <td><input type="text" id="t4-exp" placeholder="Inter-VLAN via routeur…"></td>
   </tr>
   <tr>
     <td>5</td><td>PC-WiFi-1 (22.10)</td><td>PC-Camera-1 (23.10)</td><td>VLAN 23</td>
-    <td><select id="t5-res"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+    <td><select id="t5-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
     <td><input type="text" id="t5-exp" placeholder="Inter-VLAN via routeur…"></td>
   </tr>
   <tr>
     <td>6</td><td>PC-Admin-1 (24.10)</td><td>Switch SVI (24.2)</td><td>VLAN 24</td>
-    <td><select id="t6-res"><option value="">—</option><option>✅ Succès</option><option>❌ Échec</option></select></td>
+    <td><select id="t6-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
     <td><input type="text" id="t6-exp" placeholder="Gestion du switch…"></td>
   </tr>
 </table>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Analyse des résultats</div>
+  <div class="exercice-titre">Analyse des résultats</div>
   <label class="qlabel">Q5.1 — Comparez les résultats des pings avant (Atelier 1) et après (Atelier 2). Qu'est-ce qui a changé ? Quel équipement a rendu possible le routage inter-VLAN ?</label>
   <textarea class="rep rep-sm" id="ex5-q1" placeholder="Avant : seulement intra-VLAN — Après : … — Grâce à : …"></textarea>
   <label class="qlabel">Q5.2 — Pour le test n°3 (Personnel → WiFi), décrivez le chemin exact du paquet IP depuis PC-Personnel-1 jusqu'à PC-WiFi-1. Passez par chaque équipement et précisez le VLAN à chaque étape.</label>
@@ -320,7 +320,7 @@ VLAN natif : 99 (inutilisé) — sécurité contre le VLAN hopping.
 <div class="pt-step"><span class="pt-num">Étape 7</span> Passez Packet Tracer en mode <strong>Simulation</strong> (bouton en bas à droite). Lancez un ping depuis PC-Personnel-1 vers PC-WiFi-1 et observez les étapes du paquet.</div>
 
 <div class="exercice">
-  <div class="exercice-titre">🔍 Observation en mode Simulation</div>
+  <div class="exercice-titre">Observation en mode Simulation</div>
   <label class="qlabel">Q5.3 — En mode Simulation, combien d'étapes (événements) observe-t-on pour un ping réussi entre deux VLANs différents ? Quels équipements sont impliqués dans chaque étape ?</label>
   <textarea class="rep rep-md" id="ex5-q3" placeholder="Étape 1 : PC-Personnel-1 envoie ARP…&#10;Étape 2 : switch transfère…&#10;…"></textarea>
   <label class="qlabel">Q5.4 — En cliquant sur l'enveloppe du paquet lors de son passage sur le trunk (entre switch et routeur), quels champs spécifiques voyez-vous dans les détails 802.1Q ? (Cherchez dans l'onglet PDU Details)</label>
@@ -333,14 +333,14 @@ VLAN natif : 99 (inutilisé) — sécurité contre le VLAN hopping.
 <h1>6. Approfondissement — Analyse et sécurité</h1>
 
 <div class="approf">
-  <div class="approf-titre">🔬 Approfondissement — Pour aller plus loin</div>
+  <div class="approf-titre">Approfondissement — Pour aller plus loin</div>
   <p>Cette partie vous demande de réfléchir plus loin que la simple configuration. Elle prépare les notions de sécurité qui seront approfondies en S9 (ACL).</p>
 </div>
 
 <h2>6.1 Analyse de sécurité de la topologie</h2>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Questions d'analyse avancée</div>
+  <div class="exercice-titre">Questions d'analyse avancée</div>
   <label class="qlabel">Q6.1 — Dans la configuration actuelle, un client WiFi (VLAN 22) peut-il pinger une caméra IP (VLAN 23) ? Est-ce souhaitable selon le cahier des charges de Provence Évasion ? Justifiez.</label>
   <textarea class="rep rep-sm" id="ex6-q1" placeholder="Réponse technique : … — Réponse cahier des charges : … — Conclusion : …"></textarea>
   <label class="qlabel">Q6.2 — Pour interdire les clients WiFi d'accéder aux caméras IP, quel type de mécanisme faudrait-il mettre en place sur le routeur ? (Répondez en termes généraux, sans les commandes — elles seront vues en S9)</label>
@@ -352,7 +352,7 @@ VLAN natif : 99 (inutilisé) — sécurité contre le VLAN hopping.
 <h2>6.2 Scénario de dépannage</h2>
 
 <div class="exercice">
-  <div class="exercice-titre">🛠 Scénario de panne — Diagnostic</div>
+  <div class="exercice-titre">Scénario de panne — Diagnostic</div>
   <p style="font-size:12px;margin-bottom:10px;">Un collègue vous appelle : son PC (VLAN 21, 192.168.21.20) ne parvient plus à pinguer la passerelle (192.168.21.1). Les autres PC du VLAN 21 fonctionnent normalement. Voici les informations disponibles :</p>
   <ul style="font-size:12px;margin-bottom:10px;">
     <li>Le câble du PC est branché sur le port Fa0/8 du switch.</li>
@@ -372,7 +372,7 @@ VLAN natif : 99 (inutilisé) — sécurité contre le VLAN hopping.
 
 <div class="dossier-section">
   <div class="dossier-titre">
-    <span>📄 Dossier de déploiement Provence Évasion</span>
+    <span>Dossier de déploiement Provence Évasion</span>
     <span class="dossier-num">Section 4</span>
   </div>
 
@@ -506,7 +506,7 @@ VLAN natif : 99 (inutilisé) — sécurité contre le VLAN hopping.
 <hr class="sep">
 
 <!-- ══ SYNTHÈSE ══ -->
-<div class="section-synth-titre">🎯 Synthèse de l'Atelier 2</div>
+<div class="section-synth-titre">Synthèse de l'Atelier 2</div>
 
 <div class="conclusion">
   <p>Le port <input class="inline-field" id="synth-1" placeholder="Gi0/1"> du switch a été configuré en mode <input class="inline-field" id="synth-2" placeholder="..."> pour transporter les VLANs <input class="inline-field" id="synth-3" style="width:160px" placeholder="21, 22, 23, 24">.</p>
@@ -518,7 +518,7 @@ VLAN natif : 99 (inutilisé) — sécurité contre le VLAN hopping.
 
 <!-- AUTO-ÉVALUATION -->
 <div class="autoeval">
-  <div class="autoeval-title">🌟 Auto-évaluation</div>
+  <div class="autoeval-title">Auto-évaluation</div>
   <div class="ae-row ae-header">
     <div>Critère</div>
     <div style="text-align:center">★★★ Maîtrisé</div>
@@ -564,9 +564,9 @@ VLAN natif : 99 (inutilisé) — sécurité contre le VLAN hopping.
 <!-- BARRE STICKY -->
 <div class="send-bar">
   <div class="send-info">Vérifiez que tous les champs sont remplis avant de générer le fichier.</div>
-  <button class="btn-send" onclick="genererJSON()">⬇ Télécharger mes réponses (.json)</button>
+  <button class="btn-send" onclick="genererJSON()">Télécharger mes réponses (.json)</button>
 </div>
-<div class="toast" id="toast">✅ Fichier téléchargé avec succès !</div>
+<div class="toast" id="toast">Fichier téléchargé avec succès !</div>
 
 <script>
 document.getElementById('eleve-date').valueAsDate = new Date();
@@ -977,7 +977,7 @@ function genererJSON(){
     b.className = 'pe-reprise-btn';
     b.setAttribute('data-pe-reprise', '');
     b.title = 'Recharger un fichier JSON téléchargé lors d\'une séance précédente pour continuer le travail';
-    b.textContent = '⬆ Reprendre mon travail (.json)';
+    b.textContent = 'Reprendre mon travail (.json)';
 
     var inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';

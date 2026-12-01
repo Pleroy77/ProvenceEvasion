@@ -106,7 +106,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     <input type="date" id="eleve-date">
   </div>
   <table class="comp-table">
-    <tr><th class="th-head">✔</th><th class="th-head">Code</th><th class="th-head">Compétence</th><th class="th-head">Bloc</th></tr>
+    <tr><th class="th-head"></th><th class="th-head">Code</th><th class="th-head">Compétence</th><th class="th-head">Bloc</th></tr>
     <tr class="tr-bloc"><td colspan="4">Bloc 1 — Concevoir, réaliser, maintenir</td></tr>
     <tr class="tr-odd"><td class="td-check"><span class="chk-off">☐</span></td><td class="td-code">C03</td><td>Participer à un projet</td><td>Bloc 1</td></tr>
     <tr class="tr-even"><td class="td-check"><span class="chk-on">☑</span></td><td class="td-code">C07</td><td>Réaliser des maquettes et prototypes</td><td>Bloc 1</td></tr>
@@ -127,7 +127,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>1. Contexte et objectifs de l'atelier</h1>
 
 <div class="mise-en-situation">
-  <strong>🏨 Mission Axentis :</strong> Le site d'Apt (siège de Provence Évasion) compte 3 VLANs actifs nécessitant une distribution automatique d'adresses IP : VLAN 11 (Administration), VLAN 12 (Accueil) et VLAN 13 (Clients WiFi). Votre mission est de configurer le service DHCP directement sur le routeur Cisco du site, à partir du fichier Packet Tracer fourni par votre professeur.
+  <strong>Mission Axentis :</strong> Le site d'Apt (siège de Provence Évasion) compte 3 VLANs actifs nécessitant une distribution automatique d'adresses IP : VLAN 11 (Administration), VLAN 12 (Accueil) et VLAN 13 (Clients WiFi). Votre mission est de configurer le service DHCP directement sur le routeur Cisco du site, à partir du fichier Packet Tracer fourni par votre professeur.
 </div>
 
 <p><strong>À l'issue de cet atelier, vous serez capable de :</strong></p>
@@ -140,7 +140,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </ul>
 
 <div class="consigne">
-  <strong>📋 Fichier de départ :</strong> Ouvrez le fichier <strong>PE_Apt_S3_Atelier2.pkt</strong> (topology d'Apt avec VLANs et trunk déjà configurés). Sauvegardez-le immédiatement sous <strong>PE_Apt_S4_Atelier1.pkt</strong> avant toute modification.
+  <strong>Fichier de départ :</strong> Ouvrez le fichier <strong>PE_Apt_S3_Atelier2.pkt</strong> (topology d'Apt avec VLANs et trunk déjà configurés). Sauvegardez-le immédiatement sous <strong>PE_Apt_S4_Atelier1.pkt</strong> avant toute modification.
 </div>
 
 <h2>1.1 Rappel de la topologie d'Apt</h2>
@@ -169,7 +169,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Prise en main — Avant de commencer</div>
+  <div class="exercice-titre">Prise en main — Avant de commencer</div>
   <label class="qlabel">Q1.1 — Vérifiez sur votre maquette Packet Tracer que les VLANs et les ports sont bien configurés. Tapez <code>show vlan brief</code> sur le switch. Copiez ici le résultat obtenu.</label>
   <textarea class="rep rep-md" id="q1-1" placeholder="Coller le résultat de show vlan brief…"></textarea>
   <label class="qlabel">Q1.2 — Tapez <code>show interfaces trunk</code> sur le switch. Le port trunk vers le routeur est-il bien actif ? Notez le port et le mode observé.</label>
@@ -190,7 +190,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="pt-step"><span class="pt-num">Étape 4</span> L'imprimante réseau reste en IP statique (192.168.12.5 — elle aura une réservation).</div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Question intermédiaire</div>
+  <div class="exercice-titre">Question intermédiaire</div>
   <label class="qlabel">Q2.1 — Après avoir passé les PC en mode DHCP (avant toute config routeur), quelle adresse affichent-ils ? Pourquoi cette adresse particulière ?</label>
   <textarea class="rep rep-sm" id="q2-1" placeholder="Adresse observée : …&#10;Explication : …"></textarea>
 </div>
@@ -200,7 +200,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>3. Configuration des exclusions DHCP sur le routeur</h1>
 
 <div class="consigne">
-  <strong>📋 Consigne :</strong> Connectez-vous au routeur via le port Console (cliquez sur le routeur → onglet CLI). Entrez en mode configuration globale avec <code>enable</code> puis <code>configure terminal</code>.
+  <strong>Consigne :</strong> Connectez-vous au routeur via le port Console (cliquez sur le routeur → onglet CLI). Entrez en mode configuration globale avec <code>enable</code> puis <code>configure terminal</code>.
 </div>
 
 <h2>3.1 Plan des exclusions à appliquer</h2>
@@ -288,7 +288,7 @@ Router(dhcp-config)# <span class="cm-val">exit</span></div>
 <h1>5. Réservation DHCP — L'imprimante réseau</h1>
 
 <div class="mise-en-situation">
-  <strong>🖨️ Contexte :</strong> L'imprimante réseau du VLAN 12 (Accueil) doit toujours recevoir l'adresse <strong>192.168.12.5</strong> pour que tous les postes puissent l'atteindre via un raccourci fixe. Dans Packet Tracer, vous trouverez son adresse MAC dans l'onglet Config → FastEthernet0 → Physical Address.
+  <strong>Contexte :</strong> L'imprimante réseau du VLAN 12 (Accueil) doit toujours recevoir l'adresse <strong>192.168.12.5</strong> pour que tous les postes puissent l'atteindre via un raccourci fixe. Dans Packet Tracer, vous trouverez son adresse MAC dans l'onglet Config → FastEthernet0 → Physical Address.
 </div>
 
 <div class="dossier-section">
@@ -341,7 +341,7 @@ Router(dhcp-config)# <span class="cm-val">exit</span></div>
   <label class="qlabel">DT7.1 — Capture : résultat de <code>show ip dhcp binding</code> (tous les baux)</label>
   <div class="upload-zone" onclick="document.getElementById('img-binding').click()">
     <input type="file" id="img-binding" accept="image/*" onchange="compresserImage(this,'prev-binding','hint-binding',function(b){imgs['binding']=b;})">
-    <div class="upload-text">📎 Déposer la capture show ip dhcp binding</div>
+    <div class="upload-text">Déposer la capture show ip dhcp binding</div>
     <div class="upload-hint" id="hint-binding">Formats : JPG, PNG – compression automatique</div>
     <img id="prev-binding" style="display:none;max-width:100%;margin-top:10px;">
   </div>
@@ -349,7 +349,7 @@ Router(dhcp-config)# <span class="cm-val">exit</span></div>
   <label class="qlabel">DT7.2 — Capture : résultat de <code>show ip dhcp pool</code></label>
   <div class="upload-zone" onclick="document.getElementById('img-pool').click()">
     <input type="file" id="img-pool" accept="image/*" onchange="compresserImage(this,'prev-pool','hint-pool',function(b){imgs['pool']=b;})">
-    <div class="upload-text">📎 Déposer la capture show ip dhcp pool</div>
+    <div class="upload-text">Déposer la capture show ip dhcp pool</div>
     <div class="upload-hint" id="hint-pool">Formats : JPG, PNG – compression automatique</div>
     <img id="prev-pool" style="display:none;max-width:100%;margin-top:10px;">
   </div>
@@ -357,7 +357,7 @@ Router(dhcp-config)# <span class="cm-val">exit</span></div>
   <label class="qlabel">DT7.3 — Capture : vue Packet Tracer complète du site d'Apt avec les adresses IP affichées sur les PC</label>
   <div class="upload-zone" onclick="document.getElementById('img-topo').click()">
     <input type="file" id="img-topo" accept="image/*" onchange="compresserImage(this,'prev-topo','hint-topo',function(b){imgs['topo']=b;})">
-    <div class="upload-text">📎 Déposer la capture de la topologie PT</div>
+    <div class="upload-text">Déposer la capture de la topologie PT</div>
     <div class="upload-hint" id="hint-topo">Formats : JPG, PNG – compression automatique</div>
     <img id="prev-topo" style="display:none;max-width:100%;margin-top:10px;">
   </div>
@@ -370,7 +370,7 @@ Router(dhcp-config)# <span class="cm-val">exit</span></div>
 
 <!-- AUTO-ÉVALUATION -->
 <div class="autoeval">
-  <div class="autoeval-titre">⭐ Auto-évaluation — S4 Atelier 1</div>
+  <div class="autoeval-titre">Auto-évaluation — S4 Atelier 1</div>
   <div id="ae-container"></div>
 </div>
 
@@ -382,9 +382,9 @@ Router(dhcp-config)# <span class="cm-val">exit</span></div>
 
 <div class="send-bar">
   <div class="send-info">Remplissez toutes les zones et déposez vos captures avant de télécharger.</div>
-  <button class="btn-send" onclick="genererJSON()">⬇ Télécharger mes réponses (.json)</button>
+  <button class="btn-send" onclick="genererJSON()">Télécharger mes réponses (.json)</button>
 </div>
-<div class="toast" id="toast">✅ Fichier téléchargé avec succès !</div>
+<div class="toast" id="toast">Fichier téléchargé avec succès !</div>
 
 <script>
 document.getElementById('eleve-date').valueAsDate = new Date();
@@ -817,7 +817,7 @@ function genererJSON() {
     b.className = 'pe-reprise-btn';
     b.setAttribute('data-pe-reprise', '');
     b.title = 'Recharger un fichier JSON téléchargé lors d\'une séance précédente pour continuer le travail';
-    b.textContent = '⬆ Reprendre mon travail (.json)';
+    b.textContent = 'Reprendre mon travail (.json)';
 
     var inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';

@@ -149,7 +149,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>Contexte de l'atelier</h1>
 
 <div class="mise-en-situation">
-  <strong>📍 Mission Axentis :</strong> Les quatre sites de Provence Évasion sont désormais interconnectés (S5-S6). Laurent Ferracci exige que les techniciens et les serveurs soient joignables par leur nom plutôt que par leur adresse IP. Axentis Informatique vous confie la mise en place du serveur DNS interne, hébergé au siège d'Apt. Dans cet atelier 1, vous allez construire la topologie dans Packet Tracer, configurer le serveur DNS, créer les enregistrements de zone directe, et valider les résolutions depuis deux postes clients (Apt et Roussillon).
+  <strong>Mission Axentis :</strong> Les quatre sites de Provence Évasion sont désormais interconnectés (S5-S6). Laurent Ferracci exige que les techniciens et les serveurs soient joignables par leur nom plutôt que par leur adresse IP. Axentis Informatique vous confie la mise en place du serveur DNS interne, hébergé au siège d'Apt. Dans cet atelier 1, vous allez construire la topologie dans Packet Tracer, configurer le serveur DNS, créer les enregistrements de zone directe, et valider les résolutions depuis deux postes clients (Apt et Roussillon).
 </div>
 
 <h1>1. Topologie Packet Tracer à construire</h1>
@@ -178,7 +178,7 @@ DNS : 127.0.0.1 DNS : 192.168.15.1
 </div>
 
 <div class="attention">
-  <strong>⚠ Remarque sur la topologie simplifiée :</strong> Pour cet atelier, on n'utilise que 2 des 4 sites. Le routage inter-sites entre Apt et Roussillon a déjà été étudié en S5-S6. Ce qui est nouveau ici, c'est uniquement la couche DNS. Le VLAN 15 (Serveurs d'Apt) est traité comme un réseau distinct du VLAN 11 (Personnel d'Apt) — le routeur d'Apt fait le routage inter-VLAN.
+  <strong>Remarque sur la topologie simplifiée :</strong> Pour cet atelier, on n'utilise que 2 des 4 sites. Le routage inter-sites entre Apt et Roussillon a déjà été étudié en S5-S6. Ce qui est nouveau ici, c'est uniquement la couche DNS. Le VLAN 15 (Serveurs d'Apt) est traité comme un réseau distinct du VLAN 11 (Personnel d'Apt) — le routeur d'Apt fait le routage inter-VLAN.
 </div>
 
 <h2>1.2 Plan d'adressage de la topologie</h2>
@@ -196,7 +196,7 @@ DNS : 127.0.0.1 DNS : 192.168.15.1
 </table>
 
 <div class="exercice">
-  <div class="exercice-titre">✏️ Question préliminaire — Analyse du plan d'adressage</div>
+  <div class="exercice-titre">Question préliminaire — Analyse du plan d'adressage</div>
   <label class="qlabel">Q0.1 — Pourquoi le serveur DNS est-il placé dans le VLAN 15 (Serveurs) et non dans le VLAN 11 (Personnel d'Apt) ?</label>
   <textarea class="rep rep-sm" id="q0-1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q0.2 — Le serveur DNS a <code>127.0.0.1</code> configuré comme serveur DNS. À quoi correspond cette adresse ? Pourquoi est-ce logique pour un serveur DNS ?</label>
@@ -213,7 +213,7 @@ DNS : 127.0.0.1 DNS : 192.168.15.1
 <h2>2.1 Placer les équipements</h2>
 
 <div class="consigne">
-  <strong>🛠 Consigne :</strong> Ouvrez un nouveau fichier Packet Tracer. Placez les équipements suivants dans l'espace de travail et reliez-les selon le schéma ci-dessus. Pour la liaison WAN, utilisez des câbles séries (DCE côté Routeur-APT).
+  <strong>Consigne :</strong> Ouvrez un nouveau fichier Packet Tracer. Placez les équipements suivants dans l'espace de travail et reliez-les selon le schéma ci-dessus. Pour la liaison WAN, utilisez des câbles séries (DCE côté Routeur-APT).
 </div>
 
 <div class="pt-step"><span class="pt-num">①</span> Ajouter <strong>2 routeurs</strong> (modèle 1941 ou 2811) : Routeur-APT, Routeur-ROUSSILLON</div>
@@ -290,7 +290,7 @@ Routeur-ROUSSILLON# <span class="cm-val">write memory</span>
 <div class="pt-step"><span class="pt-num">③</span> <strong>Serveur-DNS</strong> → Desktop → IP Configuration : IP <code>192.168.15.1</code> / Masque <code>255.255.255.0</code> / GW <code>192.168.15.254</code> / DNS <code>127.0.0.1</code></div>
 
 <div class="exercice">
-  <div class="exercice-titre">✏️ Exercice 1 — Vérification de la connectivité de base (avant DNS)</div>
+  <div class="exercice-titre">Exercice 1 — Vérification de la connectivité de base (avant DNS)</div>
   <p style="font-size:12px;margin-bottom:10px;">Avant de configurer le DNS, vérifiez que le routage fonctionne correctement. Notez les résultats des pings suivants depuis la console de chaque PC.</p>
 
   <table class="test-table">
@@ -341,7 +341,7 @@ Routeur-ROUSSILLON# <span class="cm-val">write memory</span>
 <p>Vous allez créer les enregistrements DNS nécessaires pour le projet Provence Évasion. Suivez l'ordre indiqué — le premier est fait à titre d'exemple.</p>
 
 <div class="consigne">
-  <strong>📋 Enregistrements à créer :</strong> Pour chaque ligne du tableau ci-dessous, saisissez le nom dans le champ <em>Name</em>, l'IP dans le champ <em>Address</em> (ou le nom cible pour un CNAME), sélectionnez le type, puis cliquez <strong>Add</strong>. L'enregistrement apparaît dans la liste.
+  <strong>Enregistrements à créer :</strong> Pour chaque ligne du tableau ci-dessous, saisissez le nom dans le champ <em>Name</em>, l'IP dans le champ <em>Address</em> (ou le nom cible pour un CNAME), sélectionnez le type, puis cliquez <strong>Add</strong>. L'enregistrement apparaît dans la liste.
 </div>
 
 <table class="data-table">
@@ -354,7 +354,7 @@ Routeur-ROUSSILLON# <span class="cm-val">write memory</span>
 </table>
 
 <div class="exercice">
-  <div class="exercice-titre">✏️ Exercice 2 — Saisie des enregistrements et réflexion</div>
+  <div class="exercice-titre">Exercice 2 — Saisie des enregistrements et réflexion</div>
   <label class="qlabel">Q2.1 — Après avoir créé les 5 enregistrements, faites une capture d'écran (ou décrivez ci-dessous) de la liste DNS dans Packet Tracer. Combien d'entrées apparaissent dans la liste ?</label>
   <textarea class="rep rep-sm" id="ex2-q1" placeholder="Nombre d'entrées : …&#10;Description de ce que vous voyez : …"></textarea>
 
@@ -373,7 +373,7 @@ Routeur-ROUSSILLON# <span class="cm-val">write memory</span>
 <h2>4.1 Test depuis PC-APT (même site que le DNS)</h2>
 
 <div class="consigne">
-  <strong>🛠 Consigne :</strong> Depuis le PC-APT, ouvrez Desktop → Command Prompt. Testez chaque résolution en utilisant la commande <code>nslookup</code> puis <code>ping</code> avec le nom de domaine.
+  <strong>Consigne :</strong> Depuis le PC-APT, ouvrez Desktop → Command Prompt. Testez chaque résolution en utilisant la commande <code>nslookup</code> puis <code>ping</code> avec le nom de domaine.
 </div>
 
 <div class="cli">
@@ -387,7 +387,7 @@ PC> <span class="cm-val">ping routeur-apt.provence-evasion.local</span>
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">✏️ Exercice 3 — Tableau de tests depuis PC-APT</div>
+  <div class="exercice-titre">Exercice 3 — Tableau de tests depuis PC-APT</div>
   <table class="test-table">
     <tr><th>Commande</th><th>Résultat nslookup (IP retournée)</th><th>Ping (succès/échec)</th><th>Observation</th></tr>
     <tr>
@@ -422,11 +422,11 @@ PC> <span class="cm-val">ping routeur-apt.provence-evasion.local</span>
 <h2>4.2 Test depuis PC-ROUSSILLON (site distant)</h2>
 
 <div class="consigne">
-  <strong>🛠 Consigne :</strong> Répétez les tests depuis PC-ROUSSILLON. C'est le test clé : la requête DNS traverse le lien WAN pour atteindre le serveur DNS d'Apt.
+  <strong>Consigne :</strong> Répétez les tests depuis PC-ROUSSILLON. C'est le test clé : la requête DNS traverse le lien WAN pour atteindre le serveur DNS d'Apt.
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">✏️ Exercice 4 — Tableau de tests depuis PC-ROUSSILLON</div>
+  <div class="exercice-titre">Exercice 4 — Tableau de tests depuis PC-ROUSSILLON</div>
   <table class="test-table">
     <tr><th>Commande</th><th>IP retournée par nslookup</th><th>Ping (succès/échec)</th><th>Observation</th></tr>
     <tr>
@@ -464,11 +464,11 @@ PC> <span class="cm-val">ping routeur-apt.provence-evasion.local</span>
 <h2>5.1 Un nom inconnu</h2>
 
 <div class="consigne">
-  <strong>🛠 Consigne :</strong> Depuis PC-APT, tapez : <code>nslookup www.google.com</code>
+  <strong>Consigne :</strong> Depuis PC-APT, tapez : <code>nslookup www.google.com</code>
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">✏️ Exercice 5 — Résolution d'un nom externe</div>
+  <div class="exercice-titre">Exercice 5 — Résolution d'un nom externe</div>
   <label class="qlabel">Q5.1 — Quel résultat obtenez-vous ? Le serveur DNS d'Apt connaît-il <code>www.google.com</code> ? Expliquez ce comportement dans le contexte de Packet Tracer (qui ne dispose pas de vraie connexion Internet).</label>
   <textarea class="rep rep-sm" id="ex5-q1" placeholder="Résultat obtenu : …&#10;Explication : …"></textarea>
 
@@ -479,11 +479,11 @@ PC> <span class="cm-val">ping routeur-apt.provence-evasion.local</span>
 <h2>5.2 Ajout d'un nouvel enregistrement</h2>
 
 <div class="consigne">
-  <strong>🛠 Consigne :</strong> Laurent Ferracci demande qu'on ajoute un enregistrement pour le PC de la comptabilité d'Apt (<code>compta.provence-evasion.local → 192.168.11.20</code>). Ajoutez cet enregistrement dans Packet Tracer, configurez un nouveau PC avec cette IP, puis testez la résolution depuis PC-ROUSSILLON.
+  <strong>Consigne :</strong> Laurent Ferracci demande qu'on ajoute un enregistrement pour le PC de la comptabilité d'Apt (<code>compta.provence-evasion.local → 192.168.11.20</code>). Ajoutez cet enregistrement dans Packet Tracer, configurez un nouveau PC avec cette IP, puis testez la résolution depuis PC-ROUSSILLON.
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">✏️ Exercice 6 — Extension de la zone DNS</div>
+  <div class="exercice-titre">Exercice 6 — Extension de la zone DNS</div>
   <label class="qlabel">Q6.1 — Décrivez les étapes que vous avez suivies pour ajouter l'enregistrement et tester la résolution. Quel résultat obtenez-vous ?</label>
   <textarea class="rep rep-md" id="ex6-q1" placeholder="Étapes : …&#10;Résultat nslookup depuis PC-ROUSSILLON : …"></textarea>
 
@@ -502,7 +502,7 @@ PC> <span class="cm-val">ping routeur-apt.provence-evasion.local</span>
 <hr class="sep">
 
 <!-- ══ SYNTHÈSE ══ -->
-<div class="section-synth-titre">🎯 Synthèse de l'Atelier 1</div>
+<div class="section-synth-titre">Synthèse de l'Atelier 1</div>
 
 <div class="conclusion">
   <p>J'ai construit une topologie Packet Tracer composée de <input class="inline-field" id="synth-1" placeholder="N"> routeurs, <input class="inline-field" id="synth-2" placeholder="N"> switches et <input class="inline-field" id="synth-3" placeholder="N"> équipements terminaux.</p>
@@ -514,7 +514,7 @@ PC> <span class="cm-val">ping routeur-apt.provence-evasion.local</span>
 
 <!-- AUTO-ÉVALUATION -->
 <div class="autoeval">
-  <div class="autoeval-title">🌟 Auto-évaluation</div>
+  <div class="autoeval-title">Auto-évaluation</div>
   <div class="ae-row ae-header">
     <div>Critère</div>
     <div style="text-align:center">★★★ Maîtrisé</div>
@@ -560,9 +560,9 @@ PC> <span class="cm-val">ping routeur-apt.provence-evasion.local</span>
 <!-- BARRE STICKY -->
 <div class="send-bar">
   <div class="send-info">Vérifiez que tous les champs sont remplis avant de générer le fichier.</div>
-  <button class="btn-send" onclick="genererJSON()">⬇ Télécharger mes réponses (.json)</button>
+  <button class="btn-send" onclick="genererJSON()">Télécharger mes réponses (.json)</button>
 </div>
-<div class="toast" id="toast">✅ Fichier téléchargé avec succès !</div>
+<div class="toast" id="toast">Fichier téléchargé avec succès !</div>
 
 <script>
 document.getElementById('eleve-date').valueAsDate = new Date();
@@ -995,7 +995,7 @@ function genererJSON(){
     b.className = 'pe-reprise-btn';
     b.setAttribute('data-pe-reprise', '');
     b.title = 'Recharger un fichier JSON téléchargé lors d\'une séance précédente pour continuer le travail';
-    b.textContent = '⬆ Reprendre mon travail (.json)';
+    b.textContent = 'Reprendre mon travail (.json)';
 
     var inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';

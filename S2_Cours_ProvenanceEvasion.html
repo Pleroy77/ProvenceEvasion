@@ -137,14 +137,14 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>1. Rappels et approfondissement CIDR</h1>
 
 <div class="mise-en-situation">
-  <strong>📍 Mise en situation :</strong> La semaine dernière, vous avez posé les bases du projet Provence Évasion et calculé le plan d'adressage du site de Roussillon. Aujourd'hui, vous allez élargir ce travail aux trois autres sites (Apt, Saignon, Cucuron) et finaliser le plan d'adressage global des 4 sites. C'est la colonne vertébrale de toute l'infrastructure — un plan solide évite des heures de dépannage plus tard.
+  <strong>Mise en situation :</strong> La semaine dernière, vous avez posé les bases du projet Provence Évasion et calculé le plan d'adressage du site de Roussillon. Aujourd'hui, vous allez élargir ce travail aux trois autres sites (Apt, Saignon, Cucuron) et finaliser le plan d'adressage global des 4 sites. C'est la colonne vertébrale de toute l'infrastructure — un plan solide évite des heures de dépannage plus tard.
 </div>
 
 <h2>1.1 Rappel : qu'est-ce que le CIDR ?</h2>
 <p>Le <strong>CIDR</strong> (Classless Inter-Domain Routing) est une notation qui remplace les anciennes classes A/B/C. Au lieu d'une classe figée, on précise exactement combien de bits sont utilisés pour la partie réseau.</p>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 À retenir — Notation CIDR</div>
+  <div class="retenir-titre">À retenir — Notation CIDR</div>
   <p>Une adresse IP en notation CIDR s'écrit : <strong>adresse_réseau / longueur_de_préfixe</strong></p>
   <p>Exemple : <strong>192.168.10.0/24</strong> signifie que les 24 premiers bits (3 octets) identifient le réseau, et les 8 derniers bits (1 octet) identifient les hôtes.</p>
   <ul>
@@ -188,7 +188,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="attention">
-  <strong>⚠ Erreur fréquente :</strong> Le broadcast n'est PAS l'adresse réseau +127 dans tous les cas. Il faut toujours calculer 2<sup>bits_hôtes</sup> − 1, puis additionner ce résultat au dernier octet de l'adresse réseau (en tenant compte des retenues si nécessaire).
+  <strong>Erreur fréquente :</strong> Le broadcast n'est PAS l'adresse réseau +127 dans tous les cas. Il faut toujours calculer 2<sup>bits_hôtes</sup> − 1, puis additionner ce résultat au dernier octet de l'adresse réseau (en tenant compte des retenues si nécessaire).
 </div>
 
 <h2>1.4 Table des masques CIDR courants</h2>
@@ -212,7 +212,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <p>Pour garantir la cohérence et la lisibilité du réseau sur les 4 sites, Axentis Informatique a défini une convention d'adressage stricte. Tout le plan d'adressage s'appuie sur cette convention.</p>
 
 <div class="convention-box">
-  <div class="conv-titre">📐 Convention d'adressage — Projet Provence Évasion</div>
+  <div class="conv-titre">Convention d'adressage — Projet Provence Évasion</div>
   <p style="margin-bottom:10px;font-size:12px;">Format général : <strong>192.168.<span style="color:var(--orange)">S</span><span style="color:var(--bleu)">V</span>.0/xx</strong></p>
   <div class="conv-row"><div class="conv-id" style="color:var(--orange)">S</div><div class="conv-label">Identifiant de site</div><div>Chiffre des dizaines — identifie le site géographique</div></div>
   <div class="conv-row"><div class="conv-id" style="color:var(--bleu)">V</div><div class="conv-label">Identifiant de VLAN</div><div>Chiffre des unités — identifie le VLAN à l'intérieur du site</div></div>
@@ -238,7 +238,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 1 — Décoder une adresse</div>
+  <div class="exercice-titre">Exercice 1 — Décoder une adresse</div>
   <label class="qlabel">Q1.1 — Sans calculer, quel site et quel VLAN correspond à l'adresse 192.168.32.0 ?</label>
   <textarea class="rep rep-xs" id="ex1-q1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q1.2 — Et l'adresse 192.168.14.0 ?</label>
@@ -302,7 +302,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </table>
 
 <div class="attention">
-  <strong>⚠ Pourquoi /28 pour Serveurs et Administration ?</strong> Le siège n'a que quelques serveurs (5 max) et peu d'équipements d'administration. Un /28 (14 hôtes) est parfaitement dimensionné et évite le gaspillage d'adresses. Dimensionner juste est une bonne pratique professionnelle.
+  <strong>Pourquoi /28 pour Serveurs et Administration ?</strong> Le siège n'a que quelques serveurs (5 max) et peu d'équipements d'administration. Un /28 (14 hôtes) est parfaitement dimensionné et évite le gaspillage d'adresses. Dimensionner juste est une bonne pratique professionnelle.
 </div>
 
 <h2>3.3 Site de Saignon — Domaine de Saignon</h2>
@@ -356,7 +356,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </table>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 2 — Analyser les choix</div>
+  <div class="exercice-titre">Exercice 2 — Analyser les choix</div>
   <label class="qlabel">Q2.1 — Pourquoi le VLAN Clients WiFi de Roussillon et Saignon utilise-t-il un /25 (126 hôtes) et pas un /24 (254 hôtes) ?</label>
   <textarea class="rep rep-sm" id="ex2-q1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q2.2 — Apt n'a pas de VLAN Clients WiFi. Expliquez pourquoi, en vous appuyant sur le cahier des charges.</label>
@@ -373,7 +373,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <p>Les équipements d'infrastructure (serveurs, routeurs, switches manageables) ne peuvent pas utiliser DHCP : ils doivent avoir une adresse <strong>fixe et connue</strong> pour être administrés et joignables à tout moment.</p>
 
 <div class="retenir">
-  <div class="retenir-titre">📌 Convention d'adressage statique</div>
+  <div class="retenir-titre">Convention d'adressage statique</div>
   <ul>
     <li><strong>.1</strong> — Passerelle par défaut (interface du routeur côté VLAN)</li>
     <li><strong>.2</strong> — Switch manageable (adresse d'administration)</li>
@@ -394,7 +394,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </table>
 
 <div class="exercice">
-  <div class="exercice-titre">🧠 Exercice 3 — Liaisons WAN</div>
+  <div class="exercice-titre">Exercice 3 — Liaisons WAN</div>
   <p style="font-size:12px;margin-bottom:10px;">Les 4 sites sont reliés entre eux par des liaisons WAN. Chaque liaison point-à-point entre deux routeurs utilise un /30 (2 hôtes utiles). Axentis a réservé la plage <strong>10.0.0.0/24</strong> pour les liaisons WAN inter-sites.</p>
   <label class="qlabel">Q3.1 — Combien d'adresses utiles contient un réseau /30 ? Pourquoi est-ce exactement le bon choix pour une liaison point-à-point ?</label>
   <textarea class="rep rep-sm" id="ex3-q1" placeholder="Votre réponse…"></textarea>
@@ -405,7 +405,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <hr class="sep">
 
 <!-- ══ SYNTHÈSE ══ -->
-<div class="section-synth-titre">🎯 Synthèse de la séance</div>
+<div class="section-synth-titre">Synthèse de la séance</div>
 
 <div class="conclusion">
   <p>Au terme de cette séance, complétez les phrases suivantes :</p>
@@ -417,7 +417,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <!-- AUTO-ÉVALUATION -->
 <div class="autoeval">
-  <div class="autoeval-title">🌟 Auto-évaluation</div>
+  <div class="autoeval-title">Auto-évaluation</div>
   <div class="ae-row ae-header">
     <div>Critère</div>
     <div style="text-align:center">★★★ Maîtrisé</div>
@@ -462,9 +462,9 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <!-- BARRE STICKY -->
 <div class="send-bar">
   <div class="send-info">Vérifiez que tous les champs sont remplis avant de générer le fichier.</div>
-  <button class="btn-send" onclick="genererJSON()">⬇ Télécharger mes réponses (.json)</button>
+  <button class="btn-send" onclick="genererJSON()">Télécharger mes réponses (.json)</button>
 </div>
-<div class="toast" id="toast">✅ Fichier téléchargé !</div>
+<div class="toast" id="toast">Fichier téléchargé !</div>
 
 <script>
 document.getElementById('eleve-date').valueAsDate = new Date();
@@ -864,7 +864,7 @@ function genererJSON() {
     b.className = 'pe-reprise-btn';
     b.setAttribute('data-pe-reprise', '');
     b.title = 'Recharger un fichier JSON téléchargé lors d\'une séance précédente pour continuer le travail';
-    b.textContent = '⬆ Reprendre mon travail (.json)';
+    b.textContent = 'Reprendre mon travail (.json)';
 
     var inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';

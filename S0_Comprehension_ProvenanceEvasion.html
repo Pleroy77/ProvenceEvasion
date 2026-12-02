@@ -1388,5 +1388,20 @@ function genererJSON() {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
+<!-- PE-STARS -->
+<script>
+(function(){
+  function maj(name){
+    document.querySelectorAll('.star-label input[name="'+name+'"]').forEach(function(i){
+      i.closest('.star-label').classList.toggle('sel', i.checked);
+    });
+  }
+  document.addEventListener('change', function(e){
+    var i = e.target;
+    if (i && i.type === 'radio' && i.closest && i.closest('.star-label')) maj(i.name);
+  });
+  document.querySelectorAll('.star-label input:checked').forEach(function(i){ maj(i.name); });
+})();
+</script>
 </body>
 </html>

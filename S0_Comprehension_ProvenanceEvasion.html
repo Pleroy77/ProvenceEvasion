@@ -898,8 +898,7 @@ document.getElementById('eleve-date').valueAsDate = new Date();
 
 // ── Vrai / Faux
 function setVF(btn, id, val) {
-  const paire = btn.closest('.vf-grid');
-  const btns = btn.closest('.vf-grid').querySelectorAll('button');
+  const btns = btn.closest('.vf-grid').querySelectorAll('button[onclick*="\'' + id + '\'"]');
   btns.forEach(b => b.classList.remove('sel'));
   btn.classList.add('sel');
   document.getElementById(id).value = val;

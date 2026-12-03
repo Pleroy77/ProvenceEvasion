@@ -93,6 +93,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 .phys-titre{font-family:'Roboto',sans-serif;font-weight:700;color:var(--orange);margin-bottom:8px;font-size:13px;}
 .duree-badge{display:inline-block;background:var(--vert);color:#fff;font-family:'Roboto',sans-serif;font-weight:700;font-size:11px;padding:3px 10px;border-radius:12px;margin-left:10px;}
 
+.indice{display:block;font-size:11.5px;line-height:1.55;color:#1E3A5F;background:#f6fbed;border-left:3px solid #8BC34A;padding:5px 10px;margin:3px 0 8px;border-radius:0 4px 4px 0;}.indice b{color:#4a7a1a;}
 </style>
 </head>
 <body>
@@ -115,12 +116,12 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     <input id="eleve-prenom" placeholder="Prénom">
     <input id="eleve-classe" placeholder="Classe">
     <input id="eleve-date" type="date">
-  </div><table class="comp-table"><tr><th class="th-head">Code</th><th class="th-head">Compétence</th><th class="th-head">Bloc</th><th class="th-head">✓</th></tr><tr class="tr-bloc"><td colspan="4">Bloc 1 — Réaliser</td></tr><tr class="tr-even"><td class="td-code">C03</td><td>Participer à un projet</td><td>Bloc 1</td><td class="td-check"><span class="chk-off">☐</span></td></tr><tr class="tr-odd"><td class="td-code">C07</td><td>Réaliser des maquettes et prototypes</td><td>Bloc 1</td><td class="td-check"><span class="chk-on">☑</span></td></tr><tr class="tr-even"><td class="td-code">C11</td><td>Maintenir un système électronique ou réseau informatique</td><td>Bloc 1</td><td class="td-check"><span class="chk-off">☐</span></td></tr><tr class="tr-bloc"><td colspan="4">Bloc 2 — Déployer</td></tr><tr class="tr-odd"><td class="td-code">C06</td><td>Valider la conformité d'une installation</td><td>Bloc 2</td><td class="td-check"><span class="chk-on">☑</span></td></tr><tr class="tr-even"><td class="td-code">C09</td><td>Installer les éléments d'un système électronique ou informatique</td><td>Bloc 2</td><td class="td-check"><span class="chk-on">☑</span></td></tr><tr class="tr-odd"><td class="td-code">C10</td><td>Exploiter un réseau informatique</td><td>Bloc 2</td><td class="td-check"><span class="chk-on">☑</span></td></tr><tr class="tr-bloc"><td colspan="4">Bloc 3 — Analyser</td></tr><tr class="tr-even"><td class="td-code">C01</td><td>Communiquer en situation professionnelle (français / anglais)</td><td>Bloc 3</td><td class="td-check"><span class="chk-off">☐</span></td></tr><tr class="tr-odd"><td class="td-code">C04</td><td>Analyser une structure matérielle et logicielle</td><td>Bloc 3</td><td class="td-check"><span class="chk-off">☐</span></td></tr><tr class="tr-even"><td class="td-code">C08</td><td>Coder</td><td>Bloc 3</td><td class="td-check"><span class="chk-off">☐</span></td></tr></table></div>
+  </div><table class="comp-table"><tr><th class="th-head">Code</th><th class="th-head">Compétence</th><th class="th-head">Bloc</th><th class="th-head">✓</th></tr><tr class="tr-bloc"><td colspan="4">Bloc 1 — Réaliser</td></tr><tr class="tr-even"><td class="td-code">C03</td><td>Participer à un projet</td><td>Bloc 1</td><td class="td-check"><span class="chk-off">☐</span></td></tr><tr class="tr-odd"><td class="td-code">C07</td><td>Réaliser des maquettes et prototypes</td><td>Bloc 1</td><td class="td-check"><span class="chk-off">☐</span></td></tr><tr class="tr-even"><td class="td-code">C11</td><td>Maintenir un système électronique ou réseau informatique</td><td>Bloc 1</td><td class="td-check"><span class="chk-off">☐</span></td></tr><tr class="tr-bloc"><td colspan="4">Bloc 2 — Déployer</td></tr><tr class="tr-odd"><td class="td-code">C06</td><td>Valider la conformité d'une installation</td><td>Bloc 2</td><td class="td-check"><span class="chk-on">☑</span></td></tr><tr class="tr-even"><td class="td-code">C09</td><td>Installer les éléments d'un système électronique ou informatique</td><td>Bloc 2</td><td class="td-check"><span class="chk-on">☑</span></td></tr><tr class="tr-odd"><td class="td-code">C10</td><td>Exploiter un réseau informatique</td><td>Bloc 2</td><td class="td-check"><span class="chk-on">☑</span></td></tr><tr class="tr-bloc"><td colspan="4">Bloc 3 — Analyser</td></tr><tr class="tr-even"><td class="td-code">C01</td><td>Communiquer en situation professionnelle (français / anglais)</td><td>Bloc 3</td><td class="td-check"><span class="chk-off">☐</span></td></tr><tr class="tr-odd"><td class="td-code">C04</td><td>Analyser une structure matérielle et logicielle</td><td>Bloc 3</td><td class="td-check"><span class="chk-off">☐</span></td></tr><tr class="tr-even"><td class="td-code">C08</td><td>Coder</td><td>Bloc 3</td><td class="td-check"><span class="chk-off">☐</span></td></tr></table></div>
 
 <div class="content">
 
 <div class="consigne">
-  <strong>Consignes générales :</strong> Cet atelier reprend la maquette de l'Atelier 1 (NAS-APT + NAS-Roussillon configurés). Tu réalises la campagne de tests complète, les exercices de dépannage, puis la manipulation physique tournante. Durée : 4h. Travail individuel.
+  <strong>Consignes générales :</strong> Cet atelier reprend la maquette de l'Atelier 1 : ouvrez <strong>PE_S8A1_[Nom]_[Prenom].pkt</strong> (NAS-APT + NAS-Roussillon configurés) et enregistrez-la sous <strong>PE_S8A2_[Nom]_[Prenom].pkt</strong>, base de S9. Vous réalisez la campagne de tests complète, les exercices de dépannage, puis la manipulation physique tournante. Durée : 4h. Travail individuel.
 </div>
 
 <h1>Phase A — Plan de recette exhaustif (12 tests) <span class="duree-badge">~90 min</span></h1>
@@ -161,7 +162,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <tr><td>T09</td><td>Apt VLAN 11</td><td>NAS-Roussillon 192.168.25.4</td><td>employe</td><td>ftp + get</td><td>OK (inter-sites)</td>
     <td><select id="t09"><option value="">—</option><option>OK</option><option>KO</option><option>Partiel</option></select></td>
     <td><input type="text" id="t09-obs" style="width:100%;border:1px solid #c0d0e0;border-radius:3px;padding:3px 6px;font-size:11px;"></td></tr>
-  <tr><td>T10</td><td>Apt VLAN 12 (WiFi)</td><td>NAS-APT</td><td>—</td><td>ping</td><td>Variable (pas ACL)</td>
+  <tr><td>T10</td><td>Roussillon VLAN 22 (WiFi)</td><td>NAS-APT</td><td>—</td><td>ping</td><td>Variable (pas ACL)</td>
     <td><select id="t10"><option value="">—</option><option>Accès (sans ACL)</option><option>Bloqué</option><option>Partiel</option></select></td>
     <td><input type="text" id="t10-obs" style="width:100%;border:1px solid #c0d0e0;border-radius:3px;padding:3px 6px;font-size:11px;"></td></tr>
   <tr><td>T11</td><td>Apt VLAN 13 (Cameras)</td><td>NAS-APT</td><td>—</td><td>ping</td><td>Variable (pas ACL)</td>
@@ -181,50 +182,54 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <img id="prev-1" style="display:none; max-width:100%; margin-top:10px">
 </div>
 
-<label class="qlabel">A2 — Rédige une phrase de conclusion professionnelle pour le plan de recette de la Section 9, indiquant si l'infrastructure est conforme au cahier des charges Axentis pour le service de fichiers.</label>
-<textarea class="rep rep-sm" id="a2" placeholder="Conclusion : L'ensemble des tests confirme que le serveur NAS-APT est accessible depuis les 4 sites du groupe Provence Évasion via le protocole FTP…"></textarea>
+<label class="qlabel">A2 — Rédigez une phrase de conclusion professionnelle pour le plan de recette de la Section 9, indiquant si l'infrastructure est conforme au cahier des charges Axentis pour le service de fichiers.</label>
+<textarea class="rep rep-sm" id="a2" placeholder="Conclusion : …"></textarea>
 
 <hr class="sep">
 
 <h1>Phase B — Exercices de dépannage (4 scénarios) <span class="duree-badge">~60 min</span></h1>
 
 <div class="mise-en-situation">
-  <strong>Contexte :</strong> Ton professeur te soumet 4 topologies Packet Tracer avec des pannes introduites volontairement. Pour chaque symptôme, identifie la cause, indique la commande corrective et teste-la.
+  <strong>Contexte :</strong> Votre professeur vous soumet 4 topologies Packet Tracer avec des pannes introduites volontairement. Pour chaque symptôme, identifiez la cause, indiquez la commande corrective et teste-la.
 </div>
 
 <div class="etape">
   <div class="etape-titre"><div class="etape-num">A</div>Symptôme A — Route manquante</div>
-  <p>PC-Personnel-Saignon (192.168.31.10) peut pinguer le routeur de Saignon (192.168.31.1) mais ne peut pas atteindre NAS-APT (192.168.15.4). La commande <code>show ip route</code> sur le routeur de Saignon ne montre aucune route vers 192.168.15.0/24.</p>
-  <label class="qlabel">SA1 — Quelle commande corrective entres-tu sur le routeur de Saignon ? Justifie.</label>
-  <textarea class="rep rep-sm" id="sa1" placeholder="ip route 192.168.15.0 255.255.255.0 … ← passerelle vers le réseau 15&#10;Justification : …"></textarea>
-  <label class="qlabel">SA2 — Après correction, le ping depuis Saignon vers NAS-APT fonctionne-t-il ? Donne le résultat.</label>
+  <p>PC-Saig-1 (192.168.31.10) peut pinguer le routeur de Saignon (192.168.31.1) mais ne peut pas atteindre NAS-APT (192.168.15.4). La commande <code>show ip route</code> sur le routeur de Saignon ne montre ni route vers 192.168.15.0, ni ligne S*.</p>
+  <label class="qlabel">SA1 — Quelle commande corrective entrez-vous sur le routeur de Saignon ? Justifiez.</label>
+  <div class="indice"><b>Indice —</b> un routeur de site a besoin d'une seule route pour joindre tout ce qui n'est pas local. Laquelle, et vers quel next-hop (adresse d'Apt sur la liaison Apt ↔ Saignon) ?</div>
+  <textarea class="rep rep-sm" id="sa1" placeholder="ip route … ← …&#10;Justification : …"></textarea>
+  <div class="indice"><b>Indice —</b> le routeur de Saignon n'a qu'un voisin, Apt (10.0.0.5). Une seule route, celle configurée en S5, lui permet d'atteindre tous les autres réseaux.</div>
+  <label class="qlabel">SA2 — Après correction, le ping depuis Saignon vers NAS-APT fonctionne-t-il ? Donnez le résultat.</label>
   <textarea class="rep rep-xs" id="sa2" placeholder="Résultat après correction : …"></textarea>
 </div>
 
 <div class="etape">
   <div class="etape-titre"><div class="etape-num">B</div>Symptôme B — Droits FTP incorrects</div>
   <p>Un employé de Roussillon se connecte au NAS-APT avec le compte <code>employe</code> : la connexion réussit, mais la commande <code>put fichier.txt</code> retourne l'erreur <em>Permission denied</em>.</p>
-  <label class="qlabel">SB1 — Quelle est la cause ? Où et comment corriges-tu ?</label>
-  <textarea class="rep rep-sm" id="sb1" placeholder="Cause : la permission Write n'est pas cochée pour le compte employe&#10;Correction : Services → FTP → compte employe → cocher Write"></textarea>
-  <label class="qlabel">SB2 — Après correction, le put réussit-il ? Note aussi le message d'erreur exact vu avant correction.</label>
+  <label class="qlabel">SB1 — Quelle est la cause ? Où et comment corrigez-vous ?</label>
+  <div class="indice"><b>Indice —</b> relisez les droits associés à chaque compte FTP sur le serveur (onglet Services → FTP) : le compte utilisé a-t-il le droit d'écriture ?</div>
+  <textarea class="rep rep-sm" id="sb1" placeholder="Cause : …&#10;Correction : …"></textarea>
+  <label class="qlabel">SB2 — Après correction, le put réussit-il ? Notez aussi le message d'erreur exact vu avant correction.</label>
   <textarea class="rep rep-sm" id="sb2" placeholder="Message avant : …&#10;Résultat après correction : …"></textarea>
 </div>
 
 <div class="etape">
   <div class="etape-titre"><div class="etape-num">C</div>Symptôme C — NAS injoignable même en local</div>
   <p>NAS-APT ne répond plus au ping depuis aucun équipement, même depuis un PC dans le même VLAN 15. La configuration IP est correcte.</p>
-  <label class="qlabel">SC1 — Cite 3 causes possibles dans Packet Tracer. Quelle est la première vérification à faire ?</label>
-  <textarea class="rep rep-sm" id="sc1" placeholder="Cause 1 : le câble entre NAS et switch est débranché&#10;Cause 2 : le port switch n'est pas configuré en Access VLAN 15&#10;Cause 3 : le service FTP est désactivé (ne bloque pas le ping, mais…)&#10;Vérification 1 : show interfaces status sur le switch"></textarea>
-  <label class="qlabel">SC2 — Après investigation, tu trouves que le port du switch est dans le VLAN 1 (défaut) au lieu du VLAN 15. Quelle commande corriges-tu ?</label>
+  <label class="qlabel">SC1 — Citez 3 causes possibles dans Packet Tracer. Quelle est la première vérification à faire ?</label>
+  <textarea class="rep rep-sm" id="sc1" placeholder="Cause 1 : …&#10;Cause 2 : …&#10;Cause 3 : …&#10;Première vérification : …"></textarea>
+  <label class="qlabel">SC2 — Après investigation, vous constatez que le port du switch est dans le VLAN 1 (défaut) au lieu du VLAN 15. Quelle commande corrigez-vous ?</label>
   <textarea class="rep rep-xs" id="sc2" placeholder="Commande corrective : switchport access vlan …"></textarea>
 </div>
 
 <div class="etape">
   <div class="etape-titre"><div class="etape-num">D</div>Symptôme D — Accès FTP depuis Cucuron seulement échoue</div>
   <p>L'accès FTP fonctionne depuis Apt (T02), Roussillon (T05) et Saignon (T06), mais pas depuis Cucuron. Le ping de Cucuron vers NAS-APT échoue aussi. La topologie inter-sites semble pourtant complète.</p>
-  <label class="qlabel">SD1 — Quelle est la cause probable ? Quelle commande vérifies-tu en premier sur le routeur de Cucuron ?</label>
-  <textarea class="rep rep-sm" id="sd1" placeholder="show ip route sur Routeur-Cucuron&#10;Cause probable : route vers 192.168.15.0/24 manquante OU route vers le réseau WAN Cucuron-Apt"></textarea>
-  <label class="qlabel">SD2 — Décris la correction complète et teste à nouveau le ping depuis Cucuron vers NAS-APT.</label>
+  <label class="qlabel">SD1 — Quelle est la cause probable ? Quelle commande vérifiez-vous en premier sur le routeur de Cucuron ?</label>
+  <div class="indice"><b>Indice —</b> commencez par <code>show ip interface brief</code> sur Router-Cuc : la liaison série et les sous-interfaces sont-elles up/up ?</div>
+  <textarea class="rep rep-sm" id="sd1" placeholder="Commande : …&#10;Cause probable : …"></textarea>
+  <label class="qlabel">SD2 — Décrivez la correction complète et testez à nouveau le ping depuis Cucuron vers NAS-APT.</label>
   <textarea class="rep rep-sm" id="sd2" placeholder="Correction : …&#10;Résultat après correction : …"></textarea>
 </div>
 
@@ -234,35 +239,36 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="phys-zone">
   <div class="phys-titre">Atelier physique — Poste de travail réel (20–25 min par rotation)</div>
-  <p>À l'appel de ton professeur, tu travailles sur l'équipement physique mis à disposition. Documente précisément chaque action.</p>
+  <p>À l'appel de votre professeur, vous travaillez sur l'équipement physique mis à disposition. Documentez précisément chaque action.</p>
 
   <h2>Tâche P1 — Câblage et identification des interfaces</h2>
-  <p>Branche 2 PC sur des ports différents du switch physique. Identifie les ports, observe les LEDs et note leur signification.</p>
-  <label class="qlabel">P1.1 — Quels ports as-tu utilisés ? Quelle couleur pour la LED de liaison ? Que signifie chaque couleur (vert fixe, vert clignotant, orange, éteint) ?</label>
-  <textarea class="rep rep-sm" id="p1-1" placeholder="Port Fa0/1 : LED verte fixe → lien actif 100 Mb/s&#10;Port Fa0/2 : LED verte clignotante → lien actif + trafic&#10;Orange → négociation en cours ou erreur de duplex&#10;Éteinte → pas de câble connecté ou port désactivé"></textarea>
+  <p>Branchez 2 PC sur des ports différents du switch physique. Identifiez les ports, observez les LEDs et notez leur signification.</p>
+  <label class="qlabel">P1.1 — Quels ports avez-vous utilisés ? Quelle couleur pour la LED de liaison ? Que signifie chaque couleur (vert fixe, vert clignotant, orange, éteint) ?</label>
+  <textarea class="rep rep-sm" id="p1-1" placeholder="Port … : LED … → …&#10;Port … : LED … → …&#10;Signification de chaque état de LED : …"></textarea>
 
   <h2>Tâche P2 — Connexion console et lecture de l'état du switch</h2>
-  <p>Connecte le câble console au switch physique, lance PuTTY (9600 bauds, 8N1). Entre les commandes suivantes et note les résultats.</p>
+  <p>Connectez le câble console au switch physique (HP ProCurve 2510), lancez PuTTY (9600 bauds, 8N1). Entrez les commandes suivantes et notez les résultats.</p>
+  <div class="indice"><b>Indice —</b> le switch de la salle est un HP ProCurve, pas un Cisco : les commandes ressemblent à celles de Packet Tracer mais ne sont pas identiques, et les ports sont numérotés simplement 1, 2, 3… (pas Fa0/1).</div>
   <div class="cli">
-Switch# <span class="cm-val">show interfaces status</span>
-Switch# <span class="cm-val">show vlan brief</span>
-Switch# <span class="cm-val">show mac address-table</span>
+ProCurve# <span class="cm-val">show interfaces brief</span>
+ProCurve# <span class="cm-val">show vlans</span>
+ProCurve# <span class="cm-val">show mac-address</span>
 </div>
-  <label class="qlabel">P2.1 — Recopie les 4 premières lignes du résultat de <code>show interfaces status</code>. Quel est l'état des ports sur lesquels tu as branché les PC (connected / notconnect / disabled) ?</label>
-  <textarea class="rep rep-md" id="p2-1" placeholder="Port    Name    Status      Vlan  Duplex  Speed  Type&#10;Fa0/1           connected   1     a-full  100    10/100BaseTX&#10;Fa0/2           connected   1     a-full  100    10/100BaseTX&#10;Fa0/3           notconnect  1     auto    auto   10/100BaseTX&#10;…"></textarea>
-  <label class="qlabel">P2.2 — Résultat de <code>show vlan brief</code> : combien de VLANs existent par défaut ? Dans quel VLAN sont les ports Fa0/1 et Fa0/2 ?</label>
-  <textarea class="rep rep-sm" id="p2-2" placeholder="VLANs présents par défaut : …&#10;Fa0/1 dans VLAN : … — Fa0/2 dans VLAN : …"></textarea>
-  <label class="qlabel">P2.3 — Résultat de <code>show mac address-table</code> : vois-tu les adresses MAC de tes 2 PC ? Note-les.</label>
-  <textarea class="rep rep-sm" id="p2-3" placeholder="MAC PC1 : xxxx.xxxx.xxxx — port Fa0/… — VLAN …&#10;MAC PC2 : xxxx.xxxx.xxxx — port Fa0/… — VLAN …"></textarea>
+  <label class="qlabel">P2.1 — Recopiez les 4 premières lignes du résultat de <code>show interfaces brief</code>. Quel est l'état (colonne Status : Up / Down) des ports sur lesquels vous avez branché les PC ?</label>
+  <textarea class="rep rep-md" id="p2-1" placeholder="Recopiez ici les 4 premières lignes…&#10;État des ports utilisés : …"></textarea>
+  <label class="qlabel">P2.2 — Résultat de <code>show vlans</code> : combien de VLANs existent par défaut ? Comment s'appelle le VLAN 1 sur ce switch ?</label>
+  <textarea class="rep rep-sm" id="p2-2" placeholder="VLANs présents par défaut : …&#10;Nom du VLAN 1 : …"></textarea>
+  <label class="qlabel">P2.3 — Résultat de <code>show mac-address</code> : voyez-vous les adresses MAC de vos 2 PC ? Notez-les avec leur port.</label>
+  <textarea class="rep rep-sm" id="p2-3" placeholder="MAC PC1 : … — port …&#10;MAC PC2 : … — port …"></textarea>
   <div class="upload-zone" onclick="document.getElementById('img-2').click()">
   <input type="file" id="img-2" accept="image/*" onchange="compresserImage(this.files[0],'prev-2','hint-2',d=>imgData['img2']=d)" style="display:none;">
-  <div class="upload-text">Capture ou photo : résultat de show interfaces status sur switch physique</div>
+  <div class="upload-text">Capture ou photo : résultat de show interfaces brief sur le switch physique</div>
   <div class="upload-hint" id="hint-2">Formats : JPG, PNG – compression automatique</div>
   <img id="prev-2" style="display:none; max-width:100%; margin-top:10px">
 </div>
 
   <h2>Tâche P3 — Configuration IP et test de connectivité</h2>
-  <p>Configure manuellement une adresse IP sur chacun des 2 PC (même réseau), puis teste le ping dans les deux sens.</p>
+  <p>Configurez manuellement une adresse IP sur chacun des 2 PC (même réseau), puis testez le ping dans les deux sens.</p>
   <label class="qlabel">P3.1 — Adresses configurées sur les 2 PC :</label>
   <table class="data-table">
     <tr><th>PC</th><th>Adresse IP</th><th>Masque</th><th>Port switch</th></tr>
@@ -275,8 +281,9 @@ Switch# <span class="cm-val">show mac address-table</span>
   </table>
   <label class="qlabel">P3.2 — Ping de PC1 vers PC2 et de PC2 vers PC1. Résultats (envoyés / reçus / perdus) ?</label>
   <textarea class="rep rep-sm" id="p3-2" placeholder="PC1 → PC2 : 4 envoyés, 4 reçus, 0 perdus (100%)&#10;PC2 → PC1 : …"></textarea>
-  <label class="qlabel">P3.3 — Crée maintenant un VLAN 10 sur le switch physique et affecte PC1 à Fa0/1 VLAN 10, PC2 reste en VLAN 1. Le ping fonctionne-t-il encore ? Explique pourquoi.</label>
-  <textarea class="rep rep-sm" id="p3-3" placeholder="Résultat : le ping échoue&#10;Explication : les VLANs 1 et 10 sont des réseaux logiquement isolés. Sans routeur inter-VLAN, la communication est impossible."></textarea>
+  <label class="qlabel">P3.3 — Créez maintenant un VLAN 10 sur le switch physique et placez le port de PC1 dans ce VLAN ; PC2 reste dans le VLAN 1. Le ping fonctionne-t-il encore ? Expliquez pourquoi.</label>
+  <div class="indice"><b>Indice —</b> sur le ProCurve : <code>configure</code>, puis <code>vlan 10</code>, puis <code>untagged 1</code> (si PC1 est sur le port 1). Deux PC dans deux VLAN différents, sans routeur : que se passe-t-il ?</div>
+  <textarea class="rep rep-sm" id="p3-3" placeholder="Résultat : …&#10;Explication : …"></textarea>
   <div class="upload-zone" onclick="document.getElementById('img-3').click()">
   <input type="file" id="img-3" accept="image/*" onchange="compresserImage(this.files[0],'prev-3','hint-3',d=>imgData['img3']=d)" style="display:none;">
   <div class="upload-text">Capture ou photo : ping réussi entre les 2 PC physiques (avant séparation VLAN)</div>
@@ -285,10 +292,10 @@ Switch# <span class="cm-val">show mac address-table</span>
 </div>
 
   <h2>Tâche P4 — Remettre en état et bilan physique</h2>
-  <label class="qlabel">P4.1 — Remets le switch dans son état initial (no vlan 10, ports par défaut). Quelle commande utilises-tu pour supprimer le VLAN 10 ?</label>
-  <textarea class="rep rep-xs" id="p4-1" placeholder="Commande : no vlan 10"></textarea>
-  <label class="qlabel">P4.2 — Cite 2 différences importantes entre travailler sur Packet Tracer et travailler sur un switch physique réel.</label>
-  <textarea class="rep rep-sm" id="p4-2" placeholder="1. Sur un switch physique, les commandes prennent effet immédiatement et les LEDs reflètent l'état en temps réel…&#10;2. Un câble mal branché ou défectueux peut causer des problèmes impossibles à simuler…"></textarea>
+  <label class="qlabel">P4.1 — Remettez le switch dans son état initial (no vlan 10, ports par défaut). Quelle commande utilisez-vous pour supprimer le VLAN 10 ?</label>
+  <textarea class="rep rep-xs" id="p4-1" placeholder="Commande : …"></textarea>
+  <label class="qlabel">P4.2 — Citez 2 différences importantes entre travailler sur Packet Tracer et travailler sur un switch physique réel.</label>
+  <textarea class="rep rep-sm" id="p4-2" placeholder="1. …&#10;2. …"></textarea>
 </div>
 
 <hr class="sep">
@@ -298,16 +305,16 @@ Switch# <span class="cm-val">show mac address-table</span>
 <div class="exercice-synth">
   <div class="exercice-titre">Bilan S8 et préparation S9</div>
 
-  <label class="qlabel">B1 — Bilan du plan de recette : combien de tests sur 12 sont validés ? Pour les tests échoués, quelle a été la cause et comment as-tu corrigé ?</label>
+  <label class="qlabel">B1 — Bilan du plan de recette : combien de tests sur 12 sont validés ? Pour les tests échoués, quelle a été la cause et comment avez-vous corrigé ?</label>
   <textarea class="rep rep-sm" id="b1" placeholder="Tests validés : …/12&#10;Tests échoués : T… — Cause : … — Correction : …"></textarea>
 
-  <label class="qlabel">B2 — La Section 9 du dossier de déploiement est-elle complète ? Liste les éléments présents et ceux encore à finaliser.</label>
+  <label class="qlabel">B2 — La Section 9 du dossier de déploiement est-elle complète ? Listez les éléments présents et ceux encore à finaliser.</label>
   <textarea class="rep rep-sm" id="b2" placeholder="Présent : description NAS, tableau droits FTP, arborescence partages, compte-rendu tests&#10;À finaliser : …"></textarea>
 
-  <label class="qlabel">B3 — En S8, les clients WiFi (VLAN x2) peuvent potentiellement atteindre les NAS via le routage inter-VLAN. En S9, comment les ACL vont-elles résoudre ce problème ? Donne un exemple de règle ACL.</label>
-  <textarea class="rep rep-md" id="b3" placeholder="En S9, on configurera une ACL étendue sur le routeur qui bloquera tout trafic depuis les VLANs Clients WiFi (x2) vers le VLAN 15 (Serveurs).&#10;Exemple : access-list 110 deny ip 192.168.12.0 0.0.0.255 192.168.15.0 0.0.0.255&#10;          access-list 110 permit ip any any"></textarea>
+  <label class="qlabel">B3 — En S8, les clients WiFi (VLAN x2) peuvent potentiellement atteindre les NAS via le routage inter-VLAN. En S9, comment les ACL vont-elles résoudre ce problème ? Donnez un exemple de règle ACL.</label>
+  <textarea class="rep rep-md" id="b3" placeholder="Principe : …&#10;Exemple de règle : access-list 110 …"></textarea>
 
-  <label class="qlabel">B4 — Synthèse finale : en 5 à 8 lignes, résume ce que tu as appris en S8 sur le serveur de fichiers, les droits d'accès, le lien avec les VLANs et ce qui reste à sécuriser en S9.</label>
+  <label class="qlabel">B4 — Synthèse finale : en 5 à 8 lignes, résumez ce que vous avez appris en S8 sur le serveur de fichiers, les droits d'accès, le lien avec les VLANs et ce qui reste à sécuriser en S9.</label>
   <textarea class="rep rep-lg" id="b4" placeholder="Au cours de cette séance S8, j'ai configuré deux serveurs NAS dans la topologie Provence Évasion…"></textarea>
 
   <div class="autoeval" id="ae-container"></div>

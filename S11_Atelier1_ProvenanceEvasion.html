@@ -86,6 +86,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 .upload-zone:hover{border-color:var(--marine);}
 .upload-text{color:var(--bleu);font-weight:600;margin-bottom:4px;}
 .upload-hint{font-size:11px;color:#888;}
+.indice{display:block;font-size:11.5px;line-height:1.55;color:#1E3A5F;background:#f6fbed;border-left:3px solid #8BC34A;padding:5px 10px;margin:3px 0 8px;border-radius:0 4px 4px 0;}.indice b{color:#4a7a1a;}
 </style>
 </head>
 <body>
@@ -145,10 +146,10 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>1. Préparation et vérification de l'état initial</h1>
 
 <div class="consigne">
-  <strong>Consigne :</strong> Ouvrez votre fichier <strong>PE_4sites_S10Atelier2.pkt</strong> (issu de la séance précédente, avec SSH et VPN configurés). Enregistrez-le immédiatement sous <strong>PE_4sites_S11Atelier1_[Nom]_[Prenom].pkt</strong>.
+  <strong>Consigne :</strong> Ouvrez votre fichier <strong>PE_S10A2_[Nom]_[Prenom].pkt</strong> (issu de la séance précédente, avec SSH et VPN configurés). Enregistrez-le immédiatement sous <strong>PE_S11A1_[Nom]_[Prenom].pkt</strong>.
 </div>
 
-<div class="pt-step"><span class="pt-num">Étape 1</span> Sur chacun des 4 routeurs (R-Apt, R-Roussillon, R-Saignon, R-Cucuron), exécutez <code>show ip route</code> et <code>show ip interface brief</code>. Vérifiez qu'aucune interface n'est à l'état "administratively down" et que toutes les routes attendues sont présentes.</div>
+<div class="pt-step"><span class="pt-num">Étape 1</span> Sur chacun des 4 routeurs (Router-Apt, Router-Rous, Router-Saig, Router-Cuc), exécutez <code>show ip route</code> et <code>show ip interface brief</code>. Vérifiez qu'aucune interface n'est à l'état "administratively down" et que toutes les routes attendues sont présentes.</div>
 <div class="pt-step"><span class="pt-num">Étape 2</span> Sur chaque switch, exécutez <code>show vlan brief</code> et vérifiez la cohérence des ports access/trunk avec votre plan d'adressage des séances précédentes.</div>
 
 <div class="exercice">
@@ -203,7 +204,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <tr><td class="center">T10</td><td class="td-fixe">Traceroute Apt → Cucuron (comparaison nombre de sauts)</td><td><input type="text" id="t10-cmd" placeholder="traceroute 192.168.x.x"></td>
     <td><select id="t10-res"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     <td><input type="text" id="t10-obs" placeholder="Nombre de sauts : …"></td></tr>
-  <tr><td class="center">T11</td><td class="td-fixe">Connexion SSH PC-Admin-1 → R-Saignon</td><td><input type="text" id="t11-cmd" placeholder="ssh -l admin 192.168.34.1"></td>
+  <tr><td class="center">T11</td><td class="td-fixe">Connexion SSH PC-Admin-1 → Router-Saig</td><td><input type="text" id="t11-cmd" placeholder="ssh -l admin 192.168.34.1"></td>
     <td><select id="t11-res"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     <td><input type="text" id="t11-obs" placeholder="…"></td></tr>
   <tr><td class="center">T12</td><td class="td-fixe">Tunnel VPN IPsec Apt ↔ Roussillon actif</td><td><input type="text" id="t12-cmd" placeholder="show crypto isakmp sa"></td>
@@ -214,6 +215,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="exercice">
   <div class="exercice-titre">Exercice 2.1 — Analyse des tests de connectivité</div>
   <label class="qlabel">Q2.1 — Si le test T05 (Roussillon → Cucuron) échoue alors que T01 et T03 sont conformes, quelle est la première hypothèse à vérifier, et sur quel routeur ?</label>
+  <div class="indice"><b>Indice —</b> si Roussillon atteint Apt (T01) mais pas Cucuron, le problème est entre Apt et Cucuron : liaison série, route d'Apt vers Cucuron, ou route de retour de Cucuron.</div>
   <textarea class="rep rep-sm" id="ex2-q1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q2.2 — Comparez le nombre de sauts obtenu en T09 (Roussillon → Cucuron) et en T10 (Apt → Cucuron). Le résultat est-il cohérent avec une topologie en étoile centrée sur Apt ? Justifiez.</label>
   <textarea class="rep rep-sm" id="ex2-q2" placeholder="Votre réponse…"></textarea>
@@ -221,12 +223,12 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <h2>2.3 Observation en mode Simulation Packet Tracer</h2>
 <div class="pt-step"><span class="pt-num">Étape 3</span> Passez Packet Tracer en mode <strong>Simulation</strong> (icône en bas à droite de la fenêtre). Filtrez l'affichage sur le protocole ICMP uniquement.</div>
-<div class="pt-step"><span class="pt-num">Étape 4</span> Lancez un ping de PC-Personnel-Roussillon vers PC-Personnel-Cucuron, et suivez pas à pas la progression du paquet (bouton "Capture/Forward").</div>
+<div class="pt-step"><span class="pt-num">Étape 4</span> Lancez un ping de PC-Rous-1 vers PC-Cuc-1, et suivez pas à pas la progression du paquet (bouton "Capture/Forward").</div>
 
 <div class="exercice">
   <div class="exercice-titre">Exercice 2.2 — Observation détaillée du chemin</div>
   <label class="qlabel">Q2.3 — Listez dans l'ordre tous les équipements (PC, routeurs) traversés par le paquet ICMP entre Roussillon et Cucuron :</label>
-  <textarea class="rep rep-sm" id="ex2-q3" placeholder="1. PC-Personnel-Roussillon (source)&#10;2. …"></textarea>
+  <textarea class="rep rep-sm" id="ex2-q3" placeholder="1. PC-Rous-1 (source)&#10;2. …"></textarea>
   <label class="qlabel">Q2.4 — Cliquez sur l'enveloppe du paquet lorsqu'il circule sur la liaison Apt ↔ Roussillon (protégée par le tunnel VPN). Que pouvez-vous observer concernant son contenu, comparé à un paquet circulant sur la liaison Apt ↔ Cucuron (non protégée) ?</label>
   <textarea class="rep rep-md" id="ex2-q4" placeholder="Votre réponse…"></textarea>
   <div class="upload-zone" onclick="document.getElementById('img-1').click()">
@@ -315,6 +317,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="exercice">
   <div class="exercice-titre">Exercice 4 — Comprendre les résultats de sécurité</div>
   <label class="qlabel">Q4.1 — Pour le test T21, expliquez pourquoi un <strong>échec du ping</strong> constitue ici un résultat <strong>conforme</strong> (faites le lien avec la notion vue en cours).</label>
+  <div class="indice"><b>Indice —</b> un test de sécurité est conforme quand le flux interdit est bien bloqué. Quelle ACL de S9 est censée bloquer ce flux ?</div>
   <textarea class="rep rep-sm" id="ex4-q1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q4.2 — Si T21 est conforme (échec) mais que T22 obtient un succès (ping qui passe), que pouvez-vous en déduire sur la configuration de Roussillon comparée à celle d'Apt ?</label>
   <textarea class="rep rep-sm" id="ex4-q2" placeholder="Votre réponse…"></textarea>

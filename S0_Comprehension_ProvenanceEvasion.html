@@ -778,7 +778,7 @@ textarea.rep.lg{min-height:140px;}
     </div>
 
     <div class="q-bloc">
-      <span class="q-label"><span class="q-num">Q26</span> Sur le site de Saignon, tu vas devoir créer plusieurs VLANs. D'après le cahier des charges, quels sont les 4 VLANs prévus sur ce site ? À quoi sert chacun ?</span>
+      <span class="q-label"><span class="q-num">Q26</span> Sur le site de Saignon, tu vas devoir créer plusieurs VLANs. D'après le cahier des charges, quels sont les 5 VLANs prévus sur ce site ? À quoi sert chacun ?</span>
       <table class="ax-table">
         <tr>
           <th>Nom du VLAN</th>
@@ -799,6 +799,10 @@ textarea.rep.lg{min-height:140px;}
         <tr>
           <td><input type="text" id="vlan_4_nom" placeholder="Nom du VLAN…"></td>
           <td><input type="text" id="vlan_4_role" placeholder="Rôle…"></td>
+        </tr>
+        <tr>
+          <td><input type="text" id="vlan_5_nom" placeholder="Nom du VLAN…"></td>
+          <td><input type="text" id="vlan_5_role" placeholder="Rôle…"></td>
         </tr>
       </table>
     </div>
@@ -995,7 +999,8 @@ function genererJSON() {
         vlan1: { nom: getVal('vlan_1_nom'), role: getVal('vlan_1_role') },
         vlan2: { nom: getVal('vlan_2_nom'), role: getVal('vlan_2_role') },
         vlan3: { nom: getVal('vlan_3_nom'), role: getVal('vlan_3_role') },
-        vlan4: { nom: getVal('vlan_4_nom'), role: getVal('vlan_4_role') }
+        vlan4: { nom: getVal('vlan_4_nom'), role: getVal('vlan_4_role') },
+        vlan5: { nom: getVal('vlan_5_nom'), role: getVal('vlan_5_role') }
       },
       q27_acces_serveur_par_client: getVal('q27')
     },

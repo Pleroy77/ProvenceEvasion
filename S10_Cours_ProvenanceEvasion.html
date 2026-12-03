@@ -162,22 +162,22 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="cli"><span class="cm-titre"># Pré-requis et activation de SSH sur un routeur Cisco</span>
 <span class="cm-prompt">Router&gt;</span> enable
 <span class="cm-prompt">Router#</span> configure terminal
-<span class="cm-prompt">Router(config)#</span> hostname R-Apt
-<span class="cm-prompt">R-Apt(config)#</span> ip domain-name provence-evasion.local
-<span class="cm-prompt">R-Apt(config)#</span> crypto key generate rsa
+<span class="cm-prompt">Router(config)#</span> hostname Router-Apt
+<span class="cm-prompt">Router-Apt(config)#</span> ip domain-name provence-evasion.local
+<span class="cm-prompt">Router-Apt(config)#</span> crypto key generate rsa
 <span class="cm-com">% Choose a key modulus between 360 and 2048</span>
 How many bits in the modulus [512]: <span class="cm-val">1024</span>
-<span class="cm-prompt">R-Apt(config)#</span> username admin secret <span class="cm-val">MotDePasse_Solide!</span>
-<span class="cm-prompt">R-Apt(config)#</span> ip ssh version 2
-<span class="cm-prompt">R-Apt(config)#</span> line vty 0 4
-<span class="cm-prompt">R-Apt(config-line)#</span> transport input ssh
-<span class="cm-prompt">R-Apt(config-line)#</span> login local
-<span class="cm-prompt">R-Apt(config-line)#</span> exec-timeout 5 0
+<span class="cm-prompt">Router-Apt(config)#</span> username admin secret <span class="cm-val">MotDePasse_Solide!</span>
+<span class="cm-prompt">Router-Apt(config)#</span> ip ssh version 2
+<span class="cm-prompt">Router-Apt(config)#</span> line vty 0 4
+<span class="cm-prompt">Router-Apt(config-line)#</span> transport input ssh
+<span class="cm-prompt">Router-Apt(config-line)#</span> login local
+<span class="cm-prompt">Router-Apt(config-line)#</span> exec-timeout 5 0
 </div>
 
 <div class="exercice">
   <div class="exercice-titre">Exercice 2 — Activer SSH sur le routeur du siège</div>
-  <label class="qlabel">Écrivez la séquence complète de commandes pour activer SSH version 2 sur le routeur <strong>R-Apt</strong>, avec le nom de domaine <code>provence-evasion.local</code>, un utilisateur <code>admin</code>, une clé RSA de 1024 bits, et l'interdiction explicite du Telnet sur les lignes vty :</label>
+  <label class="qlabel">Écrivez la séquence complète de commandes pour activer SSH version 2 sur le routeur <strong>Router-Apt</strong>, avec le nom de domaine <code>provence-evasion.local</code>, un utilisateur <code>admin</code>, une clé RSA de 1024 bits, et l'interdiction explicite du Telnet sur les lignes vty :</label>
   <textarea class="rep rep-lg" id="ex2-cmd" placeholder="Router&gt; enable&#10;Router# configure terminal&#10;…"></textarea>
   <label class="qlabel">Q2.1 — Pourquoi la commande <code>crypto key generate rsa</code> nécessite-t-elle que le <code>hostname</code> et le <code>domain-name</code> soient déjà configurés ?</label>
   <textarea class="rep rep-sm" id="ex2-q1" placeholder="Votre réponse…"></textarea>
@@ -241,7 +241,7 @@ How many bits in the modulus [512]: <span class="cm-val">1024</span>
   <div class="sch-titre">Schéma — Tunnel VPN IPsec site-à-site Apt ↔ Roussillon</div>
    [ LAN Apt ]                                              [ LAN Roussillon ]
         │                                                          │
-   [ R-Apt ] ── interface WAN ══════ Tunnel IPsec ══════ interface WAN ── [ R-Roussillon ]
+   [ Router-Apt ] ── interface WAN ══════ Tunnel IPsec ══════ interface WAN ── [ Router-Rous ]
                           (chiffré : trafic LAN Apt ↔ LAN Roussillon
                            "intéressant" selon l'ACL — Phase 1 ISAKMP
                            puis Phase 2 IPsec, crypto map appliquée
@@ -271,7 +271,7 @@ How many bits in the modulus [512]: <span class="cm-val">1024</span>
 <table class="data-table">
   <tr><th>Atelier</th><th>Objectif</th><th>Équipements concernés</th></tr>
   <tr><td class="center"><strong>Atelier 1</strong></td><td class="left">Activer SSH et désactiver Telnet</td><td class="left">Tous les routeurs et switches des 4 sites (Apt, Roussillon, Saignon, Cucuron)</td></tr>
-  <tr><td class="center"><strong>Atelier 2</strong></td><td class="left">Configurer un tunnel VPN IPsec site-à-site</td><td class="left">Routeurs R-Apt et R-Roussillon (liaison WAN)</td></tr>
+  <tr><td class="center"><strong>Atelier 2</strong></td><td class="left">Configurer un tunnel VPN IPsec site-à-site</td><td class="left">Routeurs Router-Apt et Router-Rous (liaison WAN)</td></tr>
 </table>
 
 <p>Ce travail correspond à la <strong>Section 11 du dossier de déploiement</strong> : « Sécurisation des accès d'administration ». Elle sera complétée à la fin de l'Atelier 2.</p>

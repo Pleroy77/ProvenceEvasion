@@ -76,6 +76,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 .rappel-bloc1{background:#f0f4ff;border:1px solid var(--bleu);border-radius:8px;padding:14px 18px;margin:14px 0 18px;font-size:12px;line-height:1.8;}
 .rappel-bloc1 .rappel-titre{font-family:'Roboto',sans-serif;font-weight:700;color:var(--marine);font-size:13px;margin-bottom:8px;}
 .cli{background:var(--marine);color:#e0f0ff;font-family:'Courier New',monospace;font-size:12px;padding:12px 16px;border-radius:6px;margin:8px 0 12px;line-height:1.8;white-space:pre;}
+.indice{display:block;font-size:11.5px;line-height:1.55;color:#1E3A5F;background:#f6fbed;border-left:3px solid #8BC34A;padding:5px 10px;margin:3px 0 8px;border-radius:0 4px 4px 0;}.indice b{color:#4a7a1a;}
 </style>
 </head>
 <body>
@@ -163,40 +164,42 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <p>Voici les besoins en nombre d'équipements pour chaque VLAN du site de Roussillon :</p>
   <table class="data-table">
     <tr><th>VLAN</th><th>Nom</th><th>Équipements actuels</th><th>Prévision max (3 ans)</th></tr>
-    <tr><td class="center">10</td><td>Administration</td><td class="center">4 PC + 2 imprimantes = 6</td><td class="center">12 max</td></tr>
-    <tr><td class="center">20</td><td>Personnel accueil</td><td class="center">4 PC + 1 caisse = 5</td><td class="center">20 max</td></tr>
-    <tr><td class="center">30</td><td>Clients WiFi</td><td class="center">jusqu'à 60 connexions simultanées</td><td class="center">100 max</td></tr>
-    <tr><td class="center">40</td><td>Caméras IP</td><td class="center">4 caméras</td><td class="center">10 max</td></tr>
+    <tr><td class="center">24</td><td>Administration réseau (routeur, switch, point d'accès)</td><td class="center">3 équipements</td><td class="center">8 max</td></tr>
+    <tr><td class="center">21</td><td>Personnel (accueil, bureau)</td><td class="center">4 PC + 1 caisse + 2 imprimantes = 7</td><td class="center">20 max</td></tr>
+    <tr><td class="center">22</td><td>Clients WiFi</td><td class="center">jusqu'à 60 connexions simultanées</td><td class="center">100 max</td></tr>
+    <tr><td class="center">23</td><td>Caméras IP</td><td class="center">4 caméras</td><td class="center">10 max</td></tr>
   </table>
 
   <label class="qlabel">Q1.1 — Pour chaque VLAN, choisissez le masque le plus adapté à la prévision max (3 ans). Justifiez en calculant le nombre d'hôtes disponibles et en vérifiant la marge :</label>
   <table class="data-table">
     <tr><th>VLAN</th><th>Nom</th><th>Masque choisi</th><th>Hôtes disponibles</th><th>Marge (%)</th><th>Justification</th></tr>
-    <tr><td class="center">10</td><td>Administration</td>
+    <tr><td class="center">24</td><td>Administration réseau</td>
       <td><input type="text" id="dim-1-mask"></td>
       <td><input type="text" id="dim-1-nb"></td>
       <td><input type="text" id="dim-1-marge"></td>
       <td><input type="text" id="dim-1-just"></td>
     </tr>
-    <tr><td class="center">20</td><td>Personnel accueil</td>
+    <tr><td class="center">21</td><td>Personnel</td>
       <td><input type="text" id="dim-2-mask"></td>
       <td><input type="text" id="dim-2-nb"></td>
       <td><input type="text" id="dim-2-marge"></td>
       <td><input type="text" id="dim-2-just"></td>
     </tr>
-    <tr><td class="center">30</td><td>Clients WiFi</td>
+    <tr><td class="center">22</td><td>Clients WiFi</td>
       <td><input type="text" id="dim-3-mask"></td>
       <td><input type="text" id="dim-3-nb"></td>
       <td><input type="text" id="dim-3-marge"></td>
       <td><input type="text" id="dim-3-just"></td>
     </tr>
-    <tr><td class="center">40</td><td>Caméras IP</td>
+    <tr><td class="center">23</td><td>Caméras IP</td>
       <td><input type="text" id="dim-4-mask"></td>
       <td><input type="text" id="dim-4-nb"></td>
       <td><input type="text" id="dim-4-marge"></td>
       <td><input type="text" id="dim-4-just"></td>
     </tr>
   </table>
+
+  <div class="indice"><b>Indice —</b> un masque convient si son nombre d'hôtes utiles (2<sup>n</sup> − 2) est supérieur ou égal à la prévision max. Prenez le plus petit qui convient, puis calculez la marge : (hôtes disponibles − prévision) ÷ prévision.</div>
 
   <label class="qlabel">Q1.2 — Pourquoi ne pas toujours choisir /24 (254 hôtes) pour tous les VLANs, même si c'est plus simple ? Donnez deux inconvénients concrets.</label>
   <textarea class="rep rep-md" id="ex1-q2"></textarea>
@@ -217,40 +220,41 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="exercice">
   <div class="exercice-titre">Exercice 2 — Détection et correction de chevauchements</div>
 
-  <p>Un technicien stagiaire a proposé le plan d'adressage suivant pour Roussillon. Il contient des erreurs :</p>
+  <p>Avant l'adoption de la convention 192.168.SV.0, un technicien stagiaire avait proposé de découper <strong>un seul réseau 192.168.20.0/24</strong> pour tout le site de Roussillon. Son plan contient des erreurs :</p>
   <table class="data-table">
     <tr><th>VLAN</th><th>Adresse réseau proposée</th><th>Masque</th><th>Plage hôtes</th></tr>
-    <tr><td class="center">10 — Administration</td><td class="center">192.168.20.0</td><td class="center">/26</td><td class="center">192.168.20.1 → 192.168.20.62</td></tr>
-    <tr><td class="center">20 — Personnel</td><td class="center">192.168.20.32</td><td class="center">/27</td><td class="center">192.168.20.33 → 192.168.20.62</td></tr>
-    <tr><td class="center">30 — Clients WiFi</td><td class="center">192.168.20.128</td><td class="center">/25</td><td class="center">192.168.20.129 → 192.168.20.254</td></tr>
-    <tr><td class="center">40 — Caméras IP</td><td class="center">192.168.20.112</td><td class="center">/28</td><td class="center">192.168.20.113 → 192.168.20.126</td></tr>
+    <tr><td class="center">Administration</td><td class="center">192.168.20.0</td><td class="center">/26</td><td class="center">192.168.20.1 → 192.168.20.62</td></tr>
+    <tr><td class="center">Personnel</td><td class="center">192.168.20.32</td><td class="center">/27</td><td class="center">192.168.20.33 → 192.168.20.62</td></tr>
+    <tr><td class="center">Clients WiFi</td><td class="center">192.168.20.128</td><td class="center">/25</td><td class="center">192.168.20.129 → 192.168.20.254</td></tr>
+    <tr><td class="center">Caméras IP</td><td class="center">192.168.20.112</td><td class="center">/28</td><td class="center">192.168.20.113 → 192.168.20.126</td></tr>
   </table>
 
   <label class="qlabel">Q2.1 — Identifiez le ou les chevauchements présents dans ce plan. Expliquez précisément pourquoi c'est un problème.</label>
   <textarea class="rep rep-md" id="ex2-q1"></textarea>
 
-  <label class="qlabel">Q2.2 — Corrigez le plan en proposant des adresses réseau cohérentes pour chaque VLAN, sans chevauchement. Respectez la convention du projet (192.168.20.x pour Roussillon).</label>
+  <label class="qlabel">Q2.2 — Corrigez le plan en proposant des adresses réseau cohérentes pour chaque VLAN, sans chevauchement. Restez dans le bloc 192.168.20.0/24 choisi par le stagiaire et gardez ses masques.</label>
+  <div class="indice"><b>Indice —</b> placez d'abord le plus grand sous-réseau (le /25) au début du bloc, puis les suivants à la suite, du plus grand au plus petit. Une adresse réseau doit toujours être un multiple de la taille du bloc (128 pour un /25, 64 pour un /26…).</div>
   <table class="data-table">
     <tr><th>VLAN</th><th>Adresse réseau corrigée</th><th>Masque</th><th>Plage hôtes corrigée</th><th>Broadcast</th></tr>
-    <tr><td class="center">10 — Administration</td>
+    <tr><td class="center">Administration</td>
       <td><input type="text" id="cor-1-net"></td>
       <td><input type="text" id="cor-1-mask"></td>
       <td><input type="text" id="cor-1-range"></td>
       <td><input type="text" id="cor-1-bcast"></td>
     </tr>
-    <tr><td class="center">20 — Personnel</td>
+    <tr><td class="center">Personnel</td>
       <td><input type="text" id="cor-2-net"></td>
       <td><input type="text" id="cor-2-mask"></td>
       <td><input type="text" id="cor-2-range"></td>
       <td><input type="text" id="cor-2-bcast"></td>
     </tr>
-    <tr><td class="center">30 — Clients WiFi</td>
+    <tr><td class="center">Clients WiFi</td>
       <td><input type="text" id="cor-3-net"></td>
       <td><input type="text" id="cor-3-mask"></td>
       <td><input type="text" id="cor-3-range"></td>
       <td><input type="text" id="cor-3-bcast"></td>
     </tr>
-    <tr><td class="center">40 — Caméras IP</td>
+    <tr><td class="center">Caméras IP</td>
       <td><input type="text" id="cor-4-net"></td>
       <td><input type="text" id="cor-4-mask"></td>
       <td><input type="text" id="cor-4-range"></td>
@@ -275,9 +279,9 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <p>Dans le projet Provence Évasion, la convention suivante s'applique pour toutes les adresses fixes :</p>
   <ul>
     <li><strong>.1</strong> : passerelle (routeur ou interface VLAN du switch L3)</li>
-    <li><strong>.2 → .9</strong> : réservées pour les équipements réseau (switches, points d'accès...)</li>
-    <li><strong>.10 → .19</strong> : réservées pour les serveurs et équipements fixes (PC accueil, imprimantes...)</li>
-    <li><strong>.20 et au-delà</strong> : plage DHCP dynamique (PC utilisateurs, clients WiFi, caméras...)</li>
+    <li><strong>.2 → .9</strong> : réservées aux adresses fixes (switch, point d'accès, serveurs, imprimantes...)</li>
+    <li><strong>.10 et au-delà</strong> : plage DHCP dynamique (PC utilisateurs, clients WiFi...)</li>
+    <li>Le 3ème octet suit la convention <strong>192.168.SV.0</strong> vue en Atelier 1 : S = 2 pour Roussillon, V = type de VLAN.</li>
   </ul>
 </div>
 
@@ -287,15 +291,15 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <label class="qlabel">Q3.1 — Complétez le plan d'adressage complet du site de Roussillon. Pour chaque VLAN, renseignez toutes les colonnes en appliquant la convention ci-dessus :</label>
   <table class="data-table">
     <tr><th>VLAN</th><th>Nom</th><th>Réseau / Masque</th><th>Passerelle (.1)</th><th>Début DHCP</th><th>Fin DHCP</th><th>Broadcast</th><th>Nb hôtes max</th></tr>
-    <tr><td class="center">10</td><td>Administration</td>
-      <td><input type="text" id="pl-1-net" placeholder="192.168.20.x/xx"></td>
+    <tr><td class="center">24</td><td>Administration réseau</td>
+      <td><input type="text" id="pl-1-net" placeholder="192.168.2?.0/xx"></td>
       <td><input type="text" id="pl-1-gw"></td>
       <td><input type="text" id="pl-1-dhcp-start"></td>
       <td><input type="text" id="pl-1-dhcp-end"></td>
       <td><input type="text" id="pl-1-bcast"></td>
       <td><input type="text" id="pl-1-nb"></td>
     </tr>
-    <tr><td class="center">20</td><td>Personnel accueil</td>
+    <tr><td class="center">21</td><td>Personnel</td>
       <td><input type="text" id="pl-2-net"></td>
       <td><input type="text" id="pl-2-gw"></td>
       <td><input type="text" id="pl-2-dhcp-start"></td>
@@ -303,7 +307,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
       <td><input type="text" id="pl-2-bcast"></td>
       <td><input type="text" id="pl-2-nb"></td>
     </tr>
-    <tr><td class="center">30</td><td>Clients WiFi</td>
+    <tr><td class="center">22</td><td>Clients WiFi</td>
       <td><input type="text" id="pl-3-net"></td>
       <td><input type="text" id="pl-3-gw"></td>
       <td><input type="text" id="pl-3-dhcp-start"></td>
@@ -311,7 +315,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
       <td><input type="text" id="pl-3-bcast"></td>
       <td><input type="text" id="pl-3-nb"></td>
     </tr>
-    <tr><td class="center">40</td><td>Caméras IP</td>
+    <tr><td class="center">23</td><td>Caméras IP</td>
       <td><input type="text" id="pl-4-net"></td>
       <td><input type="text" id="pl-4-gw"></td>
       <td><input type="text" id="pl-4-dhcp-start"></td>
@@ -322,6 +326,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   </table>
 
   <label class="qlabel">Q3.2 — Le switch manageable du site de Roussillon doit lui-même avoir une adresse IP fixe pour pouvoir être administré à distance. Dans quel VLAN doit-on l'intégrer ? Quelle adresse lui attribuer selon la convention ?</label>
+  <div class="indice"><b>Indice —</b> parmi les VLAN du tableau, lequel est destiné aux équipements réseau ? Ensuite, regardez la convention de réservation : quelle plage est prévue pour les adresses fixes, et quelle est la première adresse libre après la passerelle ?</div>
   <textarea class="rep rep-sm" id="ex3-q2"></textarea>
 
   <label class="qlabel">Q3.3 — Le point d'accès WiFi (AP) des clients doit également être joignable pour être configuré. Quelle adresse lui attribuez-vous ? Justifiez le choix du VLAN.</label>
@@ -430,7 +435,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <p>Vous allez maintenant représenter le réseau tel qu'il doit être <strong>après votre intervention</strong>. Le matériel prévu pour Roussillon est : 1 routeur Cisco (connexion WAN + routage inter-VLAN), 1 switch manageable 24 ports Cisco Catalyst, 2 points d'accès WiFi professionnels, 4 caméras IP raccordées, équipements existants conservés (PC, caisse).</p>
 
   <label class="qlabel">Q6.1 — Représentez le réseau CIBLE complet du Mas des Ocres. Faites apparaître : les 4 VLANs (délimités par des pointillés), tous les équipements avec leur adresse IP fixe ou leur VLAN DHCP, les liaisons trunk (double trait) et les liaisons access (trait simple).</label>
-  <textarea class="rep rep-xl" id="ex6-q1" placeholder="Structure suggérée :&#10;&#10;           [ WAN ]&#10;                |&#10;        [ R Cisco — routeur ]&#10;         192.168.20.x.1 (passerelle)&#10;                |  (trunk 4 VLANs)&#10;    [ SW-M Cisco Catalyst 24p ]&#10;     ||          ||         ||        ||&#10; — — — —    — — — —    — — — —   — — — —&#10; VLAN 10     VLAN 20    VLAN 30    VLAN 40&#10; Admin       Personnel  Clients    Caméras&#10;&#10;Développez chaque VLAN avec ses équipements et adresses..."></textarea>
+  <textarea class="rep rep-xl" id="ex6-q1" placeholder="Structure suggérée :&#10;&#10;           [ WAN ]&#10;                |&#10;        [ R Cisco — routeur ]&#10;         192.168.2V.1 (passerelle)&#10;                |  (trunk 4 VLANs)&#10;    [ SW-M Cisco Catalyst 24p ]&#10;     ||          ||         ||        ||&#10; — — — —    — — — —    — — — —   — — — —&#10; VLAN 24     VLAN 21    VLAN 22    VLAN 23&#10; Admin       Personnel  Clients    Caméras&#10;&#10;Développez chaque VLAN avec ses équipements et adresses..."></textarea>
 
   <label class="qlabel">Q6.2 — Sur votre schéma cible, une liaison est représentée en "trunk". Expliquez ce que cela signifie concrètement : quelles données circulent sur ce lien, et pourquoi ne peut-on pas utiliser une liaison "access" à la place ?</label>
   <textarea class="rep rep-md" id="ex6-q2"></textarea>
@@ -495,7 +500,7 @@ const CRITERES = [
   "Je suis capable de détecter un chevauchement de plages d'adresses et de le corriger",
   "J'ai construit un plan d'adressage complet avec passerelle, plage DHCP et adresses fixes pour Roussillon",
   "Je comprends pourquoi certains équipements doivent avoir une adresse IP fixe plutôt que dynamique",
-  "Je sais attribuer des adresses fixes selon la convention du projet (rôle de .1, .2-.9, .10-.19)",
+  "Je sais attribuer des adresses fixes selon la convention du projet (rôle de .1, .2-.9, .10+)",
   "Je suis capable de représenter le réseau actuel sous forme de schéma textuel avec ses problèmes",
   "Je suis capable de représenter le réseau cible avec les 4 VLANs, les liaisons trunk et access",
   "Je sais expliquer la différence entre une liaison trunk et une liaison access",
@@ -543,10 +548,10 @@ function genererJSON() {
     },
     exercice1_dimensionnement: {
       vlans: [
-        { vlan:10, nom:'Administration',  mask:v('dim-1-mask'), nb:v('dim-1-nb'), marge:v('dim-1-marge'), just:v('dim-1-just') },
-        { vlan:20, nom:'Personnel',       mask:v('dim-2-mask'), nb:v('dim-2-nb'), marge:v('dim-2-marge'), just:v('dim-2-just') },
-        { vlan:30, nom:'Clients WiFi',    mask:v('dim-3-mask'), nb:v('dim-3-nb'), marge:v('dim-3-marge'), just:v('dim-3-just') },
-        { vlan:40, nom:'Caméras IP',      mask:v('dim-4-mask'), nb:v('dim-4-nb'), marge:v('dim-4-marge'), just:v('dim-4-just') }
+        { vlan:24, nom:'Administration',  mask:v('dim-1-mask'), nb:v('dim-1-nb'), marge:v('dim-1-marge'), just:v('dim-1-just') },
+        { vlan:21, nom:'Personnel',       mask:v('dim-2-mask'), nb:v('dim-2-nb'), marge:v('dim-2-marge'), just:v('dim-2-just') },
+        { vlan:22, nom:'Clients WiFi',    mask:v('dim-3-mask'), nb:v('dim-3-nb'), marge:v('dim-3-marge'), just:v('dim-3-just') },
+        { vlan:23, nom:'Caméras IP',      mask:v('dim-4-mask'), nb:v('dim-4-nb'), marge:v('dim-4-marge'), just:v('dim-4-just') }
       ],
       q2: v('ex1-q2'),
       q3: v('ex1-q3')
@@ -554,19 +559,19 @@ function genererJSON() {
     exercice2_chevauchements: {
       q1: v('ex2-q1'),
       correction: [
-        { vlan:10, net:v('cor-1-net'), mask:v('cor-1-mask'), range:v('cor-1-range'), bcast:v('cor-1-bcast') },
-        { vlan:20, net:v('cor-2-net'), mask:v('cor-2-mask'), range:v('cor-2-range'), bcast:v('cor-2-bcast') },
-        { vlan:30, net:v('cor-3-net'), mask:v('cor-3-mask'), range:v('cor-3-range'), bcast:v('cor-3-bcast') },
-        { vlan:40, net:v('cor-4-net'), mask:v('cor-4-mask'), range:v('cor-4-range'), bcast:v('cor-4-bcast') }
+        { vlan:24, net:v('cor-1-net'), mask:v('cor-1-mask'), range:v('cor-1-range'), bcast:v('cor-1-bcast') },
+        { vlan:21, net:v('cor-2-net'), mask:v('cor-2-mask'), range:v('cor-2-range'), bcast:v('cor-2-bcast') },
+        { vlan:22, net:v('cor-3-net'), mask:v('cor-3-mask'), range:v('cor-3-range'), bcast:v('cor-3-bcast') },
+        { vlan:23, net:v('cor-4-net'), mask:v('cor-4-mask'), range:v('cor-4-range'), bcast:v('cor-4-bcast') }
       ],
       q3: v('ex2-q3')
     },
     exercice3_plan_adressage: {
       vlans: [
-        { vlan:10, net:v('pl-1-net'), gw:v('pl-1-gw'), dhcp_start:v('pl-1-dhcp-start'), dhcp_end:v('pl-1-dhcp-end'), bcast:v('pl-1-bcast'), nb:v('pl-1-nb') },
-        { vlan:20, net:v('pl-2-net'), gw:v('pl-2-gw'), dhcp_start:v('pl-2-dhcp-start'), dhcp_end:v('pl-2-dhcp-end'), bcast:v('pl-2-bcast'), nb:v('pl-2-nb') },
-        { vlan:30, net:v('pl-3-net'), gw:v('pl-3-gw'), dhcp_start:v('pl-3-dhcp-start'), dhcp_end:v('pl-3-dhcp-end'), bcast:v('pl-3-bcast'), nb:v('pl-3-nb') },
-        { vlan:40, net:v('pl-4-net'), gw:v('pl-4-gw'), dhcp_start:v('pl-4-dhcp-start'), dhcp_end:v('pl-4-dhcp-end'), bcast:v('pl-4-bcast'), nb:v('pl-4-nb') }
+        { vlan:24, net:v('pl-1-net'), gw:v('pl-1-gw'), dhcp_start:v('pl-1-dhcp-start'), dhcp_end:v('pl-1-dhcp-end'), bcast:v('pl-1-bcast'), nb:v('pl-1-nb') },
+        { vlan:21, net:v('pl-2-net'), gw:v('pl-2-gw'), dhcp_start:v('pl-2-dhcp-start'), dhcp_end:v('pl-2-dhcp-end'), bcast:v('pl-2-bcast'), nb:v('pl-2-nb') },
+        { vlan:22, net:v('pl-3-net'), gw:v('pl-3-gw'), dhcp_start:v('pl-3-dhcp-start'), dhcp_end:v('pl-3-dhcp-end'), bcast:v('pl-3-bcast'), nb:v('pl-3-nb') },
+        { vlan:23, net:v('pl-4-net'), gw:v('pl-4-gw'), dhcp_start:v('pl-4-dhcp-start'), dhcp_end:v('pl-4-dhcp-end'), bcast:v('pl-4-bcast'), nb:v('pl-4-nb') }
       ],
       q2: v('ex3-q2'),
       q3: v('ex3-q3'),

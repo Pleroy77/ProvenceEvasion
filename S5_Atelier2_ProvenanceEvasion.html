@@ -94,6 +94,7 @@ footer{background:var(--marine);color:#fff;padding:8px 24px;display:flex;justify
 .btn-send{background:var(--marine);color:#fff;font-family:'Roboto',sans-serif;font-weight:700;font-size:11pt;border:none;border-radius:6px;padding:10px 28px;cursor:pointer;transition:background .2s;}
 .btn-send:hover{background:var(--bleu);}
 #toast{display:none;position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:var(--marine);color:#fff;padding:10px 28px;border-radius:8px;font-family:'Roboto',sans-serif;font-weight:700;font-size:11pt;z-index:200;box-shadow:0 4px 16px rgba(0,0,0,.2);}
+.indice{display:block;font-size:11.5px;line-height:1.55;color:#1E3A5F;background:#f6fbed;border-left:3px solid #8BC34A;padding:5px 10px;margin:3px 0 8px;border-radius:0 4px 4px 0;}.indice b{color:#4a7a1a;}
 .header{display:flex;align-items:center;justify-content:space-between;padding:10px 28px 8px;border-bottom:2.5px solid var(--marine);}
 .header-logo{display:flex;align-items:center;}
 .header-lycee{font-family:'Roboto',sans-serif;font-size:11px;color:var(--marine);text-align:right;line-height:1.4;}
@@ -142,7 +143,7 @@ footer{background:var(--marine);color:#fff;padding:8px 24px;display:flex;justify
 <div class="content">
 
 <div class="consigne">
-  <strong>Point de départ :</strong> Ouvrez votre fichier <code>PE_S5A1_[Nom]_[Prenom].pkt</code> sauvegardé lors de l'Atelier 1. Router-Apt et Router-Roussillon sont déjà configurés. Aujourd'hui vous finalisez l'interconnexion avec Saignon et Cucuron, puis vous réalisez la campagne de tests complète pour la <strong>Section 6 du dossier</strong>.
+  <strong>Point de départ :</strong> Ouvrez votre fichier <code>PE_S5A1_[Nom]_[Prenom].pkt</code> sauvegardé lors de l'Atelier 1. Router-Apt et Router-Rous sont déjà configurés. Aujourd'hui vous finalisez l'interconnexion avec Saignon et Cucuron, puis vous réalisez la campagne de tests complète pour la <strong>Section 6 du dossier</strong>.
 </div>
 
 <!-- ══════════════════════════════════════════════ -->
@@ -168,13 +169,13 @@ footer{background:var(--marine);color:#fff;padding:8px 24px;display:flex;justify
 <hr class="sep">
 
 <!-- ══════════════════════════════════════════════ -->
-<h1>Étape 2 — Configuration de Router-Saignon</h1>
+<h1>Étape 2 — Configuration de Router-Saig</h1>
 
 <h2>2.1 Interface WAN vers Apt</h2>
 <div class="cli"><span class="comment">! WAN vers Apt : 10.0.0.6/30</span>
 Router-Saig> enable
 Router-Saig# configure terminal
-Router-Saig(config)# interface GigabitEthernet0/0
+Router-Saig(config)# interface Serial0/0/0
 Router-Saig(config-if)# ip address 10.0.0.6 255.255.255.252
 Router-Saig(config-if)# no shutdown
 Router-Saig(config-if)# description WAN-vers-Apt
@@ -182,32 +183,38 @@ Router-Saig(config-if)# exit</div>
 
 <h2>2.2 Sous-interfaces LAN — VLANs Saignon</h2>
 <div class="cli"><span class="comment">! Interface physique trunk vers SW-Saig</span>
-Router-Saig(config)# interface GigabitEthernet0/1
+Router-Saig(config)# interface GigabitEthernet0/0
 Router-Saig(config-if)# no shutdown
 Router-Saig(config-if)# exit
 
 <span class="comment">! VLAN 31 – Personnel (192.168.31.0/26)</span>
-Router-Saig(config)# interface GigabitEthernet0/1.31
+Router-Saig(config)# interface GigabitEthernet0/0.31
 Router-Saig(config-subif)# encapsulation dot1Q 31
 Router-Saig(config-subif)# ip address 192.168.31.1 255.255.255.192
 Router-Saig(config-subif)# exit
 
-<span class="comment">! VLAN 32 – Séminaires (192.168.32.0/26)</span>
-Router-Saig(config)# interface GigabitEthernet0/1.32
+<span class="comment">! VLAN 32 – Clients WiFi (192.168.32.0/25)</span>
+Router-Saig(config)# interface GigabitEthernet0/0.32
 Router-Saig(config-subif)# encapsulation dot1Q 32
-Router-Saig(config-subif)# ip address 192.168.32.1 255.255.255.192
+Router-Saig(config-subif)# ip address 192.168.32.1 255.255.255.128
 Router-Saig(config-subif)# exit
 
 <span class="comment">! VLAN 33 – Caméras (192.168.33.0/28)</span>
-Router-Saig(config)# interface GigabitEthernet0/1.33
+Router-Saig(config)# interface GigabitEthernet0/0.33
 Router-Saig(config-subif)# encapsulation dot1Q 33
 Router-Saig(config-subif)# ip address 192.168.33.1 255.255.255.240
 Router-Saig(config-subif)# exit
 
-<span class="comment">! VLAN 34 – Admin (192.168.34.0/29)</span>
-Router-Saig(config)# interface GigabitEthernet0/1.34
+<span class="comment">! VLAN 34 – Admin (192.168.34.0/28)</span>
+Router-Saig(config)# interface GigabitEthernet0/0.34
 Router-Saig(config-subif)# encapsulation dot1Q 34
-Router-Saig(config-subif)# ip address 192.168.34.1 255.255.255.248
+Router-Saig(config-subif)# ip address 192.168.34.1 255.255.255.240
+Router-Saig(config-subif)# exit
+
+<span class="comment">! VLAN 36 – Séminaires (192.168.36.0/26)</span>
+Router-Saig(config)# interface GigabitEthernet0/0.36
+Router-Saig(config-subif)# encapsulation dot1Q 36
+Router-Saig(config-subif)# ip address 192.168.36.1 255.255.255.192
 Router-Saig(config-subif)# exit
 
 <span class="comment">! Route par défaut vers Apt</span>
@@ -224,26 +231,28 @@ Router-Saig# write memory</div>
 <hr class="sep">
 
 <!-- ══════════════════════════════════════════════ -->
-<h1>Étape 3 — Configuration de Router-Cucuron (en autonomie)</h1>
+<h1>Étape 3 — Configuration de Router-Cuc (en autonomie)</h1>
 
 <div class="consigne">
-  <strong>Consigne :</strong> Configurez Router-Cucuron de manière autonome. Utilisez les informations du plan d'adressage ci-dessous. La démarche est identique à Saignon.
+  <strong>Consigne :</strong> Configurez Router-Cuc de manière autonome. Utilisez les informations du plan d'adressage ci-dessous. La démarche est identique à Saignon.
 </div>
 
 <table class="data-table">
   <tr><th>Élément</th><th>Valeur</th></tr>
-  <tr><td>Interface WAN (Gi0/0)</td><td class="td-code">10.0.0.10 / 255.255.255.252</td></tr>
+  <tr><td>Interface WAN (Serial0/0/0)</td><td class="td-code">10.0.0.10 / 255.255.255.252</td></tr>
   <tr><td>Description WAN</td><td class="td-code">WAN-vers-Apt</td></tr>
-  <tr><td>Interface trunk LAN (Gi0/1)</td><td><em>no shutdown</em></td></tr>
-  <tr><td>VLAN 41 – Personnel</td><td class="td-code">192.168.41.1 / 255.255.255.192 (/26)</td></tr>
-  <tr><td>VLAN 42 – Clients WiFi</td><td class="td-code">192.168.42.1 / 255.255.255.128 (/25)</td></tr>
-  <tr><td>VLAN 43 – Caméras</td><td class="td-code">192.168.43.1 / 255.255.255.240 (/28)</td></tr>
-  <tr><td>VLAN 44 – Admin</td><td class="td-code">192.168.44.1 / 255.255.255.248 (/29)</td></tr>
+  <tr><td>Interface trunk LAN (GigabitEthernet0/0)</td><td><em>no shutdown</em></td></tr>
+  <tr><td>VLAN 41 – Personnel</td><td class="td-code">192.168.41.1 / masque à déduire</td></tr>
+  <tr><td>VLAN 42 – Clients WiFi</td><td class="td-code">192.168.42.1 / masque à déduire</td></tr>
+  <tr><td>VLAN 43 – Caméras</td><td class="td-code">192.168.43.1 / masque à déduire</td></tr>
+  <tr><td>VLAN 44 – Admin</td><td class="td-code">192.168.44.1 / masque à déduire</td></tr>
   <tr><td>Route par défaut next-hop</td><td class="td-code">10.0.0.9</td></tr>
 </table>
 
-<label class="qlabel"><span class="num-q">4</span>Rédigez ici toutes les commandes que vous avez saisies sur Router-Cucuron (depuis <code>enable</code> jusqu'à <code>write memory</code>).</label>
-<textarea class="rep rep-xl" id="q3-1" placeholder="Router-Cuc> enable&#10;Router-Cuc# configure terminal&#10;Router-Cuc(config)# interface GigabitEthernet0/0&#10;…"></textarea>
+<div class="indice"><b>Indice —</b> les masques ne sont pas donnés : chaque VLAN de Cucuron a le même préfixe que le VLAN du même type à Saignon (règle de standardisation Axentis, S2). Comparez avec la configuration de Router-Saig ci-dessus, sans oublier que Saignon a un VLAN de plus.</div>
+
+<label class="qlabel"><span class="num-q">4</span>Rédigez ici toutes les commandes que vous avez saisies sur Router-Cuc (depuis <code>enable</code> jusqu'à <code>write memory</code>).</label>
+<textarea class="rep rep-xl" id="q3-1" placeholder="Router-Cuc> enable&#10;Router-Cuc# configure terminal&#10;Router-Cuc(config)# interface Serial0/0/0&#10;…"></textarea>
 
 <label class="qlabel"><span class="num-q">5</span>Copiez la sortie de <code>show ip route</code> sur Router-Cuc. Combien de lignes C et combien de lignes S ?</label>
 <textarea class="rep rep-lg" id="q3-2" placeholder="Sortie show ip route :&#10;&#10;Nombre C : … — Nombre S : …"></textarea>
@@ -253,26 +262,28 @@ Router-Saig# write memory</div>
 <!-- ══════════════════════════════════════════════ -->
 <h1>Étape 4 — Routes statiques manquantes sur Router-Apt</h1>
 
-<p>Router-Apt connaît déjà les 4 VLANs de Roussillon (Atelier 1). Il faut maintenant ajouter les routes vers Saignon (4 VLANs) et Cucuron (4 VLANs) :</p>
+<p>Router-Apt connaît déjà les 4 VLANs de Roussillon (Atelier 1). Il faut maintenant ajouter les routes vers Saignon (5 VLANs) et Cucuron (4 VLANs) :</p>
 
 <div class="cli"><span class="comment">! Routes vers Saignon (next-hop : 10.0.0.6)</span>
 Router-Apt(config)# ip route 192.168.31.0 255.255.255.192 10.0.0.6
-Router-Apt(config)# ip route 192.168.32.0 255.255.255.192 10.0.0.6
+Router-Apt(config)# ip route 192.168.32.0 255.255.255.128 10.0.0.6
 Router-Apt(config)# ip route 192.168.33.0 255.255.255.240 10.0.0.6
-Router-Apt(config)# ip route 192.168.34.0 255.255.255.248 10.0.0.6
+Router-Apt(config)# ip route 192.168.34.0 255.255.255.240 10.0.0.6
+Router-Apt(config)# ip route 192.168.36.0 255.255.255.192 10.0.0.6
 
 <span class="comment">! Routes vers Cucuron (next-hop : 10.0.0.10)</span>
 Router-Apt(config)# ip route 192.168.41.0 255.255.255.192 10.0.0.10
 Router-Apt(config)# ip route 192.168.42.0 255.255.255.128 10.0.0.10
 Router-Apt(config)# ip route 192.168.43.0 255.255.255.240 10.0.0.10
-Router-Apt(config)# ip route 192.168.44.0 255.255.255.248 10.0.0.10
+Router-Apt(config)# ip route 192.168.44.0 255.255.255.240 10.0.0.10
 Router-Apt(config)# end
 Router-Apt# write memory</div>
 
 <label class="qlabel"><span class="num-q">6</span>Copiez toutes les lignes "S" de <code>show ip route static</code> sur Router-Apt après ces ajouts. Comptez : combien au total ?</label>
-<textarea class="rep rep-xl" id="q4-1" placeholder="S  192.168.21.0/26 [1/0] via 10.0.0.2&#10;S  192.168.22.0/25 [1/0] via 10.0.0.2&#10;S  192.168.23.0/28 [1/0] via 10.0.0.2&#10;S  192.168.24.0/29 [1/0] via 10.0.0.2&#10;S  192.168.31.0/26 [1/0] via 10.0.0.6&#10;…&#10;&#10;Total routes S : …"></textarea>
+<textarea class="rep rep-xl" id="q4-1" placeholder="S  192.168.21.0/26 [1/0] via 10.0.0.2&#10;S  192.168.22.0/25 [1/0] via 10.0.0.2&#10;S  192.168.23.0/28 [1/0] via 10.0.0.2&#10;S  192.168.24.0/28 [1/0] via 10.0.0.2&#10;S  192.168.31.0/26 [1/0] via 10.0.0.6&#10;…&#10;&#10;Total routes S : …"></textarea>
 
-<label class="qlabel"><span class="num-q">7</span>Pourquoi Router-Apt a-t-il besoin de 12 routes statiques précises alors que les routeurs secondaires n'en ont qu'une (la route par défaut) ?</label>
+<label class="qlabel"><span class="num-q">7</span>Pourquoi Router-Apt a-t-il besoin de 13 routes statiques précises alors que les routeurs secondaires n'en ont qu'une (la route par défaut) ?</label>
+  <div class="indice"><b>Indice —</b> demandez-vous combien de chemins possibles a un routeur de site pour sortir de son réseau, et combien en a Router-Apt pour joindre les VLAN des trois sites.</div>
 <textarea class="rep rep-md" id="q4-2" placeholder="Router-Apt est le nœud central… il a 3 chemins de sortie possibles… les routeurs secondaires n'ont qu'un seul chemin vers le monde extérieur…"></textarea>
 
 <hr class="sep">
@@ -284,9 +295,9 @@ Router-Apt# write memory</div>
 
 <table class="data-table">
   <tr><th>Équipement</th><th>Connexion</th><th>Adresse IP</th><th>Masque</th><th>Passerelle</th><th>VLAN</th></tr>
-  <tr><td class="td-code">SW-Saig</td><td>Router-Saig Gi0/1 (trunk)</td><td>—</td><td>—</td><td>—</td><td>Trunk 31,32,33,34</td></tr>
+  <tr><td class="td-code">SW-Saig</td><td>Router-Saig Gi0/0 ↔ SW-Saig Gi0/1 (trunk)</td><td>—</td><td>—</td><td>—</td><td>Trunk 31,32,33,34,36</td></tr>
   <tr><td class="td-code">PC-Saig-1</td><td>SW-Saig Fa0/1 (access)</td><td class="td-code">192.168.31.10</td><td class="td-code">255.255.255.192</td><td class="td-code">192.168.31.1</td><td>31</td></tr>
-  <tr><td class="td-code">SW-Cuc</td><td>Router-Cuc Gi0/1 (trunk)</td><td>—</td><td>—</td><td>—</td><td>Trunk 41,42,43,44</td></tr>
+  <tr><td class="td-code">SW-Cuc</td><td>Router-Cuc Gi0/0 ↔ SW-Cuc Gi0/1 (trunk)</td><td>—</td><td>—</td><td>—</td><td>Trunk 41,42,43,44</td></tr>
   <tr><td class="td-code">PC-Cuc-1</td><td>SW-Cuc Fa0/1 (access)</td><td class="td-code">192.168.41.10</td><td class="td-code">255.255.255.192</td><td class="td-code">192.168.41.1</td><td>41</td></tr>
 </table>
 
@@ -397,9 +408,11 @@ Router-Apt# write memory</div>
 <h1>Étape 7 — Analyse et traceroute</h1>
 
 <label class="qlabel"><span class="num-q">10</span>Lancez <code>traceroute 192.168.41.10</code> depuis PC-Saig-1. Quelles adresses IP intermédiaires apparaissent ? Correspondent-elles à ce que vous attendiez ? Pourquoi ?</label>
+  <div class="indice"><b>Indice —</b> dans une topologie en étoile, tout passe par le centre. Chaque ligne du traceroute correspond à un routeur traversé : la passerelle de Saignon, puis Router-Apt (côté série), puis Router-Cuc.</div>
 <textarea class="rep rep-lg" id="q6-1" placeholder="Adresses apparues :&#10;1. …  (= ?)&#10;2. …  (= ?)&#10;3. …  (= ?)&#10;&#10;Analyse : …"></textarea>
 
 <label class="qlabel"><span class="num-q">11</span>Si le test 11 (PC-Saig-1 → PC-Cuc-1) échoue mais que le test 5 (PC-Apt-1 → PC-Saig-1) fonctionne, identifiez les 3 causes les plus probables et la commande de vérification associée.</label>
+  <div class="indice"><b>Indice —</b> si Apt ↔ Saignon fonctionne mais pas Saignon ↔ Cucuron, le problème se situe après Router-Apt : liaison Apt ↔ Cucuron, routes d'Apt vers les VLAN de Cucuron, ou route par défaut de Router-Cuc pour le retour.</div>
 <textarea class="rep rep-lg" id="q6-2" placeholder="Cause 1 : … — Vérification : …&#10;Cause 2 : … — Vérification : …&#10;Cause 3 : … — Vérification : …"></textarea>
 
 <hr class="sep">
@@ -412,19 +425,20 @@ Router-Apt# write memory</div>
 
 <table class="route-table">
   <tr><th>Routeur</th><th>Type</th><th>Destination</th><th>Masque</th><th>Next-hop</th></tr>
-  <tr class="td-router"><td colspan="5">Router-Apt — 12 routes statiques</td></tr>
+  <tr class="td-router"><td colspan="5">Router-Apt — 13 routes statiques</td></tr>
   <tr><td class="td-router">Router-Apt</td><td class="td-s">S</td><td>192.168.21.0</td><td>255.255.255.192</td><td>10.0.0.2</td></tr>
   <tr><td class="td-router">Router-Apt</td><td class="td-s">S</td><td>192.168.22.0</td><td>255.255.255.128</td><td>10.0.0.2</td></tr>
   <tr><td class="td-router">Router-Apt</td><td class="td-s">S</td><td>192.168.23.0</td><td>255.255.255.240</td><td>10.0.0.2</td></tr>
-  <tr><td class="td-router">Router-Apt</td><td class="td-s">S</td><td>192.168.24.0</td><td>255.255.255.248</td><td>10.0.0.2</td></tr>
+  <tr><td class="td-router">Router-Apt</td><td class="td-s">S</td><td>192.168.24.0</td><td>255.255.255.240</td><td>10.0.0.2</td></tr>
   <tr><td class="td-router">Router-Apt</td><td class="td-s">S</td><td>192.168.31.0</td><td>255.255.255.192</td><td>10.0.0.6</td></tr>
-  <tr><td class="td-router">Router-Apt</td><td class="td-s">S</td><td>192.168.32.0</td><td>255.255.255.192</td><td>10.0.0.6</td></tr>
+  <tr><td class="td-router">Router-Apt</td><td class="td-s">S</td><td>192.168.32.0</td><td>255.255.255.128</td><td>10.0.0.6</td></tr>
   <tr><td class="td-router">Router-Apt</td><td class="td-s">S</td><td>192.168.33.0</td><td>255.255.255.240</td><td>10.0.0.6</td></tr>
-  <tr><td class="td-router">Router-Apt</td><td class="td-s">S</td><td>192.168.34.0</td><td>255.255.255.248</td><td>10.0.0.6</td></tr>
+  <tr><td class="td-router">Router-Apt</td><td class="td-s">S</td><td>192.168.34.0</td><td>255.255.255.240</td><td>10.0.0.6</td></tr>
+  <tr><td class="td-router">Router-Apt</td><td class="td-s">S</td><td>192.168.36.0</td><td>255.255.255.192</td><td>10.0.0.6</td></tr>
   <tr><td class="td-router">Router-Apt</td><td class="td-s">S</td><td>192.168.41.0</td><td>255.255.255.192</td><td>10.0.0.10</td></tr>
   <tr><td class="td-router">Router-Apt</td><td class="td-s">S</td><td>192.168.42.0</td><td>255.255.255.128</td><td>10.0.0.10</td></tr>
   <tr><td class="td-router">Router-Apt</td><td class="td-s">S</td><td>192.168.43.0</td><td>255.255.255.240</td><td>10.0.0.10</td></tr>
-  <tr><td class="td-router">Router-Apt</td><td class="td-s">S</td><td>192.168.44.0</td><td>255.255.255.248</td><td>10.0.0.10</td></tr>
+  <tr><td class="td-router">Router-Apt</td><td class="td-s">S</td><td>192.168.44.0</td><td>255.255.255.240</td><td>10.0.0.10</td></tr>
   <tr class="td-router"><td colspan="5">Routeurs secondaires — routes par défaut</td></tr>
   <tr><td class="td-router">Router-Rous</td><td class="td-s">S*</td><td>0.0.0.0</td><td>0.0.0.0</td><td>10.0.0.1</td></tr>
   <tr><td class="td-router">Router-Saig</td><td class="td-s">S*</td><td>0.0.0.0</td><td>0.0.0.0</td><td>10.0.0.5</td></tr>
@@ -447,11 +461,11 @@ Router-Apt# write memory</div>
 <label class="qlabel"><span class="num-q">13</span>Provence Évasion envisage d'ouvrir un 5ème site à Gordes. Combien de commandes <code>ip route</code> supplémentaires faudrait-il saisir, et sur quels routeurs ? Y a-t-il un risque d'erreur ?</label>
 <textarea class="rep rep-md" id="q8-1" placeholder="Commandes supplémentaires : … sur Router-Apt + 1 route par défaut sur Router-Gordes…&#10;Risque : …"></textarea>
 
-<label class="qlabel"><span class="num-q">14</span>En S10, nous verrons les protocoles de routage dynamique (OSPF, EIGRP). Selon vous, quel avantage principal apporteraient-ils par rapport au routage statique dans le contexte de Provence Évasion ?</label>
+<label class="qlabel"><span class="num-q">14</span>Il existe des protocoles de routage dynamique (OSPF, EIGRP), hors du programme de ce projet. Selon vous, quel avantage principal apporteraient-ils par rapport au routage statique dans le contexte de Provence Évasion ?</label>
 <textarea class="rep rep-md" id="q8-2" placeholder="Avantage principal : …"></textarea>
 
 <div class="consigne">
-  <strong>Sauvegarde finale :</strong> Enregistrez votre fichier Packet Tracer sous le nom <code>PE_S5_FINAL_[Nom]_[Prenom].pkt</code>. Il servira de point de départ pour la S6 (tests de conformité et débogage).
+  <strong>Sauvegarde finale :</strong> Enregistrez votre fichier Packet Tracer sous le nom <code>PE_S5A2_[Nom]_[Prenom].pkt</code>. Il servira de point de départ pour la S6 (tests de conformité et débogage).
 </div>
 
 <hr class="sep">
@@ -477,7 +491,7 @@ Router-Apt# write memory</div>
 </footer>
 
 <div class="send-bar">
-  <div class="send-info">Sauvegardez PE_S5_FINAL_[Nom]_[Prenom].pkt avant de générer le JSON !</div>
+  <div class="send-info">Sauvegardez PE_S5A2_[Nom]_[Prenom].pkt avant de générer le JSON !</div>
   <button class="btn-send" onclick="genererJSON()">Télécharger mes réponses (.json)</button>
 </div>
 <div id="toast">Fichier JSON téléchargé avec succès !</div>

@@ -84,6 +84,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 .btn-send{background:var(--marine);color:#fff;border:none;border-radius:6px;padding:10px 22px;font-family:'Roboto',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:background .2s;}
 .btn-send:hover{background:var(--bleu);}
 .toast{display:none;position:fixed;bottom:70px;right:28px;background:var(--marine);color:#fff;padding:10px 20px;border-radius:6px;font-size:13px;z-index:200;}
+.indice{display:block;font-size:11.5px;line-height:1.55;color:#1E3A5F;background:#f6fbed;border-left:3px solid #8BC34A;padding:5px 10px;margin:3px 0 8px;border-radius:0 4px 4px 0;}.indice b{color:#4a7a1a;}
 </style>
 </head>
 <body>
@@ -111,7 +112,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     <tr><th class="th-head"></th><th class="th-head">Code</th><th class="th-head">Compétence</th><th class="th-head">Bloc</th></tr>
     <tr class="tr-bloc"><td colspan="4">Bloc 1 — Concevoir, réaliser, maintenir</td></tr>
     <tr class="tr-odd"><td class="td-check"><span class="chk-off">☐</span></td><td class="td-code">C03</td><td>Participer à un projet</td><td>Bloc 1</td></tr>
-    <tr class="tr-even"><td class="td-check"><span class="chk-on">☑</span></td><td class="td-code">C07</td><td>Réaliser des maquettes et prototypes</td><td>Bloc 1</td></tr>
+    <tr class="tr-even"><td class="td-check"><span class="chk-off">☐</span></td><td class="td-code">C07</td><td>Réaliser des maquettes et prototypes</td><td>Bloc 1</td></tr>
     <tr class="tr-odd"><td class="td-check"><span class="chk-on">☑</span></td><td class="td-code">C11</td><td>Maintenir un système électronique ou réseau informatique</td><td>Bloc 1</td></tr>
     <tr class="tr-bloc"><td colspan="4">Bloc 2 — Installer, exploiter, valider</td></tr>
     <tr class="tr-even"><td class="td-check"><span class="chk-on">☑</span></td><td class="td-code">C06</td><td>Valider la conformité d'une installation</td><td>Bloc 2</td></tr>
@@ -142,7 +143,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </ul>
 
 <div class="consigne">
-  <strong>Fichier de départ :</strong> Ouvrez le fichier <strong>PE_Roussillon_S3_Atelier2.pkt</strong> (topologie Roussillon avec VLANs et trunk configurés). Sauvegardez-le sous <strong>PE_Roussillon_S4_Atelier2.pkt</strong>.
+  <strong>Fichier de départ :</strong> Ouvrez le fichier <strong>PE_S3A2_[Nom]_[Prenom].pkt</strong> (topologie Roussillon avec VLANs et trunk configurés). Sauvegardez-le sous <strong>PE_S4A2_[Nom]_[Prenom].pkt</strong>.
 </div>
 
 <h2>1.1 Rappel du plan d'adressage — Site de Roussillon</h2>
@@ -162,6 +163,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <label class="qlabel">Q1.2 — Quel est le masque en notation décimale pour le VLAN 21 (/26) ? Et pour le VLAN 22 (/25) ?</label>
   <textarea class="rep rep-xs" id="q1-2" placeholder="VLAN 21 /26 : 255.255.255.… | VLAN 22 /25 : 255.255.255.…"></textarea>
   <label class="qlabel">Q1.3 — Pour le VLAN 21, la plage DHCP doit aller de .10 à .60. Quelles adresses devez-vous exclure avant de créer le pool ? (pensez à la passerelle et aux adresses avant .10)</label>
+  <div class="indice"><b>Indice —</b> la commande <code>ip dhcp excluded-address</code> accepte une plage : première adresse puis dernière adresse. Excluez tout ce qui ne doit pas être distribué : avant .10, mais aussi après .60.</div>
   <textarea class="rep rep-sm" id="q1-3" placeholder="Exclusions VLAN 21 :&#10;ip dhcp excluded-address …"></textarea>
 </div>
 
@@ -173,6 +175,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <div class="dossier-titre">Dossier de travail 1 — Configuration complète Roussillon <span class="dossier-num">Autonomie totale</span></div>
   <p>Sans aide, rédigez ici l'intégralité des commandes DHCP à saisir sur le routeur de Roussillon : exclusions, pools VLAN 21, 22 et 24. Validez avec votre professeur avant de les saisir dans Packet Tracer.</p>
   <label class="qlabel">DT1.1 — Toutes les commandes DHCP (exclusions + 3 pools) :</label>
+  <div class="indice"><b>Indice —</b> dans chaque pool : <code>network</code> (réseau + masque décimal), <code>default-router</code> (passerelle .1), <code>dns-server</code> (192.168.15.3 pour le personnel et l'administration, 8.8.8.8 pour le WiFi), <code>lease</code> (en jours, ou <code>lease 0 2</code> pour 2 heures).</div>
   <textarea class="rep rep-lg" id="dt1-1" placeholder="Router# configure terminal&#10;&#10;! Exclusions&#10;Router(config)# ip dhcp excluded-address …&#10;…&#10;&#10;! Pool VLAN 21&#10;Router(config)# ip dhcp pool …&#10;…&#10;&#10;! Pool VLAN 22&#10;…&#10;&#10;! Pool VLAN 24&#10;…&#10;&#10;Router(config)# end&#10;Router# write memory"></textarea>
   <label class="qlabel">DT1.2 — Après saisie dans PT : notez les adresses obtenues sur chaque PC :</label>
   <table class="data-table">
@@ -206,6 +209,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <label class="qlabel">DT2.2 — L'adresse 192.168.21.5 est-elle déjà exclue de votre pool VLAN 21 ? Sinon, quelle commande d'exclusion supplémentaire faut-il ajouter ?</label>
   <textarea class="rep rep-sm" id="dt2-2" placeholder="Déjà exclue ? Oui/Non&#10;Si Non : ip dhcp excluded-address …"></textarea>
   <label class="qlabel">DT2.3 — Rédigez les commandes complètes de la réservation :</label>
+  <div class="indice"><b>Indice —</b> comme dans le cours, une réservation est un pool à part, avec <code>host 192.168.21.5 255.255.255.192</code> puis <code>hardware-address</code> suivi de l'adresse MAC au format Cisco (trois groupes de 4 caractères séparés par des points), et <code>default-router</code>.</div>
   <textarea class="rep rep-md" id="dt2-3" placeholder="Router(config)# ip dhcp pool …&#10;Router(dhcp-config)# host …&#10;Router(dhcp-config)# hardware-address …&#10;Router(dhcp-config)# default-router …&#10;Router(dhcp-config)# dns-server …&#10;Router(dhcp-config)# exit"></textarea>
   <label class="qlabel">DT2.4 — Passez le NAS en DHCP dans PT et notez l'adresse obtenue. Est-ce bien 192.168.21.5 ?</label>
   <textarea class="rep rep-xs" id="dt2-4" placeholder="Adresse obtenue : … | Résultat attendu atteint ? Oui/Non"></textarea>
@@ -239,6 +243,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <textarea class="rep rep-md" id="dt3-2" placeholder="Coller ici le résultat de show ip dhcp binding…"></textarea>
 
   <label class="qlabel">DT3.3 — Tableau d'analyse des erreurs trouvées (complétez autant de lignes que d'erreurs identifiées) :</label>
+  <div class="indice"><b>Indice —</b> comparez ligne par ligne <code>show running-config | section dhcp</code> avec votre plan : réseau et masque de chaque pool, passerelle, exclusions, DNS. Une seule faute de frappe dans <code>network</code> suffit à priver tout un VLAN d'adresse.</div>
   <table class="data-table" style="margin-bottom:12px;">
     <tr><th>#</th><th>Symptôme observé</th><th>Erreur identifiée dans la config</th><th>Commande de correction</th></tr>
     <tr><td class="center">1</td><td><input type="text" id="err1-sym" placeholder="PC obtient APIPA…"></td><td><input type="text" id="err1-err" placeholder="network mal renseigné…"></td><td><input type="text" id="err1-fix" placeholder="network 192.168.…"></td></tr>
@@ -302,6 +307,20 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <textarea class="rep rep-md" id="dt4-3" placeholder="Nouveautés apprises :&#10;Difficultés rencontrées :&#10;Comment j'ai résolu :"></textarea>
   <label class="qlabel">DT4.4 — En une ou deux phrases, expliquez à un camarade absent pourquoi on configure le DHCP sur le routeur plutôt que sur un serveur dédié dans notre projet Packet Tracer.</label>
   <textarea class="rep rep-sm" id="dt4-4" placeholder="Explication simple :…"></textarea>
+</div>
+
+<hr class="sep">
+
+<h1>7. Dossier de déploiement — Section 5 : configuration DHCP par site</h1>
+<div class="dossier-section">
+  <div class="dossier-titre">Dossier de déploiement — Section 5 <span class="dossier-num">À rédiger</span></div>
+  <label class="qlabel">5.1 — Tableau des pools DHCP de Roussillon et d'Apt (VLAN, réseau, plage distribuée, passerelle, DNS, bail) :</label>
+  <div class="indice"><b>Indice —</b> reprenez vos pools de l'Atelier 1 (Apt : VLAN 11 et 14) et de cet atelier (Roussillon). La plage distribuée commence après les adresses exclues (.1 à .9) et s'arrête à la dernière adresse utile du réseau.</div>
+  <textarea class="rep rep-lg" id="dos5-pools" placeholder="VLAN | Réseau | Plage distribuée | Passerelle | DNS | Bail&#10;11 | 192.168.11.0/26 | … | … | … | …&#10;…"></textarea>
+  <label class="qlabel">5.2 — Adresses fixes et réservations (équipements, adresse, méthode : statique ou réservation DHCP) :</label>
+  <textarea class="rep rep-md" id="dos5-fixes" placeholder="Serveur DNS Apt : 192.168.15.3 — statique&#10;NAS Roussillon : … — réservation&#10;…"></textarea>
+  <label class="qlabel">5.3 — Justification : pourquoi le DNS distribué aux clients WiFi est-il différent de celui du personnel ?</label>
+  <textarea class="rep rep-sm" id="dos5-dns" placeholder="Justification…"></textarea>
 </div>
 
 <hr class="sep">
@@ -413,6 +432,7 @@ function genererJSON() {
     },
     defi:{procedure:g('defi1'),capture_binding_final:imgs['defi']||''},
     dt4_documentation:{capture_binding:imgs['binding']||'',capture_config:imgs['config']||'',bilan:g('dt4-3'),explication:g('dt4-4')},
+    dossier_section5:{pools:g('dos5-pools'),adresses_fixes:g('dos5-fixes'),justification_dns:g('dos5-dns')},
     auto_evaluation:aeData
   };
   const blob=new Blob([JSON.stringify(window.__peAddRestore?__peAddRestore(data):data,null,2)],{type:'application/json'});

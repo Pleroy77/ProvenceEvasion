@@ -80,6 +80,7 @@ footer{background:var(--marine);color:#fff;padding:8px 24px;display:flex;justify
 .badge-apt{background:var(--marine);color:#fff;padding:2px 8px;border-radius:10px;font-size:9pt;font-weight:700;}
 .badge-rous{background:var(--bleu);color:#fff;padding:2px 8px;border-radius:10px;font-size:9pt;font-weight:700;}
 .inline-sel{border:1px solid var(--bleu);border-radius:4px;padding:4px 8px;font-family:'Montserrat',sans-serif;font-size:10pt;color:var(--marine);background:white;}
+.indice{display:block;font-size:11.5px;line-height:1.55;color:#1E3A5F;background:#f6fbed;border-left:3px solid #8BC34A;padding:5px 10px;margin:3px 0 8px;border-radius:0 4px 4px 0;}.indice b{color:#4a7a1a;}
 .header{display:flex;align-items:center;justify-content:space-between;padding:10px 28px 8px;border-bottom:2.5px solid var(--marine);}
 .header-logo{display:flex;align-items:center;}
 .header-lycee{font-family:'Roboto',sans-serif;font-size:11px;color:var(--marine);text-align:right;line-height:1.4;}
@@ -144,7 +145,7 @@ footer{background:var(--marine);color:#fff;padding:8px 24px;display:flex;justify
 
 <table class="data-table">
   <tr><th>Équipement</th><th>Modèle PT</th><th>Quantité</th><th>Nommage</th></tr>
-  <tr><td>Routeur</td><td>Cisco 2911</td><td>4</td><td>Router-Apt, Router-Rous, Router-Saig, Router-Cuc</td></tr>
+  <tr><td>Routeur</td><td>Cisco 1941 + module(s) HWIC-2T</td><td>4</td><td>Router-Apt (2 modules HWIC-2T), Router-Rous, Router-Saig, Router-Cuc (1 module chacun)</td></tr>
   <tr><td>Switch manageable (Apt)</td><td>Cisco 2960</td><td>1</td><td>SW-Apt</td></tr>
   <tr><td>Switch manageable (Roussillon)</td><td>Cisco 2960</td><td>1</td><td>SW-Rous</td></tr>
   <tr><td>PC de test (Apt VLAN 11)</td><td>PC-PT</td><td>1</td><td>PC-Apt-1</td></tr>
@@ -152,8 +153,9 @@ footer{background:var(--marine);color:#fff;padding:8px 24px;display:flex;justify
 </table>
 
 <div class="info-box">
-  <strong>Conseil de présentation :</strong> Disposez les 4 routeurs en forme d'étoile avec Router-Apt au centre. Laissez de l'espace pour les liaisons WAN (câbles DTE/DCE ou Ethernet croisés).
+  <strong>Conseil de présentation :</strong> Disposez les 4 routeurs en forme d'étoile avec Router-Apt au centre. Laissez de l'espace pour les liaisons WAN (câbles série DCE/DTE).
 </div>
+<div class="indice"><b>Indice —</b> un 1941 n'a que deux ports GigabitEthernet. Pour les liaisons WAN, ajoutez une carte série : cliquez sur le routeur → onglet <strong>Physical</strong> → <strong>éteignez</strong> le routeur (interrupteur) → glissez le module <strong>HWIC-2T</strong> dans un emplacement libre → rallumez. Router-Apt a besoin de 3 ports série : combien de modules lui faut-il ?</div>
 
 <label class="qlabel"><span class="num-q">1</span>Faites une capture d'écran de votre espace de travail après le placement des équipements (avant câblage).</label>
 <div class="upload-zone" onclick="document.getElementById('img-1').click()">
@@ -169,20 +171,21 @@ footer{background:var(--marine);color:#fff;padding:8px 24px;display:flex;justify
 <h1>Étape 2 — Câblage des liaisons WAN</h1>
 
 <h2>2.1 Liaisons point-à-point entre routeurs</h2>
-<p>Dans Packet Tracer, utilisez des <strong>câbles Ethernet droits</strong> (ou croisés selon la version PT) pour relier les interfaces GigabitEthernet des routeurs :</p>
+<p>Dans Packet Tracer, utilisez des <strong>câbles série DCE</strong> pour les liaisons WAN, en partant de Router-Apt (le côté DCE fournit l'horloge), et des câbles droits pour les liaisons LAN :</p>
 
 <table class="data-table">
   <tr><th>Liaison</th><th>Équipement A</th><th>Interface A</th><th>Équipement B</th><th>Interface B</th></tr>
-  <tr><td>WAN Apt↔Roussillon</td><td class="td-code">Router-Apt</td><td class="td-code">Gi0/1</td><td class="td-code">Router-Rous</td><td class="td-code">Gi0/0</td></tr>
-  <tr><td>WAN Apt↔Saignon</td><td class="td-code">Router-Apt</td><td class="td-code">Gi0/2</td><td class="td-code">Router-Saig</td><td class="td-code">Gi0/0</td></tr>
-  <tr><td>WAN Apt↔Cucuron</td><td class="td-code">Router-Apt</td><td class="td-code">Gi0/3</td><td class="td-code">Router-Cuc</td><td class="td-code">Gi0/0</td></tr>
+  <tr><td>WAN Apt↔Roussillon</td><td class="td-code">Router-Apt</td><td class="td-code">Se0/0/0 (DCE)</td><td class="td-code">Router-Rous</td><td class="td-code">Se0/0/0</td></tr>
+  <tr><td>WAN Apt↔Saignon</td><td class="td-code">Router-Apt</td><td class="td-code">Se0/0/1 (DCE)</td><td class="td-code">Router-Saig</td><td class="td-code">Se0/0/0</td></tr>
+  <tr><td>WAN Apt↔Cucuron</td><td class="td-code">Router-Apt</td><td class="td-code">Se0/1/0 (DCE)</td><td class="td-code">Router-Cuc</td><td class="td-code">Se0/0/0</td></tr>
   <tr><td>LAN Apt (trunk)</td><td class="td-code">Router-Apt</td><td class="td-code">Gi0/0</td><td class="td-code">SW-Apt</td><td class="td-code">Gi0/1</td></tr>
-  <tr><td>LAN Rous (trunk)</td><td class="td-code">Router-Rous</td><td class="td-code">Gi0/1</td><td class="td-code">SW-Rous</td><td class="td-code">Gi0/1</td></tr>
+  <tr><td>LAN Rous (trunk)</td><td class="td-code">Router-Rous</td><td class="td-code">Gi0/0</td><td class="td-code">SW-Rous</td><td class="td-code">Gi0/1</td></tr>
   <tr><td>PC-Apt-1 (VLAN 11)</td><td class="td-code">SW-Apt</td><td class="td-code">Fa0/1</td><td class="td-code">PC-Apt-1</td><td class="td-code">Fa0</td></tr>
   <tr><td>PC-Rous-1 (VLAN 21)</td><td class="td-code">SW-Rous</td><td class="td-code">Fa0/1</td><td class="td-code">PC-Rous-1</td><td class="td-code">Fa0</td></tr>
 </table>
 
-<label class="qlabel"><span class="num-q">2</span>Pourquoi les liaisons WAN entre routeurs utilisent-elles les interfaces GigabitEthernet et non des interfaces Serial (comme dans les configurations réelles) dans Packet Tracer ?</label>
+<label class="qlabel"><span class="num-q">2</span>Pourquoi faut-il configurer la commande <code>clock rate</code> d'un seul côté de chaque liaison série ? De quel côté, et comment Packet Tracer vous indique-t-il le côté DCE ?</label>
+<div class="indice"><b>Indice —</b> survolez le câble série ou regardez le petit symbole d'horloge à une extrémité. Sur une liaison série, un seul des deux équipements cadence la transmission.</div>
 <textarea class="rep rep-md" id="q2-1" placeholder="Votre réponse…"></textarea>
 
 <hr class="sep">
@@ -190,7 +193,7 @@ footer{background:var(--marine);color:#fff;padding:8px 24px;display:flex;justify
 <!-- ══════════════════════════════════════════════ -->
 <h1>Étape 3 — Configuration de Router-Apt</h1>
 
-<h2>3.1 Interfaces WAN (Gi0/1, Gi0/2, Gi0/3)</h2>
+<h2>3.1 Interfaces WAN (Se0/0/0, Se0/0/1, Se0/1/0)</h2>
 <p>Configurez les 3 interfaces WAN de Router-Apt avec les adresses du plan d'adressage :</p>
 
 <div class="cli"><span class="comment">! Accès configuration Router-Apt</span>
@@ -198,22 +201,25 @@ Router-Apt> enable
 Router-Apt# configure terminal
 
 <span class="comment">! Interface WAN vers Roussillon</span>
-Router-Apt(config)# interface GigabitEthernet0/1
+Router-Apt(config)# interface Serial0/0/0
 Router-Apt(config-if)# ip address 10.0.0.1 255.255.255.252
+Router-Apt(config-if)# clock rate 64000
 Router-Apt(config-if)# no shutdown
 Router-Apt(config-if)# description WAN-vers-Roussillon
 Router-Apt(config-if)# exit
 
 <span class="comment">! Interface WAN vers Saignon</span>
-Router-Apt(config)# interface GigabitEthernet0/2
+Router-Apt(config)# interface Serial0/0/1
 Router-Apt(config-if)# ip address 10.0.0.5 255.255.255.252
+Router-Apt(config-if)# clock rate 64000
 Router-Apt(config-if)# no shutdown
 Router-Apt(config-if)# description WAN-vers-Saignon
 Router-Apt(config-if)# exit
 
 <span class="comment">! Interface WAN vers Cucuron</span>
-Router-Apt(config)# interface GigabitEthernet0/3
+Router-Apt(config)# interface Serial0/1/0
 Router-Apt(config-if)# ip address 10.0.0.9 255.255.255.252
+Router-Apt(config-if)# clock rate 64000
 Router-Apt(config-if)# no shutdown
 Router-Apt(config-if)# description WAN-vers-Cucuron
 Router-Apt(config-if)# exit</div>
@@ -227,41 +233,42 @@ Router-Apt(config-if)# exit
 <span class="comment">! VLAN 11 – Personnel</span>
 Router-Apt(config)# interface GigabitEthernet0/0.11
 Router-Apt(config-subif)# encapsulation dot1Q 11
-Router-Apt(config-subif)# ip address 192.168.11.1 255.255.255.0
+Router-Apt(config-subif)# ip address 192.168.11.1 255.255.255.192
 Router-Apt(config-subif)# exit
 
 <span class="comment">! VLAN 13 – Caméras</span>
 Router-Apt(config)# interface GigabitEthernet0/0.13
 Router-Apt(config-subif)# encapsulation dot1Q 13
-Router-Apt(config-subif)# ip address 192.168.13.1 255.255.255.0
+Router-Apt(config-subif)# ip address 192.168.13.1 255.255.255.240
 Router-Apt(config-subif)# exit
 
 <span class="comment">! VLAN 14 – Administration</span>
 Router-Apt(config)# interface GigabitEthernet0/0.14
 Router-Apt(config-subif)# encapsulation dot1Q 14
-Router-Apt(config-subif)# ip address 192.168.14.1 255.255.255.0
+Router-Apt(config-subif)# ip address 192.168.14.1 255.255.255.240
 Router-Apt(config-subif)# exit
 
 <span class="comment">! VLAN 15 – Serveurs</span>
 Router-Apt(config)# interface GigabitEthernet0/0.15
 Router-Apt(config-subif)# encapsulation dot1Q 15
-Router-Apt(config-subif)# ip address 192.168.15.1 255.255.255.0
+Router-Apt(config-subif)# ip address 192.168.15.1 255.255.255.240
 Router-Apt(config-subif)# exit</div>
 
 <label class="qlabel"><span class="num-q">3</span>Après avoir saisi toutes ces commandes, vérifiez avec <code>show ip interface brief</code>. Copiez-collez ci-dessous la sortie obtenue pour Router-Apt.</label>
 <textarea class="rep rep-xl" id="q3-1" placeholder="Collez ici la sortie de 'show ip interface brief' pour Router-Apt…"></textarea>
 
 <label class="qlabel"><span class="num-q">4</span>Combien d'entrées de type "C" (Connected) apparaissent dans <code>show ip route</code> sur Router-Apt après cette configuration ? Pourquoi ?</label>
+  <div class="indice"><b>Indice —</b> chaque interface ou sous-interface active avec une adresse IP crée une route « C ». Comptez les sous-interfaces LAN et les liaisons série configurées.</div>
 <textarea class="rep rep-md" id="q3-2" placeholder="Nombre d'entrées C : … — Explication : …"></textarea>
 
 <hr class="sep">
 
 <!-- ══════════════════════════════════════════════ -->
-<h1>Étape 4 — Configuration de Router-Roussillon</h1>
+<h1>Étape 4 — Configuration de Router-Rous</h1>
 
-<h2>4.1 Interface WAN (Gi0/0)</h2>
+<h2>4.1 Interface WAN (Se0/0/0)</h2>
 <div class="cli"><span class="comment">! Interface WAN vers Apt</span>
-Router-Rous(config)# interface GigabitEthernet0/0
+Router-Rous(config)# interface Serial0/0/0
 Router-Rous(config-if)# ip address 10.0.0.2 255.255.255.252
 Router-Rous(config-if)# no shutdown
 Router-Rous(config-if)# description WAN-vers-Apt
@@ -269,39 +276,40 @@ Router-Rous(config-if)# exit</div>
 
 <h2>4.2 Sous-interfaces LAN (VLAN 21, 22, 23, 24)</h2>
 <div class="cli"><span class="comment">! Interface physique trunk</span>
-Router-Rous(config)# interface GigabitEthernet0/1
+Router-Rous(config)# interface GigabitEthernet0/0
 Router-Rous(config-if)# no shutdown
 Router-Rous(config-if)# exit
 
 <span class="comment">! VLAN 21 – Personnel (192.168.21.0/26)</span>
-Router-Rous(config)# interface GigabitEthernet0/1.21
+Router-Rous(config)# interface GigabitEthernet0/0.21
 Router-Rous(config-subif)# encapsulation dot1Q 21
 Router-Rous(config-subif)# ip address 192.168.21.1 255.255.255.192
 Router-Rous(config-subif)# exit
 
 <span class="comment">! VLAN 22 – Clients WiFi (192.168.22.0/25)</span>
-Router-Rous(config)# interface GigabitEthernet0/1.22
+Router-Rous(config)# interface GigabitEthernet0/0.22
 Router-Rous(config-subif)# encapsulation dot1Q 22
 Router-Rous(config-subif)# ip address 192.168.22.1 255.255.255.128
 Router-Rous(config-subif)# exit
 
 <span class="comment">! VLAN 23 – Caméras (192.168.23.0/28)</span>
-Router-Rous(config)# interface GigabitEthernet0/1.23
+Router-Rous(config)# interface GigabitEthernet0/0.23
 Router-Rous(config-subif)# encapsulation dot1Q 23
 Router-Rous(config-subif)# ip address 192.168.23.1 255.255.255.240
 Router-Rous(config-subif)# exit
 
-<span class="comment">! VLAN 24 – Administration (192.168.24.0/29)</span>
-Router-Rous(config)# interface GigabitEthernet0/1.24
+<span class="comment">! VLAN 24 – Administration (192.168.24.0/28)</span>
+Router-Rous(config)# interface GigabitEthernet0/0.24
 Router-Rous(config-subif)# encapsulation dot1Q 24
-Router-Rous(config-subif)# ip address 192.168.24.1 255.255.255.248
+Router-Rous(config-subif)# ip address 192.168.24.1 255.255.255.240
 Router-Rous(config-subif)# exit</div>
 
-<h2>4.3 Route par défaut sur Router-Roussillon</h2>
+<h2>4.3 Route par défaut sur Router-Rous</h2>
 <div class="cli"><span class="comment">! Tout le trafic non local passe par Router-Apt</span>
 Router-Rous(config)# ip route 0.0.0.0 0.0.0.0 10.0.0.1</div>
 
-<label class="qlabel"><span class="num-q">5</span>Après la route par défaut, copiez la sortie de <code>show ip route</code> sur Router-Roussillon. Identifiez la ligne S* et expliquez ce qu'elle signifie.</label>
+<label class="qlabel"><span class="num-q">5</span>Après la route par défaut, copiez la sortie de <code>show ip route</code> sur Router-Rous. Identifiez la ligne S* et expliquez ce qu'elle signifie.</label>
+  <div class="indice"><b>Indice —</b> 0.0.0.0/0 signifie « tous les réseaux que je ne connais pas ». Le « S* » indique une route statique choisie comme passerelle de dernier recours.</div>
 <textarea class="rep rep-xl" id="q4-1" placeholder="Sortie show ip route Router-Rous :&#10;&#10;Signification de la ligne S* : …"></textarea>
 
 <hr class="sep">
@@ -315,7 +323,7 @@ Router-Rous(config)# ip route 0.0.0.0 0.0.0.0 10.0.0.1</div>
 Router-Apt(config)# ip route 192.168.21.0 255.255.255.192 10.0.0.2
 Router-Apt(config)# ip route 192.168.22.0 255.255.255.128 10.0.0.2
 Router-Apt(config)# ip route 192.168.23.0 255.255.255.240 10.0.0.2
-Router-Apt(config)# ip route 192.168.24.0 255.255.255.248 10.0.0.2</div>
+Router-Apt(config)# ip route 192.168.24.0 255.255.255.240 10.0.0.2</div>
 
 <label class="qlabel"><span class="num-q">6</span>Après cette configuration, affichez <code>show ip route</code> sur Router-Apt. Combien d'entrées "S" voyez-vous ? Copiez les lignes S uniquement.</label>
 <textarea class="rep rep-lg" id="q5-1" placeholder="Lignes S de show ip route Router-Apt :&#10;&#10;S  192.168.21.0/26 [1/0] via 10.0.0.2&#10;…"></textarea>
@@ -358,7 +366,7 @@ SW-Rous(config-if)# exit</div>
 <h2>6.3 Configuration IP des PCs de test</h2>
 <table class="data-table">
   <tr><th>PC</th><th>Adresse IP</th><th>Masque</th><th>Passerelle</th><th>VLAN</th></tr>
-  <tr><td class="td-code">PC-Apt-1</td><td class="td-code">192.168.11.10</td><td class="td-code">255.255.255.0</td><td class="td-code">192.168.11.1</td><td>11</td></tr>
+  <tr><td class="td-code">PC-Apt-1</td><td class="td-code">192.168.11.10</td><td class="td-code">255.255.255.192</td><td class="td-code">192.168.11.1</td><td>11</td></tr>
   <tr><td class="td-code">PC-Rous-1</td><td class="td-code">192.168.21.10</td><td class="td-code">255.255.255.192</td><td class="td-code">192.168.21.1</td><td>21</td></tr>
 </table>
 
@@ -399,7 +407,7 @@ SW-Rous(config-if)# exit</div>
   <tr>
     <td>4</td>
     <td><span class="badge-rous">PC-Rous-1</span></td>
-    <td>Router-Rous Gi0/1.21</td>
+    <td>Router-Rous Gi0/0.21</td>
     <td class="td-code">192.168.21.1</td>
     <td><select id="ping4-res"><option value="">—</option><option>Succès</option><option>Échec</option><option>Partiel</option></select></td>
     <td><input type="text" id="ping4-com" placeholder="Commentaire…" style="width:100%;border:1px solid var(--bleu);border-radius:4px;padding:4px 8px;font-family:Montserrat,sans-serif;font-size:10pt;"></td>
@@ -423,6 +431,7 @@ SW-Rous(config-if)# exit</div>
 </table>
 
 <label class="qlabel"><span class="num-q">7</span>Si le ping 5 (PC-Apt-1 → PC-Rous-1) échoue, listez les 4 vérifications à effectuer dans l'ordre logique.</label>
+  <div class="indice"><b>Indice —</b> procédez du plus proche au plus lointain : configuration IP du PC (passerelle), sous-interface du routeur local, liaison série (<code>show ip interface brief</code>), routes dans les deux sens (aller et retour).</div>
 <textarea class="rep rep-lg" id="q7-1" placeholder="1. Vérifier que la liaison WAN est up (show ip interface brief sur Router-Apt)&#10;2. …&#10;3. …&#10;4. …"></textarea>
 
 <h2>7.2 Capture d'écran — ping inter-sites réussi</h2>
@@ -461,8 +470,8 @@ SW-Rous(config-if)# exit</div>
 <!-- SYNTHÈSE -->
 <div class="section-synth-titre">Bilan de l'atelier 1</div>
 <div class="conclusion">
-  <p>Pour Router-Apt, les interfaces WAN sont sur les ports <input class="inline-field" id="synth-1" placeholder="Gi0/1, Gi0/2, …"> et les adresses sont <input class="inline-field" id="synth-2" placeholder="10.0.0.1, 10.0.0.5, 10.0.0.9">.</p>
-  <p>Router-Roussillon utilise une route par défaut pointant vers <input class="inline-field" id="synth-3" placeholder="10.0.0.1"> pour atteindre tous les autres réseaux.</p>
+  <p>Pour Router-Apt, les interfaces WAN sont sur les ports <input class="inline-field" id="synth-1" placeholder="Se0/0/0, …"> et les adresses sont <input class="inline-field" id="synth-2" placeholder="10.0.0.1, 10.0.0.5, 10.0.0.9">.</p>
+  <p>Router-Rous utilise une route par défaut pointant vers <input class="inline-field" id="synth-3" placeholder="10.0.0.1"> pour atteindre tous les autres réseaux.</p>
   <p>Router-Apt a besoin de <input class="inline-field" id="synth-4" placeholder="?"> routes statiques pour atteindre les 4 VLANs de Roussillon.</p>
   <p>Un ping inter-sites passe par <input class="inline-field" id="synth-5" placeholder="?"> routeurs et <input class="inline-field" id="synth-6" placeholder="?"> liaisons WAN.</p>
 </div>
@@ -513,7 +522,7 @@ function compresserImage(input, idPrev, idHint, callback){
 
 const AE_CRITERES=[
   "J'ai correctement câblé les liaisons WAN entre les 4 routeurs",
-  "J'ai configuré les interfaces WAN de Router-Apt (Gi0/1, Gi0/2, Gi0/3)",
+  "J'ai configuré les interfaces WAN série de Router-Apt (Se0/0/0, Se0/0/1, Se0/1/0)",
   "J'ai configuré les sous-interfaces LAN (VLANs) de Router-Apt et Router-Rous",
   "J'ai ajouté la route par défaut sur Router-Rous",
   "J'ai saisi les 4 routes statiques sur Router-Apt vers Roussillon",

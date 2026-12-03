@@ -99,6 +99,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 .btn-send{background:var(--marine);color:#fff;font-family:'Roboto',sans-serif;font-weight:700;font-size:13px;border:none;border-radius:5px;padding:9px 22px;cursor:pointer;transition:background 0.2s;}
 .btn-send:hover{background:var(--bleu);}
 .toast{display:none;position:fixed;bottom:70px;right:28px;background:var(--marine);color:#fff;padding:10px 20px;border-radius:6px;font-size:13px;z-index:200;}
+.indice{display:block;font-size:11.5px;line-height:1.55;color:#1E3A5F;background:#f6fbed;border-left:3px solid #8BC34A;padding:5px 10px;margin:3px 0 8px;border-radius:0 4px 4px 0;}.indice b{color:#4a7a1a;}
 </style>
 </head>
 <body>
@@ -151,20 +152,20 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="retenir">
-  <div class="retenir-titre">Topologie étendue pour cet atelier</div>
-  <p>Vous allez ajouter deux équipements à votre topologie existante :</p>
+  <div class="retenir-titre">Topologie utilisée pour cet atelier</div>
+  <p>Vous travaillez sur votre maquette des 4 sites : ouvrez <strong>PE_S7A1_[Nom]_[Prenom].pkt</strong> et enregistrez-la sous <strong>PE_S7A2_[Nom]_[Prenom].pkt</strong>. Deux éléments interviennent en plus de l'Atelier 1 :</p>
   <ul>
-    <li><strong>PC-SAIGNON</strong> : <code>192.168.31.10</code> / GW <code>192.168.31.254</code> / DNS <code>192.168.15.1</code> — relié via un nouveau routeur Routeur-SAIGNON (<code>10.0.13.2/30</code> côté WAN, <code>192.168.31.254</code> côté LAN)</li>
-    <li><strong>Serveur-WEB-EXTERNE</strong> : <code>8.8.8.1</code> — simule un serveur Internet, relié directement au Routeur-APT via une troisième interface, avec un enregistrement DNS <code>www.internet-simule.com → 8.8.8.1</code> configuré sur ce serveur lui-même (qui jouera le rôle de DNS racine simulé)</li>
+    <li><strong>PC-Saig-1</strong> (déjà présent depuis S5) : <code>192.168.31.10</code> / GW <code>192.168.31.1</code> — il faut lui indiquer le serveur DNS <code>192.168.15.3</code>.</li>
+    <li><strong>Serveur-DNS-EXTERNE</strong> : <code>8.8.8.1</code> — simule un serveur DNS d'Internet, relié au port Gi0/1 de Router-Apt (partie 3).</li>
   </ul>
-  <p>Le Routeur-APT reçoit une nouvelle route statique : <code>ip route 192.168.31.0 255.255.255.0 10.0.13.1</code> (via Routeur-SAIGNON).</p>
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">Exercice 0 — Extension de la topologie</div>
-  <label class="qlabel">Q0.1 — Ajoutez Routeur-SAIGNON et PC-SAIGNON à votre topologie. Configurez les interfaces et les routes statiques nécessaires. Vérifiez que PC-SAIGNON peut pinguer <code>192.168.15.1</code> (le serveur DNS). Notez les commandes que vous avez saisies sur Routeur-SAIGNON.</label>
-  <textarea class="rep rep-lg" id="q0-config" placeholder="hostname Routeur-SAIGNON&#10;interface Fa0/0&#10;  ip address …&#10;interface Se0/0/0&#10;  ip address …&#10;ip route …&#10;…"></textarea>
-  <label class="qlabel">Q0.2 — Résultat du ping PC-SAIGNON → 192.168.15.1 :</label>
+  <div class="exercice-titre">Exercice 0 — Le site de Saignon utilise-t-il le DNS ?</div>
+  <label class="qlabel">Q0.1 — Configurez le DNS de PC-Saig-1, puis vérifiez sa connectivité vers le serveur DNS. Notez les vérifications faites et les éventuelles corrections apportées (par exemple sur Router-Saig).</label>
+  <div class="indice"><b>Indice —</b> procédez du plus proche au plus lointain : ping de la passerelle 192.168.31.1, puis de l'interface série d'Apt 10.0.0.5, puis du serveur 192.168.15.3. Le premier ping qui échoue vous indique où chercher (<code>show ip route</code> sur le routeur concerné).</div>
+  <textarea class="rep rep-lg" id="q0-config" placeholder="DNS saisi sur PC-Saig-1 : …&#10;ping 192.168.31.1 : …&#10;ping 10.0.0.5 : …&#10;ping 192.168.15.3 : …&#10;Corrections éventuelles : …"></textarea>
+  <label class="qlabel">Q0.2 — Résultat du ping PC-Saig-1 → 192.168.15.3 :</label>
   <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px;">
     <label style="font-size:12px;"><input type="radio" name="q0-ping" value="succes" style="accent-color:var(--bleu)"> Succès</label>
     <label style="font-size:12px;"><input type="radio" name="q0-ping" value="echec" style="accent-color:var(--bleu)"> Échec</label>
@@ -179,7 +180,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <h2>1.1 Principe du CNAME</h2>
 <p>Un enregistrement <strong>CNAME</strong> (Canonical Name) crée un alias : il fait pointer un nom vers un autre nom (et non vers une IP directement). Cela permet d'avoir plusieurs noms pour un même équipement, sans dupliquer les enregistrements A.</p>
-<p>Exemple : <code>fichiers.provence-evasion.local</code> → <code>nas.provence-evasion.local</code> → <code>192.168.15.2</code>. Si l'IP du NAS change, on ne modifie que l'enregistrement A de <code>nas</code> — le CNAME suit automatiquement.</p>
+<p>Exemple : <code>fichiers.provence-evasion.local</code> → <code>nas.provence-evasion.local</code> → <code>192.168.15.4</code>. Si l'IP du NAS change, on ne modifie que l'enregistrement A de <code>nas</code> — le CNAME suit automatiquement.</p>
 
 <div class="attention">
   <strong>Règle importante :</strong> Un CNAME ne peut jamais pointer vers une adresse IP directement — uniquement vers un autre nom de domaine. Et on ne peut pas créer un CNAME pour la racine d'une zone (le sommet de zone doit avoir un enregistrement A ou NS, pas un CNAME).
@@ -200,7 +201,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="exercice">
   <div class="exercice-titre">Exercice 1 — Test des CNAME</div>
-  <label class="qlabel">Q1.1 — Depuis PC-SAIGNON, testez les résolutions suivantes et notez les résultats :</label>
+  <label class="qlabel">Q1.1 — Depuis PC-Saig-1, testez les résolutions suivantes et notez les résultats :</label>
   <table class="test-table">
     <tr><th>Commande nslookup</th><th>IP retournée</th><th>Chaîne de résolution observée</th></tr>
     <tr>
@@ -220,7 +221,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     </tr>
   </table>
 
-  <label class="qlabel">Q1.2 — Si l'adresse IP du NAS change de <code>192.168.15.2</code> à <code>192.168.15.10</code>, combien d'enregistrements DNS faut-il modifier ? Lesquels ? Quel est l'avantage du CNAME dans ce cas ?</label>
+  <label class="qlabel">Q1.2 — Si l'adresse IP du NAS change de <code>192.168.15.4</code> à <code>192.168.15.10</code>, combien d'enregistrements DNS faut-il modifier ? Lesquels ? Quel est l'avantage du CNAME dans ce cas ?</label>
   <textarea class="rep rep-sm" id="ex1-q2" placeholder="Nombre d'enregistrements à modifier : …&#10;Lesquels : …&#10;Avantage CNAME : …"></textarea>
 </div>
 
@@ -230,13 +231,13 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>2. Zone de résolution inverse — enregistrements PTR</h1>
 
 <h2>2.1 Rappel et construction du nom de zone inverse</h2>
-<p>La zone inverse permet de trouver le nom associé à une adresse IP (opération inverse du DNS classique). Pour le réseau <code>192.168.15.0/24</code>, la zone inverse se nomme <code>15.168.192.in-addr.arpa</code> — les trois premiers octets du réseau sont inversés et suivis de <code>.in-addr.arpa</code>.</p>
+<p>La zone inverse permet de trouver le nom associé à une adresse IP (opération inverse du DNS classique). Pour le réseau <code>192.168.15.0/28</code>, la zone inverse se nomme <code>15.168.192.in-addr.arpa</code> — les trois premiers octets du réseau sont inversés et suivis de <code>.in-addr.arpa</code>.</p>
 
 <div class="retenir">
   <div class="retenir-titre">Construction d'un enregistrement PTR</div>
-  <p>Pour créer l'enregistrement PTR de <code>nas.provence-evasion.local</code> (<code>192.168.15.2</code>) :</p>
+  <p>Pour créer l'enregistrement PTR de <code>nas.provence-evasion.local</code> (<code>192.168.15.4</code>) :</p>
   <ul>
-    <li><strong>Name :</strong> <code>2.15.168.192.in-addr.arpa</code> (l'IP complète inversée + <code>.in-addr.arpa</code>)</li>
+    <li><strong>Name :</strong> <code>4.15.168.192.in-addr.arpa</code> (l'IP complète inversée + <code>.in-addr.arpa</code>)</li>
     <li><strong>Type :</strong> PTR</li>
     <li><strong>Address :</strong> <code>nas.provence-evasion.local</code> (le FQDN cible)</li>
   </ul>
@@ -251,29 +252,30 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="exercice">
   <div class="exercice-titre">Exercice 2 — Calcul des enregistrements PTR à créer</div>
-  <label class="qlabel">Q2.1 — Complétez le tableau des enregistrements PTR à créer pour le réseau <code>192.168.15.0/24</code> :</label>
+  <label class="qlabel">Q2.1 — Complétez le tableau des enregistrements PTR à créer pour les serveurs d'Apt :</label>
+  <div class="indice"><b>Indice —</b> le NVR n'est pas dans le VLAN 15 : son adresse commence par 192.168.13. Dans quelle zone inverse son enregistrement PTR doit-il être créé ?</div>
   <table class="fill-table">
     <tr><th>IP de l'équipement</th><th>Name (format PTR)</th><th>Type</th><th>Address (FQDN cible)</th></tr>
-    <tr><td class="fixed">192.168.15.1</td><td><input type="text" id="ptr1-name" placeholder="x.15.168.192.in-addr.arpa"></td><td class="fixed">PTR</td><td><input type="text" id="ptr1-fqdn" placeholder="dns.provence-…"></td></tr>
-    <tr><td class="fixed">192.168.15.2</td><td><input type="text" id="ptr2-name" placeholder="x.15.168.192.in-addr.arpa"></td><td class="fixed">PTR</td><td><input type="text" id="ptr2-fqdn" placeholder="nas.provence-…"></td></tr>
-    <tr><td class="fixed">192.168.15.3</td><td><input type="text" id="ptr3-name" placeholder="x.15.168.192.in-addr.arpa"></td><td class="fixed">PTR</td><td><input type="text" id="ptr3-fqdn" placeholder="nvr.provence-…"></td></tr>
+    <tr><td class="fixed">192.168.15.3</td><td><input type="text" id="ptr1-name" placeholder="x.15.168.192.in-addr.arpa"></td><td class="fixed">PTR</td><td><input type="text" id="ptr1-fqdn" placeholder="dns.provence-…"></td></tr>
+    <tr><td class="fixed">192.168.15.4</td><td><input type="text" id="ptr2-name" placeholder="x.15.168.192.in-addr.arpa"></td><td class="fixed">PTR</td><td><input type="text" id="ptr2-fqdn" placeholder="nas.provence-…"></td></tr>
+    <tr><td class="fixed">192.168.13.3</td><td><input type="text" id="ptr3-name" placeholder="x.x.168.192.in-addr.arpa"></td><td class="fixed">PTR</td><td><input type="text" id="ptr3-fqdn" placeholder="nvr.provence-…"></td></tr>
   </table>
 
-  <label class="qlabel">Q2.2 — Saisissez ces enregistrements dans Packet Tracer, puis testez la résolution inverse depuis PC-APT. Pour une résolution inverse, on utilise <code>nslookup &lt;adresse-IP&gt;</code>. Notez les résultats :</label>
+  <label class="qlabel">Q2.2 — Saisissez ces enregistrements dans Packet Tracer, puis testez la résolution inverse depuis PC-Apt-1. Pour une résolution inverse, on utilise <code>nslookup &lt;adresse-IP&gt;</code>. Notez les résultats :</label>
   <table class="test-table">
     <tr><th>Commande</th><th>Résultat (nom retourné)</th><th>Succès / Échec</th></tr>
     <tr>
-      <td class="fixed"><code>nslookup 192.168.15.1</code></td>
+      <td class="fixed"><code>nslookup 192.168.15.3</code></td>
       <td><input type="text" id="ptr-t1-res" placeholder="dns.provence-…"></td>
       <td><select id="ptr-t1-ok"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
     </tr>
     <tr>
-      <td class="fixed"><code>nslookup 192.168.15.2</code></td>
+      <td class="fixed"><code>nslookup 192.168.15.4</code></td>
       <td><input type="text" id="ptr-t2-res" placeholder="nas.provence-…"></td>
       <td><select id="ptr-t2-ok"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
     </tr>
     <tr>
-      <td class="fixed"><code>nslookup 192.168.15.3</code></td>
+      <td class="fixed"><code>nslookup 192.168.13.3</code></td>
       <td><input type="text" id="ptr-t3-res" placeholder="nvr.provence-…"></td>
       <td><select id="ptr-t3-ok"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
     </tr>
@@ -292,9 +294,10 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <p>Dans un environnement réel, quand le DNS interne ne connaît pas un nom (ex : <code>www.meteo.fr</code>), il transfère la requête vers un résolveur public. Dans Packet Tracer, on va simuler ce comportement en ajoutant un deuxième serveur DNS qui jouera le rôle d'un serveur DNS externe.</p>
 
-<div class="pt-step"><span class="pt-num">①</span> Ajoutez un serveur <strong>Serveur-DNS-EXTERNE</strong> à l'adresse <code>8.8.8.1</code>, relié directement au Routeur-APT (interface Fa1/0 ou une interface libre) via un câble direct</div>
-<div class="pt-step"><span class="pt-num">②</span> Activez le service DNS sur ce serveur et créez un enregistrement A : <code>www.internet-simule.com → 8.8.8.10</code></div>
-<div class="pt-step"><span class="pt-num">③</span> Sur le Routeur-APT, ajoutez une route vers le réseau <code>8.8.8.0/24</code> : <code>ip route 8.8.8.0 255.255.255.0 [interface ou nexthop vers Srv-Ext]</code></div>
+<div class="pt-step"><span class="pt-num">①</span> Ajoutez un serveur <strong>Serveur-DNS-EXTERNE</strong> et reliez-le au port <strong>Gi0/1</strong> de Router-Apt (libre : le LAN passe par Gi0/0, les liaisons WAN par les ports série). Configurez-le : IP <code>8.8.8.1</code> / masque <code>255.255.255.0</code> / passerelle <code>8.8.8.254</code>.</div>
+<div class="pt-step"><span class="pt-num">②</span> Sur Router-Apt : <code>interface GigabitEthernet0/1</code>, <code>ip address 8.8.8.254 255.255.255.0</code>, <code>no shutdown</code>.</div>
+<div class="pt-step"><span class="pt-num">③</span> Activez le service DNS sur Serveur-DNS-EXTERNE et créez un enregistrement A : <code>www.internet-simule.com → 8.8.8.10</code>. Vérifiez avec <code>show ip route</code> sur Router-Apt que le réseau 8.8.8.0/24 apparaît.</div>
+<div class="indice"><b>Indice —</b> le réseau 8.8.8.0/24 est directement connecté à Router-Apt : il apparaît en « C » sans route statique. Les routeurs de site, eux, l'atteignent grâce à leur route par défaut vers Apt.</div>
 <div class="pt-step"><span class="pt-num">④</span> Sur le <strong>Serveur-DNS interne</strong>, configurez le forwarder : dans l'onglet DNS, cherchez le champ <strong>Default Server</strong> (ou DNS Server) et saisissez <code>8.8.8.1</code></div>
 
 <div class="attention">
@@ -303,14 +306,14 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="exercice">
   <div class="exercice-titre">Exercice 3 — Test du forwarder</div>
-  <label class="qlabel">Q3.1 — Depuis PC-ROUSSILLON, tapez <code>nslookup www.internet-simule.com</code>. Décrivez le résultat et le chemin emprunté par la requête DNS :</label>
-  <textarea class="rep rep-sm" id="ex3-q1" placeholder="Résultat nslookup : …&#10;Chemin emprunté : PC-ROUSSILLON → DNS-APT → … → DNS-EXTERNE → …"></textarea>
+  <label class="qlabel">Q3.1 — Depuis PC-Rous-1, tapez <code>nslookup www.internet-simule.com</code>. Décrivez le résultat et le chemin emprunté par la requête DNS :</label>
+  <textarea class="rep rep-sm" id="ex3-q1" placeholder="Résultat nslookup : …&#10;Chemin emprunté : PC-Rous-1 → DNS-APT → … → DNS-EXTERNE → …"></textarea>
 
   <label class="qlabel">Q3.2 — En production réelle, citez deux serveurs DNS publics que l'on pourrait utiliser comme forwarder. Quel est l'avantage de configurer un forwarder plutôt de laisser le serveur DNS interne sans résolution externe ?</label>
   <textarea class="rep rep-sm" id="ex3-q2" placeholder="Serveur 1 : …  (société : …)&#10;Serveur 2 : …  (société : …)&#10;Avantage du forwarder : …"></textarea>
 
-  <label class="qlabel">Q3.3 — Dessinez (ou décrivez en texte) le chemin complet d'une requête DNS pour <code>www.internet-simule.com</code> émise depuis PC-SAIGNON, en passant par tous les routeurs et serveurs DNS :</label>
-  <textarea class="rep rep-md" id="ex3-q3" placeholder="PC-SAIGNON (192.168.31.10) → Routeur-SAIGNON → … → Serveur-DNS-APT (192.168.15.1) → … → Serveur-DNS-EXTERNE (8.8.8.1) → réponse retour…"></textarea>
+  <label class="qlabel">Q3.3 — Dessinez (ou décrivez en texte) le chemin complet d'une requête DNS pour <code>www.internet-simule.com</code> émise depuis PC-Saig-1, en passant par tous les routeurs et serveurs DNS :</label>
+  <textarea class="rep rep-md" id="ex3-q3" placeholder="PC-Saig-1 (192.168.31.10) → Router-Saig → … → Serveur-DNS-APT (192.168.15.3) → … → Serveur-DNS-EXTERNE (8.8.8.1) → réponse retour…"></textarea>
 </div>
 
 <hr class="sep">
@@ -320,7 +323,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="panne-box">
   <div class="panne-titre">Situation de panne — Appel de Laurent Ferracci</div>
-  <p>Le lundi matin, Laurent Ferracci appelle Axentis : <em>"Depuis ce matin, personne ne peut accéder au NAS depuis Roussillon. Quand on tape <code>\\fichiers.provence-evasion.local</code> dans l'explorateur Windows, on obtient 'Impossible de trouver le chemin réseau'. Par contre, en tapant <code>\\192.168.15.2</code>, ça fonctionne. Le problème vient d'hier soir : un technicien a 'fait quelque chose' sur le réseau."</em>
+  <p>Le lundi matin, Laurent Ferracci appelle Axentis : <em>"Depuis ce matin, personne ne peut accéder au NAS depuis Roussillon. Quand on tape <code>\\fichiers.provence-evasion.local</code> dans l'explorateur Windows, on obtient 'Impossible de trouver le chemin réseau'. Par contre, en tapant <code>\\192.168.15.4</code>, ça fonctionne. Le problème vient d'hier soir : un technicien a 'fait quelque chose' sur le réseau."</em>
   <br><br>
   Votre mission : diagnostiquer la panne et la corriger dans Packet Tracer.</p>
 </div>
@@ -330,7 +333,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="consigne">
   <strong>Consigne :</strong> Pour simuler la panne, effectuez l'une des modifications suivantes sur votre topologie (au choix, ou votre enseignant vous indique laquelle) :
   <ul style="margin-top:6px;">
-    <li><strong>Scénario A :</strong> Modifiez l'IP du serveur DNS configurée sur PC-ROUSSILLON (par ex. mettez <code>192.168.15.99</code> au lieu de <code>192.168.15.1</code>)</li>
+    <li><strong>Scénario A :</strong> Modifiez l'IP du serveur DNS configurée sur PC-Rous-1 (par ex. mettez <code>192.168.15.99</code> au lieu de <code>192.168.15.3</code>)</li>
     <li><strong>Scénario B :</strong> Supprimez l'enregistrement CNAME <code>fichiers.provence-evasion.local</code> du service DNS</li>
     <li><strong>Scénario C :</strong> Désactivez le service DNS sur le serveur (DNS Service → OFF)</li>
   </ul>
@@ -345,11 +348,11 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     <label style="font-size:12px;"><input type="radio" name="q4-scenario" value="C" style="accent-color:var(--bleu)"> Scénario C (service DNS désactivé)</label>
   </div>
 
-  <label class="qlabel">Q4.2 — Vérifiez les symptômes depuis PC-ROUSSILLON. Notez les résultats :</label>
+  <label class="qlabel">Q4.2 — Vérifiez les symptômes depuis PC-Rous-1. Notez les résultats :</label>
   <table class="diag-table">
     <tr><th>Test effectué</th><th>Résultat observé</th><th>Interprétation</th></tr>
     <tr>
-      <td class="fixed"><code>ping 192.168.15.2</code></td>
+      <td class="fixed"><code>ping 192.168.15.4</code></td>
       <td><input type="text" id="diag-t1-res" placeholder="Succès / Échec"></td>
       <td><input type="text" id="diag-t1-int" placeholder="Ce que ça prouve…"></td>
     </tr>
@@ -395,10 +398,10 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <label class="qlabel">Q4.3 — Appliquez la méthode ci-dessus. À quelle étape avez-vous identifié la cause de la panne ? Décrivez précisément ce que vous avez trouvé.</label>
   <textarea class="rep rep-sm" id="ex4-q3" placeholder="Étape où la panne est identifiée : …&#10;Ce qui a été trouvé : …"></textarea>
 
-  <label class="qlabel">Q4.4 — Quelle correction avez-vous appliquée pour résoudre la panne ? Vérifiez que la résolution fonctionne à nouveau depuis PC-ROUSSILLON.</label>
+  <label class="qlabel">Q4.4 — Quelle correction avez-vous appliquée pour résoudre la panne ? Vérifiez que la résolution fonctionne à nouveau depuis PC-Rous-1.</label>
   <textarea class="rep rep-sm" id="ex4-q4" placeholder="Correction appliquée : …&#10;Vérification : nslookup fichiers.provence-evasion.local → résultat …"></textarea>
 
-  <label class="qlabel">Q4.5 — Cas supplémentaire : un PC-SAIGNON tape <code>nslookup nas.provence-evasion.local</code> et obtient <em>"DNS request timed out"</em> alors que PC-APT résout correctement. Quelle est la cause la plus probable ? Quelle commande de vérification appliquez-vous en premier ?</label>
+  <label class="qlabel">Q4.5 — Cas supplémentaire : un PC-Saig-1 tape <code>nslookup nas.provence-evasion.local</code> et obtient <em>"DNS request timed out"</em> alors que PC-Apt-1 résout correctement. Quelle est la cause la plus probable ? Quelle commande de vérification appliquez-vous en premier ?</label>
   <textarea class="rep rep-sm" id="ex4-q5" placeholder="Cause probable : …&#10;Première commande de vérification : …"></textarea>
 </div>
 
@@ -417,49 +420,49 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     <tr><th>Test</th><th>Depuis</th><th>Résultat attendu</th><th>Résultat obtenu</th><th>Conformité</th></tr>
     <tr>
       <td class="fixed"><code>nslookup dns.prov-ev.local</code></td>
-      <td class="fixed">PC-APT</td>
-      <td class="fixed">192.168.15.1</td>
+      <td class="fixed">PC-Apt-1</td>
+      <td class="fixed">192.168.15.3</td>
       <td><input type="text" id="rec-t1" placeholder="…"></td>
       <td><select id="rec-t1-ok"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     </tr>
     <tr>
       <td class="fixed"><code>nslookup nas.prov-ev.local</code></td>
-      <td class="fixed">PC-ROUSSILLON</td>
-      <td class="fixed">192.168.15.2</td>
+      <td class="fixed">PC-Rous-1</td>
+      <td class="fixed">192.168.15.4</td>
       <td><input type="text" id="rec-t2" placeholder="…"></td>
       <td><select id="rec-t2-ok"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     </tr>
     <tr>
       <td class="fixed"><code>nslookup fichiers.prov-ev.local</code></td>
-      <td class="fixed">PC-SAIGNON</td>
-      <td class="fixed">192.168.15.2 (via CNAME)</td>
+      <td class="fixed">PC-Saig-1</td>
+      <td class="fixed">192.168.15.4 (via CNAME)</td>
       <td><input type="text" id="rec-t3" placeholder="…"></td>
       <td><select id="rec-t3-ok"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     </tr>
     <tr>
       <td class="fixed"><code>nslookup video.prov-ev.local</code></td>
-      <td class="fixed">PC-ROUSSILLON</td>
-      <td class="fixed">192.168.15.3 (via CNAME)</td>
+      <td class="fixed">PC-Rous-1</td>
+      <td class="fixed">192.168.13.3 (via CNAME)</td>
       <td><input type="text" id="rec-t4" placeholder="…"></td>
       <td><select id="rec-t4-ok"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     </tr>
     <tr>
-      <td class="fixed"><code>nslookup 192.168.15.2</code> (inverse)</td>
-      <td class="fixed">PC-APT</td>
+      <td class="fixed"><code>nslookup 192.168.15.4</code> (inverse)</td>
+      <td class="fixed">PC-Apt-1</td>
       <td class="fixed">nas.provence-evasion.local</td>
       <td><input type="text" id="rec-t5" placeholder="…"></td>
       <td><select id="rec-t5-ok"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     </tr>
     <tr>
-      <td class="fixed"><code>nslookup 192.168.15.3</code> (inverse)</td>
-      <td class="fixed">PC-SAIGNON</td>
+      <td class="fixed"><code>nslookup 192.168.13.3</code> (inverse)</td>
+      <td class="fixed">PC-Saig-1</td>
       <td class="fixed">nvr.provence-evasion.local</td>
       <td><input type="text" id="rec-t6" placeholder="…"></td>
       <td><select id="rec-t6-ok"><option value="">—</option><option>Conforme</option><option>Non conforme</option></select></td>
     </tr>
     <tr>
       <td class="fixed"><code>nslookup www.internet-simule.com</code></td>
-      <td class="fixed">PC-APT</td>
+      <td class="fixed">PC-Apt-1</td>
       <td class="fixed">8.8.8.10 (via forwarder)</td>
       <td><input type="text" id="rec-t7" placeholder="…"></td>
       <td><select id="rec-t7-ok"><option value="">—</option><option>Conforme</option><option>Non conforme</option><option>Limitation PT</option></select></td>
@@ -476,12 +479,26 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <hr class="sep">
 
 <!-- ══ SYNTHÈSE ══ -->
+<h1>6. Dossier de déploiement — Section 8 : configuration DNS</h1>
+<div class="exercice">
+  <div class="exercice-titre">Section 8 du dossier de déploiement</div>
+  <label class="qlabel">8.1 — Serveur DNS interne : nom, adresse, VLAN, nom de domaine de la zone :</label>
+  <textarea class="rep rep-sm" id="dos8-serveur" placeholder="Serveur : … / Adresse : … / VLAN : … / Domaine : provence-evasion.local"></textarea>
+  <label class="qlabel">8.2 — Tableau des enregistrements créés (type, nom, valeur) : A, CNAME et PTR :</label>
+  <div class="indice"><b>Indice —</b> regroupez vos enregistrements des deux ateliers par type. Pour chaque PTR, vérifiez que le nom inversé correspond bien à l'adresse de l'enregistrement A correspondant.</div>
+  <textarea class="rep rep-lg" id="dos8-enreg" placeholder="Type | Nom | Valeur&#10;A | … | …&#10;CNAME | … | …&#10;PTR | … | …&#10;…"></textarea>
+  <label class="qlabel">8.3 — Configuration des clients et résolution externe (DNS distribué par DHCP, rôle du forwarder) :</label>
+  <textarea class="rep rep-md" id="dos8-clients" placeholder="Les postes reçoivent le DNS … via … ; les noms externes sont résolus par …"></textarea>
+</div>
+
+<hr class="sep">
+
 <div class="section-synth-titre">Synthèse de l'Atelier 2</div>
 
 <div class="conclusion">
   <p>Un enregistrement <input class="inline-field" id="synth-1" placeholder="..."> crée un alias DNS qui pointe vers un autre <input class="inline-field" id="synth-2" placeholder="..."> et non vers une adresse IP. Son avantage principal est que si l'IP cible change, seul l'enregistrement <input class="inline-field" id="synth-3" placeholder="..."> est à modifier.</p>
 
-  <p>La zone de résolution <input class="inline-field" id="synth-4" placeholder="..."> répond à la question "quel est le nom de cette adresse IP ?". Elle utilise des enregistrements de type <input class="inline-field" id="synth-5" placeholder="...">. Pour le réseau <code>192.168.15.0/24</code>, cette zone se nomme <input class="inline-field" id="synth-6" style="width:200px" placeholder="…in-addr.arpa">.</p>
+  <p>La zone de résolution <input class="inline-field" id="synth-4" placeholder="..."> répond à la question "quel est le nom de cette adresse IP ?". Elle utilise des enregistrements de type <input class="inline-field" id="synth-5" placeholder="...">. Pour le réseau <code>192.168.15.0/28</code>, cette zone se nomme <input class="inline-field" id="synth-6" style="width:200px" placeholder="…in-addr.arpa">.</p>
 
   <p>Le <input class="inline-field" id="synth-7" placeholder="..."> est un serveur DNS externe vers lequel le DNS interne transfère les requêtes qu'il ne peut pas résoudre lui-même. Dans notre simulation, nous avons utilisé l'adresse <input class="inline-field" id="synth-8" placeholder="..."> pour simuler un DNS "Internet".</p>
 
@@ -634,6 +651,7 @@ function genererJSON(){
       s7:  v('synth-7'),  s8:  v('synth-8'),  s9:  v('synth-9'),
       s10: v('synth-10'), s11: v('synth-11')
     },
+    dossier_section8: { serveur: v('dos8-serveur'), enregistrements: v('dos8-enreg'), clients: v('dos8-clients') },
     auto_evaluation: ae
   };
 

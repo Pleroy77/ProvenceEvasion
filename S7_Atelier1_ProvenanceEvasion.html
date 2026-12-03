@@ -100,6 +100,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 .badge-etape{display:inline-block;background:var(--bleu);color:#fff;border-radius:12px;padding:2px 12px;font-size:11px;font-family:'Roboto',sans-serif;font-weight:700;margin-bottom:6px;}
 /* Bloc analyse */
 .analyse-block{background:#fff8f4;border:1px solid #f0c080;border-radius:6px;padding:10px 14px;margin:6px 0 10px;font-size:12px;line-height:1.7;}
+.indice{display:block;font-size:11.5px;line-height:1.55;color:#1E3A5F;background:#f6fbed;border-left:3px solid #8BC34A;padding:5px 10px;margin:3px 0 8px;border-radius:0 4px 4px 0;}.indice b{color:#4a7a1a;}
 </style>
 </head>
 <body>
@@ -149,50 +150,40 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>Contexte de l'atelier</h1>
 
 <div class="mise-en-situation">
-  <strong>Mission Axentis :</strong> Les quatre sites de Provence Évasion sont désormais interconnectés (S5-S6). Laurent Ferracci exige que les techniciens et les serveurs soient joignables par leur nom plutôt que par leur adresse IP. Axentis Informatique vous confie la mise en place du serveur DNS interne, hébergé au siège d'Apt. Dans cet atelier 1, vous allez construire la topologie dans Packet Tracer, configurer le serveur DNS, créer les enregistrements de zone directe, et valider les résolutions depuis deux postes clients (Apt et Roussillon).
+  <strong>Mission Axentis :</strong> Les quatre sites de Provence Évasion sont désormais interconnectés (S5-S6). Laurent Ferracci exige que les techniciens et les serveurs soient joignables par leur nom plutôt que par leur adresse IP. Axentis Informatique vous confie la mise en place du serveur DNS interne, hébergé au siège d'Apt. Dans cet atelier 1, vous allez ajouter le serveur DNS à votre maquette des 4 sites, le configurer, créer les enregistrements de zone directe, et valider les résolutions depuis deux postes clients (Apt et Roussillon).
 </div>
 
-<h1>1. Topologie Packet Tracer à construire</h1>
+<h1>1. Point de départ — votre maquette des 4 sites</h1>
 
-<h2>1.1 Schéma de la topologie</h2>
+<div class="consigne">
+  <strong>Fichier :</strong> ouvrez votre fichier <strong>PE_S6A2_[Nom]_[Prenom].pkt</strong> (fin de S6 : 4 sites interconnectés et testés) et enregistrez-le immédiatement sous <strong>PE_S7A1_[Nom]_[Prenom].pkt</strong>. Vous n'ajoutez qu'un équipement : le serveur DNS du siège.
+</div>
+
+<h2>1.1 Ce qui change dans la topologie</h2>
 
 <div class="schema-box">
-<div class="sch-titre">Topologie S7 — Atelier 1</div>
-                    [NUAGE WAN]
-                    Connexion série simulée
-                         │
-         ┌───────────────┴───────────────┐
-         │                               │
-    [Routeur-APT]                  [Routeur-ROUSSILLON]
-    192.168.11.254/24              192.168.21.254/24
-    WAN: 10.0.12.1/30              WAN: 10.0.12.2/30
-         │                               │
-    [Switch-APT]                   [Switch-ROUSSILLON]
-         │                               │
-    ┌────┴─────┐                    [PC-ROUSSILLON]
-    │          │                    VLAN 21 · Personnel
-[Serveur-DNS]  [PC-APT]            192.168.21.10
-VLAN 15 · Srv  VLAN 11 · Personnel DNS : 192.168.15.1
-192.168.15.1   192.168.11.10
-DNS : 127.0.0.1 DNS : 192.168.15.1
+<div class="sch-titre">Ajout au siège d'Apt</div>
+    [Router-Apt] ── Se0/0/0 ── [Router-Rous] ── [SW-Rous] ── [PC-Rous-1]
+         │ Gi0/0 (trunk, sous-interfaces .11 .13 .14 .15)        VLAN 21 · 192.168.21.10
+         │
+    [SW-Apt] Gi0/1
+     │ Fa0/1                 │ Fa0/23  ← NOUVEAU
+ [PC-Apt-1]              [Serveur-DNS]
+ VLAN 11 · 192.168.11.10  VLAN 15 · 192.168.15.3
 </div>
 
-<div class="attention">
-  <strong>Remarque sur la topologie simplifiée :</strong> Pour cet atelier, on n'utilise que 2 des 4 sites. Le routage inter-sites entre Apt et Roussillon a déjà été étudié en S5-S6. Ce qui est nouveau ici, c'est uniquement la couche DNS. Le VLAN 15 (Serveurs d'Apt) est traité comme un réseau distinct du VLAN 11 (Personnel d'Apt) — le routeur d'Apt fait le routage inter-VLAN.
-</div>
-
-<h2>1.2 Plan d'adressage de la topologie</h2>
+<h2>1.2 Plan d'adressage utilisé dans cet atelier</h2>
 
 <table class="data-table">
   <tr><th>Équipement</th><th>Interface</th><th>Adresse IP</th><th>Masque</th><th>Passerelle</th><th>DNS</th></tr>
-  <tr><td class="left"><strong>Routeur-APT</strong></td><td class="center">Fa0/0.11</td><td class="center">192.168.11.254</td><td class="center">/24</td><td class="center">—</td><td class="center">—</td></tr>
-  <tr><td class="left"><strong>Routeur-APT</strong></td><td class="center">Fa0/0.15</td><td class="center">192.168.15.254</td><td class="center">/24</td><td class="center">—</td><td class="center">—</td></tr>
-  <tr><td class="left"><strong>Routeur-APT</strong></td><td class="center">Se0/0/0</td><td class="center">10.0.12.1</td><td class="center">/30</td><td class="center">—</td><td class="center">—</td></tr>
-  <tr><td class="left"><strong>Routeur-ROUSSILLON</strong></td><td class="center">Fa0/0</td><td class="center">192.168.21.254</td><td class="center">/24</td><td class="center">—</td><td class="center">—</td></tr>
-  <tr><td class="left"><strong>Routeur-ROUSSILLON</strong></td><td class="center">Se0/0/0</td><td class="center">10.0.12.2</td><td class="center">/30</td><td class="center">—</td><td class="center">—</td></tr>
-  <tr><td class="left"><strong>Serveur-DNS</strong></td><td class="center">Fa0</td><td class="center">192.168.15.1</td><td class="center">/24</td><td class="center">192.168.15.254</td><td class="center">127.0.0.1</td></tr>
-  <tr><td class="left"><strong>PC-APT</strong></td><td class="center">Fa0</td><td class="center">192.168.11.10</td><td class="center">/24</td><td class="center">192.168.11.254</td><td class="center">192.168.15.1</td></tr>
-  <tr><td class="left"><strong>PC-ROUSSILLON</strong></td><td class="center">Fa0</td><td class="center">192.168.21.10</td><td class="center">/24</td><td class="center">192.168.21.254</td><td class="center">192.168.15.1</td></tr>
+  <tr><td class="left"><strong>Router-Apt</strong></td><td class="center">Gi0/0.11</td><td class="center">192.168.11.1</td><td class="center">/26</td><td class="center">—</td><td class="center">—</td></tr>
+  <tr><td class="left"><strong>Router-Apt</strong></td><td class="center">Gi0/0.15</td><td class="center">192.168.15.1</td><td class="center">/28</td><td class="center">—</td><td class="center">—</td></tr>
+  <tr><td class="left"><strong>Router-Apt</strong></td><td class="center">Se0/0/0</td><td class="center">10.0.0.1</td><td class="center">/30</td><td class="center">—</td><td class="center">—</td></tr>
+  <tr><td class="left"><strong>Router-Rous</strong></td><td class="center">Gi0/0.21</td><td class="center">192.168.21.1</td><td class="center">/26</td><td class="center">—</td><td class="center">—</td></tr>
+  <tr><td class="left"><strong>Router-Rous</strong></td><td class="center">Se0/0/0</td><td class="center">10.0.0.2</td><td class="center">/30</td><td class="center">—</td><td class="center">—</td></tr>
+  <tr><td class="left"><strong>Serveur-DNS</strong></td><td class="center">Fa0</td><td class="center">192.168.15.3</td><td class="center">/28</td><td class="center">192.168.15.1</td><td class="center">127.0.0.1</td></tr>
+  <tr><td class="left"><strong>PC-Apt-1</strong></td><td class="center">Fa0</td><td class="center">192.168.11.10</td><td class="center">/26</td><td class="center">192.168.11.1</td><td class="center">192.168.15.3</td></tr>
+  <tr><td class="left"><strong>PC-Rous-1</strong></td><td class="center">Fa0</td><td class="center">192.168.21.10</td><td class="center">/26</td><td class="center">192.168.21.1</td><td class="center">192.168.15.3</td></tr>
 </table>
 
 <div class="exercice">
@@ -200,95 +191,35 @@ DNS : 127.0.0.1 DNS : 192.168.15.1
   <label class="qlabel">Q0.1 — Pourquoi le serveur DNS est-il placé dans le VLAN 15 (Serveurs) et non dans le VLAN 11 (Personnel d'Apt) ?</label>
   <textarea class="rep rep-sm" id="q0-1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q0.2 — Le serveur DNS a <code>127.0.0.1</code> configuré comme serveur DNS. À quoi correspond cette adresse ? Pourquoi est-ce logique pour un serveur DNS ?</label>
+  <div class="indice"><b>Indice —</b> 127.0.0.1 est l'adresse de « boucle locale » : une machine s'y adresse à elle-même.</div>
   <textarea class="rep rep-sm" id="q0-2" placeholder="Votre réponse…"></textarea>
-  <label class="qlabel">Q0.3 — Pour que PC-ROUSSILLON puisse interroger le serveur DNS à <code>192.168.15.1</code>, quelle condition indispensable doit être remplie sur les routeurs ?</label>
+  <label class="qlabel">Q0.3 — Pour que PC-Rous-1 puisse interroger le serveur DNS à <code>192.168.15.3</code>, quelle condition indispensable doit être remplie sur Router-Rous et sur Router-Apt ?</label>
+  <div class="indice"><b>Indice —</b> le paquet DNS part du VLAN 21, traverse la liaison série puis entre dans le VLAN 15. Chaque routeur sur le chemin doit savoir où envoyer le paquet… et la réponse doit pouvoir revenir.</div>
   <textarea class="rep rep-sm" id="q0-3" placeholder="Votre réponse…"></textarea>
 </div>
 
 <hr class="sep">
 
+<h1>2. Ajout du serveur DNS dans Packet Tracer</h1>
+
+<div class="pt-step"><span class="pt-num">①</span> Placez un <strong>Server-PT</strong> près de SW-Apt et nommez-le <strong>Serveur-DNS</strong>. Reliez son port Fa0 au port <strong>Fa0/23</strong> de SW-Apt (câble droit).</div>
+<div class="pt-step"><span class="pt-num">②</span> Sur SW-Apt, créez le VLAN 15 et affectez-lui le port Fa0/23 :</div>
+<div class="cli">SW-Apt(config)# vlan 15
+SW-Apt(config-vlan)# name Serveurs-Apt
+SW-Apt(config-vlan)# exit
+SW-Apt(config)# interface FastEthernet0/23
+SW-Apt(config-if)# switchport mode access
+SW-Apt(config-if)# switchport access vlan 15
+SW-Apt(config-if)# end
+SW-Apt# show vlan brief</div>
+<div class="indice"><b>Indice —</b> si le VLAN 15 n'existe pas sur le switch, le trunk vers Router-Apt ne le transporte pas, même si la sous-interface Gi0/0.15 du routeur est configurée depuis S5. Vérifiez aussi avec <code>show interfaces trunk</code> que le VLAN 15 apparaît dans les VLAN actifs du trunk.</div>
+<div class="pt-step"><span class="pt-num">③</span> Sur Router-Apt, vérifiez avec <code>show ip interface brief</code> que Gi0/0.15 est up/up avec l'adresse 192.168.15.1.</div>
+<div class="pt-step"><span class="pt-num">④</span> <strong>Serveur-DNS</strong> → Desktop → IP Configuration : IP <code>192.168.15.3</code> / Masque <code>255.255.255.240</code> / GW <code>192.168.15.1</code> / DNS <code>127.0.0.1</code></div>
+<div class="pt-step"><span class="pt-num">⑤</span> <strong>PC-Apt-1</strong> et <strong>PC-Rous-1</strong> → Desktop → IP Configuration : gardez leur adresse, leur masque et leur passerelle, et renseignez le champ DNS Server : <code>192.168.15.3</code></div>
+
+<hr class="sep">
+
 <!-- ══ PARTIE 2 ══ -->
-<h1>2. Construction de la topologie dans Packet Tracer</h1>
-
-<h2>2.1 Placer les équipements</h2>
-
-<div class="consigne">
-  <strong>Consigne :</strong> Ouvrez un nouveau fichier Packet Tracer. Placez les équipements suivants dans l'espace de travail et reliez-les selon le schéma ci-dessus. Pour la liaison WAN, utilisez des câbles séries (DCE côté Routeur-APT).
-</div>
-
-<div class="pt-step"><span class="pt-num">①</span> Ajouter <strong>2 routeurs</strong> (modèle 1941 ou 2811) : Routeur-APT, Routeur-ROUSSILLON</div>
-<div class="pt-step"><span class="pt-num">②</span> Ajouter <strong>1 switch</strong> (2960) côté Apt uniquement (Switch-APT)</div>
-<div class="pt-step"><span class="pt-num">③</span> Ajouter <strong>1 serveur</strong> (Server-PT) : Serveur-DNS</div>
-<div class="pt-step"><span class="pt-num">④</span> Ajouter <strong>2 PC</strong> (PC-PT) : PC-APT, PC-ROUSSILLON</div>
-<div class="pt-step"><span class="pt-num">⑤</span> Câbler : PC-APT → Switch-APT (Fa0/1), Serveur-DNS → Switch-APT (Fa0/2), Switch-APT → Routeur-APT Fa0/0 (Fa0/24), Routeur-APT Se0/0/0 → Routeur-ROUSSILLON Se0/0/0 (câble série), Routeur-ROUSSILLON Fa0/0 → PC-ROUSSILLON Fa0</div>
-<div class="pt-step"><span class="pt-num">⑥</span> Sur Routeur-APT, activer l'horloge série : <code>clock rate 64000</code> sur l'interface Se0/0/0 (côté DCE)</div>
-
-<h2>2.2 Configuration IP du Routeur-APT</h2>
-
-<p>Le Routeur-APT gère deux sous-réseaux côté LAN (VLAN 11 et VLAN 15). Dans Packet Tracer on peut utiliser directement deux interfaces Fa distinctes ou une interface avec sous-interfaces. Ici, pour simplifier, on utilise <strong>deux interfaces Fa distinctes</strong> si le routeur en dispose, sinon deux sous-interfaces sur Fa0/0.</p>
-
-<div class="cli">
-<span class="cm-titre">Configuration Routeur-APT</span>
-
-Router> <span class="cm-val">enable</span>
-Router# <span class="cm-val">configure terminal</span>
-Router(config)# <span class="cm-val">hostname Routeur-APT</span>
-
-<span class="cm-com">── Interface LAN vers VLAN 11 (Personnel Apt) ──</span>
-Routeur-APT(config)# <span class="cm-val">interface FastEthernet0/0</span>
-Routeur-APT(config-if)# <span class="cm-val">ip address 192.168.11.254 255.255.255.0</span>
-Routeur-APT(config-if)# <span class="cm-val">no shutdown</span>
-Routeur-APT(config-if)# <span class="cm-val">exit</span>
-
-<span class="cm-com">── Interface LAN vers VLAN 15 (Serveurs Apt) ──</span>
-Routeur-APT(config)# <span class="cm-val">interface FastEthernet0/1</span>
-Routeur-APT(config-if)# <span class="cm-val">ip address 192.168.15.254 255.255.255.0</span>
-Routeur-APT(config-if)# <span class="cm-val">no shutdown</span>
-Routeur-APT(config-if)# <span class="cm-val">exit</span>
-
-<span class="cm-com">── Interface WAN vers Roussillon ──</span>
-Routeur-APT(config)# <span class="cm-val">interface Serial0/0/0</span>
-Routeur-APT(config-if)# <span class="cm-val">ip address 10.0.12.1 255.255.255.252</span>
-Routeur-APT(config-if)# <span class="cm-val">clock rate 64000</span>        <span class="cm-com">← DCE uniquement</span>
-Routeur-APT(config-if)# <span class="cm-val">no shutdown</span>
-Routeur-APT(config-if)# <span class="cm-val">exit</span>
-
-<span class="cm-com">── Routes statiques ──</span>
-Routeur-APT(config)# <span class="cm-val">ip route 192.168.21.0 255.255.255.0 10.0.12.2</span>
-Routeur-APT(config)# <span class="cm-val">end</span>
-Routeur-APT# <span class="cm-val">write memory</span>
-</div>
-
-<h2>2.3 Configuration IP du Routeur-ROUSSILLON</h2>
-
-<div class="cli">
-<span class="cm-titre">Configuration Routeur-ROUSSILLON</span>
-
-Router(config)# <span class="cm-val">hostname Routeur-ROUSSILLON</span>
-
-Routeur-ROUSSILLON(config)# <span class="cm-val">interface FastEthernet0/0</span>
-Routeur-ROUSSILLON(config-if)# <span class="cm-val">ip address 192.168.21.254 255.255.255.0</span>
-Routeur-ROUSSILLON(config-if)# <span class="cm-val">no shutdown</span>
-Routeur-ROUSSILLON(config-if)# <span class="cm-val">exit</span>
-
-Routeur-ROUSSILLON(config)# <span class="cm-val">interface Serial0/0/0</span>
-Routeur-ROUSSILLON(config-if)# <span class="cm-val">ip address 10.0.12.2 255.255.255.252</span>
-Routeur-ROUSSILLON(config-if)# <span class="cm-val">no shutdown</span>
-Routeur-ROUSSILLON(config-if)# <span class="cm-val">exit</span>
-
-<span class="cm-com">── Route statique : pour joindre Apt (VLAN 11) et les serveurs (VLAN 15) ──</span>
-Routeur-ROUSSILLON(config)# <span class="cm-val">ip route 192.168.11.0 255.255.255.0 10.0.12.1</span>
-Routeur-ROUSSILLON(config)# <span class="cm-val">ip route 192.168.15.0 255.255.255.0 10.0.12.1</span>
-Routeur-ROUSSILLON(config)# <span class="cm-val">end</span>
-Routeur-ROUSSILLON# <span class="cm-val">write memory</span>
-</div>
-
-<h2>2.4 Configuration IP des postes clients</h2>
-
-<div class="pt-step"><span class="pt-num">①</span> <strong>PC-APT</strong> → Desktop → IP Configuration : IP <code>192.168.11.10</code> / Masque <code>255.255.255.0</code> / GW <code>192.168.11.254</code> / DNS <code>192.168.15.1</code></div>
-<div class="pt-step"><span class="pt-num">②</span> <strong>PC-ROUSSILLON</strong> → Desktop → IP Configuration : IP <code>192.168.21.10</code> / Masque <code>255.255.255.0</code> / GW <code>192.168.21.254</code> / DNS <code>192.168.15.1</code></div>
-<div class="pt-step"><span class="pt-num">③</span> <strong>Serveur-DNS</strong> → Desktop → IP Configuration : IP <code>192.168.15.1</code> / Masque <code>255.255.255.0</code> / GW <code>192.168.15.254</code> / DNS <code>127.0.0.1</code></div>
-
 <div class="exercice">
   <div class="exercice-titre">Exercice 1 — Vérification de la connectivité de base (avant DNS)</div>
   <p style="font-size:12px;margin-bottom:10px;">Avant de configurer le DNS, vérifiez que le routage fonctionne correctement. Notez les résultats des pings suivants depuis la console de chaque PC.</p>
@@ -296,32 +227,33 @@ Routeur-ROUSSILLON# <span class="cm-val">write memory</span>
   <table class="test-table">
     <tr><th>Depuis</th><th>Vers (IP)</th><th>Résultat (succès / échec)</th><th>Explication</th></tr>
     <tr>
-      <td class="fixed">PC-APT</td>
-      <td class="fixed">192.168.11.254 (GW)</td>
+      <td class="fixed">PC-Apt-1</td>
+      <td class="fixed">192.168.11.1 (GW)</td>
       <td><select id="t1-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="t1-exp" placeholder="Pourquoi ?"></td>
     </tr>
     <tr>
-      <td class="fixed">PC-APT</td>
-      <td class="fixed">192.168.15.1 (DNS)</td>
+      <td class="fixed">PC-Apt-1</td>
+      <td class="fixed">192.168.15.3 (DNS)</td>
       <td><select id="t2-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="t2-exp" placeholder="Pourquoi ?"></td>
     </tr>
     <tr>
-      <td class="fixed">PC-APT</td>
-      <td class="fixed">192.168.21.10 (PC-ROUSSILLON)</td>
+      <td class="fixed">PC-Apt-1</td>
+      <td class="fixed">192.168.21.10 (PC-Rous-1)</td>
       <td><select id="t3-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="t3-exp" placeholder="Pourquoi ?"></td>
     </tr>
     <tr>
-      <td class="fixed">PC-ROUSSILLON</td>
-      <td class="fixed">192.168.15.1 (DNS)</td>
+      <td class="fixed">PC-Rous-1</td>
+      <td class="fixed">192.168.15.3 (DNS)</td>
       <td><select id="t4-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="t4-exp" placeholder="Pourquoi ?"></td>
     </tr>
   </table>
 
-  <label class="qlabel">Q1.1 — Si le ping PC-ROUSSILLON → 192.168.15.1 échoue, quelle commande tapez-vous sur le routeur Roussillon pour diagnostiquer le problème ? Que cherchez-vous dans la sortie ?</label>
+  <label class="qlabel">Q1.1 — Si le ping PC-Rous-1 → 192.168.15.3 échoue, quelle commande tapez-vous sur le routeur Roussillon pour diagnostiquer le problème ? Que cherchez-vous dans la sortie ?</label>
+  <div class="indice"><b>Indice —</b> la commande <code>show ip route</code> montre si Router-Rous sait où envoyer un paquet vers 192.168.15.0. Cherchez une route vers ce réseau… ou une route S* qui le couvre.</div>
   <textarea class="rep rep-sm" id="ex1-q1" placeholder="Commande : …&#10;Ce que vous cherchez : …"></textarea>
 </div>
 
@@ -346,11 +278,11 @@ Routeur-ROUSSILLON# <span class="cm-val">write memory</span>
 
 <table class="data-table">
   <tr><th>#</th><th>Type</th><th>Nom (Name)</th><th>Adresse / Cible</th><th>Description</th></tr>
-  <tr><td class="center">1</td><td class="center"><strong>A</strong></td><td><code>dns.provence-evasion.local</code></td><td class="center"><code>192.168.15.1</code></td><td class="left">Le serveur DNS lui-même</td></tr>
-  <tr><td class="center">2</td><td class="center"><strong>A</strong></td><td><code>nas.provence-evasion.local</code></td><td class="center"><code>192.168.15.2</code></td><td class="left">Serveur NAS (fichiers)</td></tr>
-  <tr><td class="center">3</td><td class="center"><strong>A</strong></td><td><code>nvr.provence-evasion.local</code></td><td class="center"><code>192.168.15.3</code></td><td class="left">Enregistreur vidéo NVR</td></tr>
-  <tr><td class="center">4</td><td class="center"><strong>A</strong></td><td><code>routeur-apt.provence-evasion.local</code></td><td class="center"><code>192.168.11.254</code></td><td class="left">Routeur du siège d'Apt</td></tr>
-  <tr><td class="center">5</td><td class="center"><strong>A</strong></td><td><code>routeur-roussillon.provence-evasion.local</code></td><td class="center"><code>192.168.21.254</code></td><td class="left">Routeur de Roussillon</td></tr>
+  <tr><td class="center">1</td><td class="center"><strong>A</strong></td><td><code>dns.provence-evasion.local</code></td><td class="center"><code>192.168.15.3</code></td><td class="left">Le serveur DNS lui-même</td></tr>
+  <tr><td class="center">2</td><td class="center"><strong>A</strong></td><td><code>nas.provence-evasion.local</code></td><td class="center"><code>192.168.15.4</code></td><td class="left">Serveur NAS (fichiers)</td></tr>
+  <tr><td class="center">3</td><td class="center"><strong>A</strong></td><td><code>nvr.provence-evasion.local</code></td><td class="center"><code>192.168.13.3</code></td><td class="left">Enregistreur vidéo NVR</td></tr>
+  <tr><td class="center">4</td><td class="center"><strong>A</strong></td><td><code>routeur-apt.provence-evasion.local</code></td><td class="center"><code>192.168.11.1</code></td><td class="left">Routeur du siège d'Apt</td></tr>
+  <tr><td class="center">5</td><td class="center"><strong>A</strong></td><td><code>routeur-roussillon.provence-evasion.local</code></td><td class="center"><code>192.168.21.1</code></td><td class="left">Routeur de Roussillon</td></tr>
 </table>
 
 <div class="exercice">
@@ -358,7 +290,7 @@ Routeur-ROUSSILLON# <span class="cm-val">write memory</span>
   <label class="qlabel">Q2.1 — Après avoir créé les 5 enregistrements, faites une capture d'écran (ou décrivez ci-dessous) de la liste DNS dans Packet Tracer. Combien d'entrées apparaissent dans la liste ?</label>
   <textarea class="rep rep-sm" id="ex2-q1" placeholder="Nombre d'entrées : …&#10;Description de ce que vous voyez : …"></textarea>
 
-  <label class="qlabel">Q2.2 — Pourquoi crée-t-on un enregistrement A pour <code>dns.provence-evasion.local</code> pointant vers lui-même (<code>192.168.15.1</code>) ? Est-ce indispensable ?</label>
+  <label class="qlabel">Q2.2 — Pourquoi crée-t-on un enregistrement A pour <code>dns.provence-evasion.local</code> pointant vers lui-même (<code>192.168.15.3</code>) ? Est-ce indispensable ?</label>
   <textarea class="rep rep-sm" id="ex2-q2" placeholder="Votre réponse…"></textarea>
 
   <label class="qlabel">Q2.3 — Dans la zone DNS de Packet Tracer, chaque entrée A affiche-t-elle le TTL ? Que se passe-t-il si on modifie l'adresse IP d'un serveur sans mettre à jour le DNS ?</label>
@@ -370,14 +302,14 @@ Routeur-ROUSSILLON# <span class="cm-val">write memory</span>
 <!-- ══ PARTIE 4 ══ -->
 <h1>4. Tests de résolution DNS</h1>
 
-<h2>4.1 Test depuis PC-APT (même site que le DNS)</h2>
+<h2>4.1 Test depuis PC-Apt-1 (même site que le DNS)</h2>
 
 <div class="consigne">
-  <strong>Consigne :</strong> Depuis le PC-APT, ouvrez Desktop → Command Prompt. Testez chaque résolution en utilisant la commande <code>nslookup</code> puis <code>ping</code> avec le nom de domaine.
+  <strong>Consigne :</strong> Depuis le PC-Apt-1, ouvrez Desktop → Command Prompt. Testez chaque résolution en utilisant la commande <code>nslookup</code> puis <code>ping</code> avec le nom de domaine.
 </div>
 
 <div class="cli">
-<span class="cm-titre">Commandes à taper depuis PC-APT</span>
+<span class="cm-titre">Commandes à taper depuis PC-Apt-1</span>
 
 PC> <span class="cm-val">nslookup dns.provence-evasion.local</span>
 PC> <span class="cm-val">nslookup nas.provence-evasion.local</span>
@@ -387,7 +319,7 @@ PC> <span class="cm-val">ping routeur-apt.provence-evasion.local</span>
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">Exercice 3 — Tableau de tests depuis PC-APT</div>
+  <div class="exercice-titre">Exercice 3 — Tableau de tests depuis PC-Apt-1</div>
   <table class="test-table">
     <tr><th>Commande</th><th>Résultat nslookup (IP retournée)</th><th>Ping (succès/échec)</th><th>Observation</th></tr>
     <tr>
@@ -416,17 +348,18 @@ PC> <span class="cm-val">ping routeur-apt.provence-evasion.local</span>
     </tr>
   </table>
   <label class="qlabel">Q3.1 — Dans la réponse <code>nslookup</code>, que signifie la mention "Non-authoritative answer" ? Dans notre cas, le serveur DNS d'Apt est-il authoritative pour la zone <code>provence-evasion.local</code> ?</label>
+  <div class="indice"><b>Indice —</b> un serveur « autoritaire » détient lui-même la zone (il ne fait pas que relayer la réponse d'un autre serveur). Où sont stockés les enregistrements provence-evasion.local ?</div>
   <textarea class="rep rep-sm" id="ex3-q1" placeholder="Votre réponse…"></textarea>
 </div>
 
-<h2>4.2 Test depuis PC-ROUSSILLON (site distant)</h2>
+<h2>4.2 Test depuis PC-Rous-1 (site distant)</h2>
 
 <div class="consigne">
-  <strong>Consigne :</strong> Répétez les tests depuis PC-ROUSSILLON. C'est le test clé : la requête DNS traverse le lien WAN pour atteindre le serveur DNS d'Apt.
+  <strong>Consigne :</strong> Répétez les tests depuis PC-Rous-1. C'est le test clé : la requête DNS traverse le lien WAN pour atteindre le serveur DNS d'Apt.
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">Exercice 4 — Tableau de tests depuis PC-ROUSSILLON</div>
+  <div class="exercice-titre">Exercice 4 — Tableau de tests depuis PC-Rous-1</div>
   <table class="test-table">
     <tr><th>Commande</th><th>IP retournée par nslookup</th><th>Ping (succès/échec)</th><th>Observation</th></tr>
     <tr>
@@ -449,11 +382,12 @@ PC> <span class="cm-val">ping routeur-apt.provence-evasion.local</span>
     </tr>
   </table>
 
-  <label class="qlabel">Q4.1 — Le ping vers <code>nvr.provence-evasion.local</code> depuis PC-ROUSSILLON réussit-il en termes de résolution DNS ? Et le ping lui-même (ICMP) réussit-il ? Expliquez pourquoi ces deux résultats peuvent être différents.</label>
+  <label class="qlabel">Q4.1 — Le ping vers <code>nvr.provence-evasion.local</code> depuis PC-Rous-1 réussit-il en termes de résolution DNS ? Et le ping lui-même (ICMP) réussit-il ? Expliquez pourquoi ces deux résultats peuvent être différents.</label>
   <textarea class="rep rep-sm" id="ex4-q1" placeholder="Résolution DNS : …&#10;Ping ICMP : …&#10;Explication : …"></textarea>
 
-  <label class="qlabel">Q4.2 — Utilisez le mode Simulation de Packet Tracer pour observer une requête DNS. Décrivez le chemin emprunté par le paquet DNS depuis PC-ROUSSILLON jusqu'à sa réponse. Quels équipements traversez-vous ?</label>
-  <textarea class="rep rep-md" id="ex4-q2" placeholder="Chemin : PC-ROUSSILLON → … → … → Serveur-DNS → … → PC-ROUSSILLON&#10;Observations en mode simulation : …"></textarea>
+  <label class="qlabel">Q4.2 — Utilisez le mode Simulation de Packet Tracer pour observer une requête DNS. Décrivez le chemin emprunté par le paquet DNS depuis PC-Rous-1 jusqu'à sa réponse. Quels équipements traversez-vous ?</label>
+  <div class="indice"><b>Indice —</b> dans le mode Simulation, filtrez les événements pour n'afficher que DNS (bouton « Edit Filters »), puis lancez un ping vers un nom depuis PC-Rous-1.</div>
+  <textarea class="rep rep-md" id="ex4-q2" placeholder="Chemin : PC-Rous-1 → … → … → Serveur-DNS → … → PC-Rous-1&#10;Observations en mode simulation : …"></textarea>
 </div>
 
 <hr class="sep">
@@ -464,7 +398,7 @@ PC> <span class="cm-val">ping routeur-apt.provence-evasion.local</span>
 <h2>5.1 Un nom inconnu</h2>
 
 <div class="consigne">
-  <strong>Consigne :</strong> Depuis PC-APT, tapez : <code>nslookup www.google.com</code>
+  <strong>Consigne :</strong> Depuis PC-Apt-1, tapez : <code>nslookup www.google.com</code>
 </div>
 
 <div class="exercice">
@@ -479,13 +413,13 @@ PC> <span class="cm-val">ping routeur-apt.provence-evasion.local</span>
 <h2>5.2 Ajout d'un nouvel enregistrement</h2>
 
 <div class="consigne">
-  <strong>Consigne :</strong> Laurent Ferracci demande qu'on ajoute un enregistrement pour le PC de la comptabilité d'Apt (<code>compta.provence-evasion.local → 192.168.11.20</code>). Ajoutez cet enregistrement dans Packet Tracer, configurez un nouveau PC avec cette IP, puis testez la résolution depuis PC-ROUSSILLON.
+  <strong>Consigne :</strong> Laurent Ferracci demande qu'on ajoute un enregistrement pour le PC de la comptabilité d'Apt (<code>compta.provence-evasion.local → 192.168.11.20</code>). Ajoutez cet enregistrement dans Packet Tracer, configurez un nouveau PC avec cette IP, puis testez la résolution depuis PC-Rous-1.
 </div>
 
 <div class="exercice">
   <div class="exercice-titre">Exercice 6 — Extension de la zone DNS</div>
   <label class="qlabel">Q6.1 — Décrivez les étapes que vous avez suivies pour ajouter l'enregistrement et tester la résolution. Quel résultat obtenez-vous ?</label>
-  <textarea class="rep rep-md" id="ex6-q1" placeholder="Étapes : …&#10;Résultat nslookup depuis PC-ROUSSILLON : …"></textarea>
+  <textarea class="rep rep-md" id="ex6-q1" placeholder="Étapes : …&#10;Résultat nslookup depuis PC-Rous-1 : …"></textarea>
 
   <label class="qlabel">Q6.2 — Complétez le tableau de bilan de la zone directe finale :</label>
   <table class="fill-table">

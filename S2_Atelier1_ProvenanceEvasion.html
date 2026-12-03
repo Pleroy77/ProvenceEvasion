@@ -203,7 +203,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <p><strong>Données du cahier des charges Axentis :</strong></p>
 <ul>
-  <li>15 postes de personnel permanents (direction, RH, comptabilité, commercial)</li>
+  <li>15 postes de personnel permanents aujourd'hui (direction, RH, comptabilité, commercial), <strong>25 postes prévus d'ici 3 ans</strong></li>
   <li>Serveurs centraux : DNS/DHCP, NAS fichiers, enregistreur NVR</li>
   <li>Équipements réseau : routeur principal, switch manageable 24 ports</li>
   <li>Caméras IP : aucune actuellement, mais l'installation est prévue (max 8 caméras)</li>
@@ -212,7 +212,10 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="aide-calcul">
   <div class="aide-titre">Aide au choix du préfixe</div>
-  <p>Pour chaque VLAN, choisissez le préfixe le plus petit qui couvre le besoin actuel <strong>avec une marge de 50 %</strong> minimum. Exemple : 15 postes → besoin réel ~23 (×1,5) → /27 (30 hôtes) est trop juste → <strong>/26 (62 hôtes)</strong> est le bon choix.</p>
+  <p><strong>Étape 1 — Besoin avec marge.</strong> Partez du besoin <em>prévu</em> (pas seulement de l'existant), multipliez-le par 1,5, puis choisissez le plus petit préfixe dont le nombre d'hôtes utiles est <strong>supérieur ou égal</strong> à ce résultat.<br>
+  Exemple : 25 postes prévus → 25 × 1,5 ≈ 38 → /27 (30 hôtes) ne suffit pas → <strong>/26 (62 hôtes)</strong>.</p>
+  <p><strong>Étape 2 — Standard Axentis.</strong> Pour simplifier l'administration et les futures ACL, un même type de VLAN reçoit <strong>le même préfixe sur tous les sites</strong>. On retient le plus grand préfixe obtenu à l'étape 1 parmi les sites (Roussillon compris).</p>
+  <p><em>Indice :</em> remplissez d'abord la colonne « Marge ×1,5 » pour les trois sites, puis comparez VLAN par VLAN (tous les « Personnel », tous les « Clients WiFi »…) avant de figer vos préfixes. Pour Roussillon, reportez-vous à votre plan de S1.</p>
 </div>
 
 <div class="consigne">
@@ -224,7 +227,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <tr><th>VLAN</th><th>Nb équipements estimés</th><th>Marge ×1,5</th><th>Préfixe choisi</th><th>Justification</th></tr>
   <tr>
     <td class="td-vlan">VLAN 11 — Personnel</td>
-    <td class="td-fixe">15 postes</td>
+    <td class="td-fixe">15 postes (25 prévus)</td>
     <td><input type="text" id="apt-v11-marge" placeholder="~?"></td>
     <td>
       <select id="apt-v11-prefix">
@@ -375,7 +378,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <li>10 postes personnel permanents</li>
   <li>Capacité d'accueil : 90 personnes (estimez 40 appareils connectés simultanément en haute saison)</li>
   <li>6 caméras IP à raccorder</li>
-  <li>Salle de séminaires : 20 postes réseau fixes</li>
+  <li>Salle de séminaires : 20 postes réseau fixes, <strong>extension prévue à 30 postes</strong></li>
   <li>Switch manageable 24 ports, 2 points d'accès WiFi</li>
 </ul>
 
@@ -423,7 +426,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   </tr>
   <tr>
     <td class="td-vlan">VLAN 36 — Séminaires</td>
-    <td class="td-fixe">20 postes fixes</td>
+    <td class="td-fixe">20 postes fixes (30 prévus)</td>
     <td><input type="text" id="sai-v36-marge" placeholder="~?"></td>
     <td>
       <select id="sai-v36-prefix">

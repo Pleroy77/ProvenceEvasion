@@ -118,6 +118,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 .qcm-inline label{display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;background:var(--ciel-bg);border:1px solid #c0d0e0;border-radius:5px;padding:4px 10px;}
 .qcm-inline label:hover{border-color:var(--bleu);}
 .qcm-inline input{accent-color:var(--bleu);}
+.indice{display:block;font-size:11.5px;line-height:1.55;color:#1E3A5F;background:#f6fbed;border-left:3px solid #8BC34A;padding:5px 10px;margin:3px 0 8px;border-radius:0 4px 4px 0;}.indice b{color:#4a7a1a;}
 </style>
 </head>
 <body>
@@ -167,11 +168,11 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>1. Pourquoi a-t-on besoin du DNS ?</h1>
 
 <div class="mise-en-situation">
-  <strong>Mise en situation :</strong> L'infrastructure de Provence Évasion est maintenant interconnectée. Le siège d'Apt héberge un serveur NAS accessible à l'adresse <code>192.168.15.2</code>, un NVR à l'adresse <code>192.168.15.3</code>, et bientôt d'autres services. Laurent Ferracci doit retenir ces adresses pour accéder à ses serveurs. Ce n'est pas réaliste — et surtout, si une adresse change, tous les postes qui l'utilisent en dur devront être reconfigurés. La solution : un <strong>serveur DNS</strong>, installé à Apt, qui permet d'accéder à <code>nas.provence-evasion.local</code> au lieu de mémoriser <code>192.168.15.2</code>.
+  <strong>Mise en situation :</strong> L'infrastructure de Provence Évasion est maintenant interconnectée. Le siège d'Apt héberge un serveur NAS accessible à l'adresse <code>192.168.15.4</code>, un NVR à l'adresse <code>192.168.13.3</code>, et bientôt d'autres services. Laurent Ferracci doit retenir ces adresses pour accéder à ses serveurs. Ce n'est pas réaliste — et surtout, si une adresse change, tous les postes qui l'utilisent en dur devront être reconfigurés. La solution : un <strong>serveur DNS</strong>, installé à Apt, qui permet d'accéder à <code>nas.provence-evasion.local</code> au lieu de mémoriser <code>192.168.15.4</code>.
 </div>
 
 <h2>1.1 Le problème des adresses IP</h2>
-<p>Une adresse IP comme <code>192.168.15.2</code> est parfaitement compréhensible pour un équipement réseau, mais elle est difficile à retenir pour un être humain. De plus :</p>
+<p>Une adresse IP comme <code>192.168.15.4</code> est parfaitement compréhensible pour un équipement réseau, mais elle est difficile à retenir pour un être humain. De plus :</p>
 <ul>
   <li>Une adresse IP peut changer (renumérotage du réseau, remplacement d'un serveur).</li>
   <li>Un même service peut être réparti sur plusieurs serveurs avec des adresses différentes.</li>
@@ -303,7 +304,7 @@ Autre exemple :
   <div class="zc-titre">Zone directe (Forward Lookup Zone)</div>
   <p>La zone de résolution directe répond à la question : <em>"Quelle est l'adresse IP de ce nom ?"</em></p>
   <p>C'est la zone la plus utilisée. Elle contient des enregistrements qui associent des noms de domaine à des adresses IP (enregistrements de type <strong>A</strong> principalement).</p>
-  <p><strong>Exemple :</strong> <code>nas.provence-evasion.local</code> → <code>192.168.15.2</code></p>
+  <p><strong>Exemple :</strong> <code>nas.provence-evasion.local</code> → <code>192.168.15.4</code></p>
 </div>
 
 <h2>3.2 La zone de résolution inverse</h2>
@@ -312,7 +313,7 @@ Autre exemple :
   <div class="zc-titre">Zone inverse (Reverse Lookup Zone)</div>
   <p>La zone de résolution inverse répond à la question : <em>"Quel est le nom associé à cette adresse IP ?"</em></p>
   <p>C'est l'opération symétrique de la résolution directe. Elle utilise des enregistrements de type <strong>PTR</strong> (Pointer Record). Le nom de la zone inverse est construit en inversant les octets du réseau, suivi de <code>.in-addr.arpa</code>.</p>
-  <p><strong>Exemple :</strong> Pour le réseau <code>192.168.15.0/24</code>, la zone inverse est <code>15.168.192.in-addr.arpa</code>. L'enregistrement PTR associe <code>2</code> (le dernier octet de <code>192.168.15.2</code>) à <code>nas.provence-evasion.local</code>.</p>
+  <p><strong>Exemple :</strong> Pour le réseau des serveurs <code>192.168.15.0/28</code>, la zone inverse est <code>15.168.192.in-addr.arpa</code> (elle se construit sur les trois premiers octets). L'enregistrement PTR associe <code>4</code> (le dernier octet de <code>192.168.15.4</code>) à <code>nas.provence-evasion.local</code>.</p>
 </div>
 
 <div class="retenir">
@@ -331,8 +332,8 @@ Autre exemple :
 
 <table class="rec-table">
   <tr><th>Type</th><th>Nom</th><th>Rôle</th><th>Exemple dans PE</th></tr>
-  <tr><td class="td-type">A</td><td>Address</td><td>Associe un nom à une adresse IPv4</td><td><code>nas.provence-evasion.local → 192.168.15.2</code></td></tr>
-  <tr><td class="td-type">PTR</td><td>Pointer</td><td>Résolution inverse (IP → nom)</td><td><code>2.15.168.192.in-addr.arpa → nas.provence-evasion.local</code></td></tr>
+  <tr><td class="td-type">A</td><td>Address</td><td>Associe un nom à une adresse IPv4</td><td><code>nas.provence-evasion.local → 192.168.15.4</code></td></tr>
+  <tr><td class="td-type">PTR</td><td>Pointer</td><td>Résolution inverse (IP → nom)</td><td><code>4.15.168.192.in-addr.arpa → nas.provence-evasion.local</code></td></tr>
   <tr><td class="td-type">CNAME</td><td>Canonical Name</td><td>Alias d'un autre nom (redirection)</td><td><code>fichiers.provence-evasion.local → nas.provence-evasion.local</code></td></tr>
   <tr><td class="td-type">MX</td><td>Mail Exchanger</td><td>Serveur de messagerie du domaine</td><td><code>provence-evasion.local → mail.provence-evasion.local</code></td></tr>
   <tr><td class="td-type">NS</td><td>Name Server</td><td>Identifie le(s) serveur(s) DNS faisant autorité pour la zone</td><td><code>provence-evasion.local → dns.provence-evasion.local</code></td></tr>
@@ -347,11 +348,12 @@ Autre exemple :
     <tr><th>Nom d'hôte</th><th>Type</th><th>Valeur (adresse IP)</th><th>Description</th></tr>
     <tr><td class="fixed">dns</td><td class="fixed">A</td><td><input type="text" id="ex3-dns-ip" placeholder="Ex : 192.168.15.x"></td><td class="fixed">Serveur DNS lui-même</td></tr>
     <tr><td class="fixed">nas</td><td class="fixed">A</td><td><input type="text" id="ex3-nas-ip" placeholder="Ex : 192.168.15.x"></td><td class="fixed">Serveur de fichiers NAS</td></tr>
-    <tr><td class="fixed">nvr</td><td class="fixed">A</td><td><input type="text" id="ex3-nvr-ip" placeholder="Ex : 192.168.15.x"></td><td class="fixed">Enregistreur caméras</td></tr>
+    <tr><td class="fixed">nvr</td><td class="fixed">A</td><td><input type="text" id="ex3-nvr-ip" placeholder="Ex : 192.168.1x.x"></td><td class="fixed">Enregistreur caméras</td></tr>
     <tr><td><input type="text" id="ex3-cname-name" placeholder="Ex : fichiers"></td><td class="fixed">CNAME</td><td class="fixed">nas.provence-evasion.local</td><td class="fixed">Alias pour le NAS</td></tr>
   </table>
 
-  <label class="qlabel">Q3.2 — Quel est le nom de la zone inverse à créer pour le réseau des serveurs d'Apt (<code>192.168.15.0/24</code>) ? Justifiez la construction de ce nom.</label>
+  <label class="qlabel">Q3.2 — Quel est le nom de la zone inverse à créer pour le réseau des serveurs d'Apt (<code>192.168.15.0/28</code>) ? Justifiez la construction de ce nom. Le NVR (VLAN 13) peut-il être placé dans la même zone inverse ?</label>
+  <div class="indice"><b>Indice —</b> une zone inverse classique correspond aux trois premiers octets de l'adresse, écrits à l'envers. Comparez le 3ème octet de l'adresse du NAS et celui de l'adresse du NVR.</div>
   <textarea class="rep rep-sm" id="ex3-q2" placeholder="Nom de zone : …&#10;Justification : …"></textarea>
 
   <label class="qlabel">Q3.3 — QCM — Un technicien veut vérifier depuis la ligne de commande si le nom <code>nvr.provence-evasion.local</code> se résout correctement. Quelle commande utilise-t-il ?</label>
@@ -385,15 +387,15 @@ Autre exemple :
   </div>
   <div class="resolution-step">
     <div class="step-num">3</div>
-    <div class="step-txt"><strong>Requête DNS vers le résolveur :</strong> Le poste envoie une requête DNS (<strong>UDP, port 53</strong>) au serveur DNS configuré dans ses paramètres IP — ici, <code>192.168.15.1</code> (serveur DNS d'Apt, obtenu via DHCP).</div>
+    <div class="step-txt"><strong>Requête DNS vers le résolveur :</strong> Le poste envoie une requête DNS (<strong>UDP, port 53</strong>) au serveur DNS configuré dans ses paramètres IP — ici, <code>192.168.15.3</code> (serveur DNS d'Apt, obtenu via DHCP).</div>
   </div>
   <div class="resolution-step">
     <div class="step-num">4</div>
-    <div class="step-txt"><strong>Le serveur DNS d'Apt répond :</strong> Il est autorité pour la zone <code>provence-evasion.local</code>. Il retrouve l'enregistrement A de <code>nas</code> dans sa zone directe et renvoie <code>192.168.15.2</code>.</div>
+    <div class="step-txt"><strong>Le serveur DNS d'Apt répond :</strong> Il est autorité pour la zone <code>provence-evasion.local</code>. Il retrouve l'enregistrement A de <code>nas</code> dans sa zone directe et renvoie <code>192.168.15.4</code>.</div>
   </div>
   <div class="resolution-step">
     <div class="step-num">5</div>
-    <div class="step-txt"><strong>Mise en cache et connexion :</strong> Le poste mémorise la réponse dans son cache pour la durée du TTL. Il utilise ensuite l'adresse <code>192.168.15.2</code> pour se connecter au NAS via le routage inter-sites.</div>
+    <div class="step-txt"><strong>Mise en cache et connexion :</strong> Le poste mémorise la réponse dans son cache pour la durée du TTL. Il utilise ensuite l'adresse <code>192.168.15.4</code> pour se connecter au NAS via le routage inter-sites.</div>
   </div>
 </div>
 
@@ -402,7 +404,7 @@ Autre exemple :
 
 <div class="schema-box">
 <div class="sch-titre">Résolution d'un nom externe — avec forwarder</div>
-PC-Roussillon ──→ [Serveur DNS Apt : 192.168.15.1]
+PC-Rous-1 ──→ [Serveur DNS Apt : 192.168.15.3]
                         │
                         │ "Je ne connais pas www.meteo.fr"
                         ↓
@@ -413,7 +415,7 @@ PC-Roussillon ──→ [Serveur DNS Apt : 192.168.15.1]
                Réponse : www.meteo.fr → 217.160.x.x
                         │
                         ↓
-PC-Roussillon ←── Réponse : 217.160.x.x
+PC-Rous-1 ←── Réponse : 217.160.x.x
 </div>
 
 <p>Le serveur DNS d'Apt est configuré avec un <strong>forwarder</strong> (redirecteur) — une adresse de serveur DNS externe (ex : <code>8.8.8.8</code> de Google, ou <code>1.1.1.1</code> de Cloudflare) vers lequel il transmet les requêtes qu'il ne peut pas résoudre lui-même.</p>
@@ -429,11 +431,11 @@ PC-Roussillon ←── Réponse : 217.160.x.x
   <label class="qlabel">Q4.1 — Numérotez dans le bon ordre les étapes de résolution DNS lorsqu'un poste de Saignon demande l'adresse IP de <code>nas.provence-evasion.local</code> :</label>
   <table class="fill-table">
     <tr><th>Ordre</th><th>Étape</th></tr>
-    <tr><td><input type="text" id="ex4-ord1" placeholder="N°" style="width:50px;text-align:center;"></td><td class="fixed">Le serveur DNS d'Apt retourne l'adresse IP 192.168.15.2</td></tr>
+    <tr><td><input type="text" id="ex4-ord1" placeholder="N°" style="width:50px;text-align:center;"></td><td class="fixed">Le serveur DNS d'Apt retourne l'adresse IP 192.168.15.4</td></tr>
     <tr><td><input type="text" id="ex4-ord2" placeholder="N°" style="width:50px;text-align:center;"></td><td class="fixed">Le poste consulte son cache DNS local</td></tr>
     <tr><td><input type="text" id="ex4-ord3" placeholder="N°" style="width:50px;text-align:center;"></td><td class="fixed">Le poste envoie une requête UDP port 53 au serveur DNS d'Apt</td></tr>
     <tr><td><input type="text" id="ex4-ord4" placeholder="N°" style="width:50px;text-align:center;"></td><td class="fixed">Le poste consulte le fichier hosts</td></tr>
-    <tr><td><input type="text" id="ex4-ord5" placeholder="N°" style="width:50px;text-align:center;"></td><td class="fixed">Le poste établit la connexion vers 192.168.15.2 et mémorise dans le cache</td></tr>
+    <tr><td><input type="text" id="ex4-ord5" placeholder="N°" style="width:50px;text-align:center;"></td><td class="fixed">Le poste établit la connexion vers 192.168.15.4 et mémorise dans le cache</td></tr>
   </table>
 
   <label class="qlabel">Q4.2 — Un employé de Cucuron tape <code>\\reservations.provence-evasion.local</code> dans son explorateur Windows. La résolution échoue. Listez trois causes possibles de cet échec, dans l'ordre le plus probable.</label>
@@ -463,11 +465,11 @@ PC-Roussillon ←── Réponse : 217.160.x.x
 <div class="sch-titre">Vue d'ensemble — DNS Provence Évasion</div>
 ┌──────────────────────────────────────────────────────────┐
 │              SITE D'APT (SIÈGE)                          │
-│   VLAN 15 — Serveurs (192.168.15.0/24)                   │
+│   VLAN 15 — Serveurs (192.168.15.0/28)                   │
 │                                                          │
 │   ┌─────────────────┐    ┌─────────────────┐            │
 │   │ Serveur DNS     │    │ NAS             │            │
-│   │ 192.168.15.1    │    │ 192.168.15.2    │            │
+│   │ 192.168.15.3    │    │ 192.168.15.4    │            │
 │   │ dns.prov-ev.lcl │    │ nas.prov-ev.lcl │            │
 │   └────────┬────────┘    └─────────────────┘            │
 │            │ Forwarder vers 8.8.8.8 (Internet)          │
@@ -480,7 +482,7 @@ PC-Roussillon ←── Réponse : 217.160.x.x
 │VLAN 11│  │VLAN 21│  │VLAN 31 │  │VLAN 41│
 │Personnel│ │Personn│  │Personn  │  │Personn│
 └───────┘  └───────┘  └────────┘  └───────┘
-  Tous les postes configurés avec DNS : 192.168.15.1
+  Tous les postes configurés avec DNS : 192.168.15.3
 </div>
 
 <h2>5.2 Noms DNS prévus dans le projet</h2>
@@ -488,10 +490,10 @@ PC-Roussillon ←── Réponse : 217.160.x.x
 
 <table class="data-table">
   <tr><th>FQDN</th><th>Type</th><th>IP / Valeur cible</th><th>Description</th></tr>
-  <tr><td><code>dns.provence-evasion.local</code></td><td class="center">A</td><td class="center"><code>192.168.15.1</code></td><td class="left">Serveur DNS</td></tr>
-  <tr><td><code>nas.provence-evasion.local</code></td><td class="center">A</td><td class="center"><code>192.168.15.2</code></td><td class="left">Serveur de fichiers NAS</td></tr>
-  <tr><td><code>nvr.provence-evasion.local</code></td><td class="center">A</td><td class="center"><code>192.168.15.3</code></td><td class="left">Enregistreur vidéo NVR</td></tr>
-  <tr><td><code>routeur-apt.provence-evasion.local</code></td><td class="center">A</td><td class="center"><code>192.168.11.254</code></td><td class="left">Routeur Apt (interface VLAN 11)</td></tr>
+  <tr><td><code>dns.provence-evasion.local</code></td><td class="center">A</td><td class="center"><code>192.168.15.3</code></td><td class="left">Serveur DNS</td></tr>
+  <tr><td><code>nas.provence-evasion.local</code></td><td class="center">A</td><td class="center"><code>192.168.15.4</code></td><td class="left">Serveur de fichiers NAS</td></tr>
+  <tr><td><code>nvr.provence-evasion.local</code></td><td class="center">A</td><td class="center"><code>192.168.13.3</code></td><td class="left">Enregistreur vidéo NVR</td></tr>
+  <tr><td><code>routeur-apt.provence-evasion.local</code></td><td class="center">A</td><td class="center"><code>192.168.11.1</code></td><td class="left">Routeur Apt (interface VLAN 11)</td></tr>
   <tr><td><code>fichiers.provence-evasion.local</code></td><td class="center">CNAME</td><td class="center"><code>nas.provence-evasion.local</code></td><td class="left">Alias convivial pour le NAS</td></tr>
 </table>
 
@@ -501,22 +503,22 @@ PC-Roussillon ←── Réponse : 217.160.x.x
 <div class="cli">
 <span class="cm-titre">Configuration DNS dans Packet Tracer — interface graphique</span>
 
-<span class="cm-com">── Sur le serveur (192.168.15.1) ──</span>
+<span class="cm-com">── Sur le serveur (192.168.15.3) ──</span>
 1. Onglet Desktop → IP Configuration
-   Adresse IP  : <span class="cm-val">192.168.15.1</span>
-   Masque      : <span class="cm-val">255.255.255.0</span>
-   Passerelle  : <span class="cm-val">192.168.15.254</span>     <span class="cm-com">(interface VLAN 15 du routeur)</span>
+   Adresse IP  : <span class="cm-val">192.168.15.3</span>
+   Masque      : <span class="cm-val">255.255.255.240</span>
+   Passerelle  : <span class="cm-val">192.168.15.1</span>     <span class="cm-com">(interface VLAN 15 du routeur)</span>
 
 2. Onglet Services → DNS
    DNS Service : <span class="cm-val">ON</span>
    Ajouter un enregistrement A :
      Name    : <span class="cm-val">nas.provence-evasion.local</span>
-     Address : <span class="cm-val">192.168.15.2</span>
+     Address : <span class="cm-val">192.168.15.4</span>
      → Add
 
    Ajouter un enregistrement A :
      Name    : <span class="cm-val">nvr.provence-evasion.local</span>
-     Address : <span class="cm-val">192.168.15.3</span>
+     Address : <span class="cm-val">192.168.13.3</span>
      → Add
 
    Ajouter un enregistrement CNAME :
@@ -526,20 +528,20 @@ PC-Roussillon ←── Réponse : 217.160.x.x
 
 <span class="cm-com">── Sur chaque poste client ──</span>
    Desktop → IP Configuration
-   DNS Server : <span class="cm-val">192.168.15.1</span>
+   DNS Server : <span class="cm-val">192.168.15.3</span>
 
 <span class="cm-com">── Test depuis un PC client ──</span>
 PC> <span class="cm-val">nslookup nas.provence-evasion.local</span>
-Server:    [192.168.15.1]
-Address:   192.168.15.1
+Server:    [192.168.15.3]
+Address:   192.168.15.3
 
 Non-authoritative answer:
 Name:    nas.provence-evasion.local
-Address: 192.168.15.2
+Address: 192.168.15.4
 </div>
 
 <div class="attention">
-  <strong>Rappel routage inter-sites :</strong> Pour qu'un poste du VLAN 21 (Roussillon) puisse interroger le DNS sur <code>192.168.15.1</code> (VLAN 15, Apt), le routage inter-sites doit être fonctionnel (configuré en S5-S6). Si le ping vers <code>192.168.15.1</code> échoue depuis Roussillon, la résolution DNS échouera aussi.
+  <strong>Rappel routage inter-sites :</strong> Pour qu'un poste du VLAN 21 (Roussillon) puisse interroger le DNS sur <code>192.168.15.3</code> (VLAN 15, Apt), le routage inter-sites doit être fonctionnel (configuré en S5-S6). Si le ping vers <code>192.168.15.3</code> échoue depuis Roussillon, la résolution DNS échouera aussi.
 </div>
 
 <div class="exercice">
@@ -548,7 +550,8 @@ Address: 192.168.15.2
   <label class="qlabel">Q5.1 — Sur quel site est hébergé le serveur DNS de Provence Évasion ? Dans quel VLAN ? Justifiez ce choix.</label>
   <textarea class="rep rep-sm" id="ex5-q1" placeholder="Site : …  VLAN : …&#10;Justification : …"></textarea>
 
-  <label class="qlabel">Q5.2 — Complétez les paramètres IP d'un poste du VLAN Personnel de Saignon (VLAN 31, réseau 192.168.31.0/24) :</label>
+  <label class="qlabel">Q5.2 — Complétez les paramètres IP d'un poste du VLAN Personnel de Saignon (VLAN 31, réseau 192.168.31.0) :</label>
+  <div class="indice"><b>Indice —</b> le masque ne figure pas ici : il découle du préfixe des VLAN Personnel dans le plan d'adressage (S2). La passerelle et le DNS suivent les conventions du projet.</div>
   <table class="fill-table">
     <tr><th>Paramètre</th><th>Valeur</th></tr>
     <tr><td class="fixed">Adresse IP (exemple)</td><td><input type="text" id="ex5-ip" placeholder="192.168.31.x"></td></tr>

@@ -126,6 +126,7 @@ input[type="radio"].ae-radio{display:none;}
 .btn-send{background:var(--marine);color:#fff;border:none;border-radius:6px;padding:10px 22px;font-family:'Roboto',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:background .2s;}
 .btn-send:hover{background:var(--bleu);}
 .toast{display:none;position:fixed;bottom:70px;right:28px;background:var(--marine);color:#fff;padding:10px 20px;border-radius:6px;font-size:13px;z-index:200;}
+.indice{display:block;font-size:11.5px;line-height:1.55;color:#1E3A5F;background:#f6fbed;border-left:3px solid #8BC34A;padding:5px 10px;margin:3px 0 8px;border-radius:0 4px 4px 0;}.indice b{color:#4a7a1a;}
 </style>
 </head>
 <body>
@@ -207,7 +208,7 @@ input[type="radio"].ae-radio{display:none;}
 
 <div class="exercice">
   <div class="exercice-titre">Exercice 1 — Analyse du besoin</div>
-  <label class="qlabel">Q1.1 — Sur le site d'Apt (siège), on dénombre 12 PCs administration, 8 PCs accueil, 30 clients WiFi simultanés maximum et 6 caméras IP. Citez deux raisons concrètes pour lesquelles l'adressage statique serait problématique dans ce contexte.</label>
+  <label class="qlabel">Q1.1 — Sur le site d'Apt (siège), on dénombre 15 postes du personnel (25 prévus), 2 postes d'administration, une imprimante et jusqu'à 8 caméras IP. Citez deux raisons concrètes pour lesquelles l'adressage statique serait problématique dans ce contexte.</label>
   <textarea class="rep rep-md" id="q1-1" placeholder="Raison 1 :&#10;Raison 2 :"></textarea>
   <label class="qlabel">Q1.2 — Parmi les équipements suivants, lesquels devraient selon vous garder une adresse IP fixe (statique), et pourquoi ? Routeur, PC d'un employé, serveur DHCP lui-même, imprimante réseau partagée, tablette invité WiFi, caméra IP.</label>
   <textarea class="rep rep-md" id="q1-2" placeholder="Adresse statique : …&#10;Raison : …"></textarea>
@@ -255,7 +256,7 @@ input[type="radio"].ae-radio{display:none;}
   <div class="sch-titre">Échange DORA — Client DHCP ↔ Serveur DHCP (site d'Apt)</div>
 <pre>
   CLIENT (PC-Accueil-1)                    SERVEUR DHCP (Apt)
-  [Pas encore d'adresse IP]                [192.168.11.1 — VLAN Administration]
+  [Pas encore d'adresse IP]                [192.168.15.3 — VLAN 15 Serveurs] 
 
          │                                         │
          │──── DISCOVER ──────────────────────────►│
@@ -263,11 +264,11 @@ input[type="radio"].ae-radio{display:none;}
          │     "Y a-t-il un serveur DHCP ?"        │
          │                                         │
          │◄─── OFFER ──────────────────────────────│
-         │     "Je te propose 192.168.12.10"       │
+         │     "Je te propose 192.168.11.10"       │
          │     Masque / GW / DNS / Bail : 8h       │
          │                                         │
          │──── REQUEST ───────────────────────────►│
-         │     "J'accepte l'adresse 192.168.12.10" │
+         │     "J'accepte l'adresse 192.168.11.10" │
          │     (broadcast pour annuler autres srv) │
          │                                         │
          │◄─── ACKNOWLEDGE ────────────────────────│
@@ -300,7 +301,7 @@ input[type="radio"].ae-radio{display:none;}
   <textarea class="rep rep-sm" id="q2-1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q2.2 — Que se passe-t-il si deux serveurs DHCP répondent simultanément à un DISCOVER ? Quelle étape du protocole permet de gérer ce cas ?</label>
   <textarea class="rep rep-sm" id="q2-2" placeholder="Votre réponse…"></textarea>
-  <label class="qlabel">Q2.3 — Pour le VLAN Clients-WiFi du site d'Apt, on attend des clients de passage (touristes, visiteurs d'une journée). Quelle durée de bail recommandez-vous ? Justifiez.</label>
+  <label class="qlabel">Q2.3 — Pour le VLAN Clients WiFi du site de Saignon, on attend des clients de passage (touristes, visiteurs d'une journée). Quelle durée de bail recommandez-vous ? Justifiez.</label>
   <textarea class="rep rep-sm" id="q2-3" placeholder="Durée recommandée :&#10;Justification :"></textarea>
   <label class="qlabel">Q2.4 — Vrai ou Faux ? « Un client DHCP ne peut obtenir qu'une seule adresse IP pendant toute la durée de vie de son équipement. » Expliquez.</label>
   <textarea class="rep rep-sm" id="q2-4" placeholder="Vrai / Faux — Explication :"></textarea>
@@ -346,17 +347,17 @@ input[type="radio"].ae-radio{display:none;}
 
 <h2>3.2 Le problème du broadcast et les VLANs</h2>
 
-<p>Rappel important : un message DHCP Discover est un <strong>broadcast</strong>. Or, les broadcasts sont bloqués aux frontières des VLANs et des sous-réseaux. Si un client dans le VLAN 12 (Accueil Apt) envoie un Discover, ce message n'atteindra pas naturellement un serveur DHCP situé dans le VLAN 11 (Administration Apt).</p>
+<p>Rappel important : un message DHCP Discover est un <strong>broadcast</strong>. Or, les broadcasts sont bloqués aux frontières des VLANs et des sous-réseaux. Si un client dans le VLAN 11 (Personnel Apt) envoie un Discover, ce message n'atteindra pas naturellement un serveur DHCP situé dans le VLAN 15 (Serveurs Apt).</p>
 
 <p>La solution : le <strong>DHCP Relay Agent</strong> (aussi appelé <em>ip helper-address</em> sur Cisco). On configure le routeur pour qu'il <strong>relaye</strong> les broadcasts DHCP vers l'adresse unicast du serveur DHCP centralisé.</p>
 
 <div class="schema-box">
   <div class="sch-titre">DHCP Relay — Fonctionnement multi-VLAN (site d'Apt)</div>
 <pre>
-  VLAN 12 — Accueil                    ROUTEUR APT                  VLAN 11 — Admin
-  [PC-Accueil-1]                       [interface Gi0/0.12]         [Serveur DHCP]
-  [0.0.0.0]                            ip helper-address            [192.168.11.5]
-       │                               192.168.11.5                        │
+  VLAN 11 — Personnel                  ROUTEUR APT                  VLAN 15 — Serveurs
+  [PC-Accueil-1]                       [interface Gi0/0.11]         [Serveur DHCP]
+  [0.0.0.0]                            ip helper-address            [192.168.15.3]
+       │                               192.168.15.3                        │
        │──── DISCOVER (broadcast) ───►│                                    │
        │                              │──── REQUEST (unicast) ────────────►│
        │                              │◄─── OFFER (unicast) ───────────────│
@@ -368,7 +369,7 @@ input[type="radio"].ae-radio{display:none;}
 
 <div class="exercice">
   <div class="exercice-titre">Exercice 3 — DHCP et VLANs</div>
-  <label class="qlabel">Q3.1 — Expliquez en vos propres mots pourquoi un client dans le VLAN 12 ne reçoit pas directement les réponses DHCP d'un serveur placé dans le VLAN 11.</label>
+  <label class="qlabel">Q3.1 — Expliquez en vos propres mots pourquoi un client dans le VLAN 11 ne reçoit pas directement les réponses DHCP d'un serveur placé dans le VLAN 15.</label>
   <textarea class="rep rep-sm" id="q3-1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q3.2 — Quelle est l'utilité de la commande ip helper-address sur un routeur Cisco ?</label>
   <textarea class="rep rep-sm" id="q3-2" placeholder="Votre réponse…"></textarea>
@@ -391,39 +392,30 @@ input[type="radio"].ae-radio{display:none;}
   </tr>
   <tr>
     <td class="center"><span class="badge-vlan">11</span></td>
-    <td class="left">Administration</td>
+    <td class="left">Personnel</td>
     <td class="center">192.168.11.0</td>
-    <td class="center">/28</td>
+    <td class="center">/26</td>
     <td class="center">192.168.11.1</td>
-    <td class="center">192.168.11.10 – .14</td>
-    <td class="center">8h</td>
-  </tr>
-  <tr>
-    <td class="center"><span class="badge-vlan">12</span></td>
-    <td class="left">Personnel Accueil</td>
-    <td class="center">192.168.12.0</td>
-    <td class="center">/27</td>
-    <td class="center">192.168.12.1</td>
-    <td class="center">192.168.12.10 – .30</td>
+    <td class="center">192.168.11.10 – .62</td>
     <td class="center">8h</td>
   </tr>
   <tr>
     <td class="center"><span class="badge-vlan">13</span></td>
-    <td class="left">Clients WiFi</td>
+    <td class="left">Caméras IP</td>
     <td class="center">192.168.13.0</td>
-    <td class="center">/25</td>
+    <td class="center">/28</td>
     <td class="center">192.168.13.1</td>
-    <td class="center">192.168.13.10 – .126</td>
-    <td class="center">2h</td>
+    <td class="center">—</td>
+    <td class="center">Statique</td>
   </tr>
   <tr>
     <td class="center"><span class="badge-vlan">14</span></td>
-    <td class="left">Caméras IP</td>
+    <td class="left">Administration</td>
     <td class="center">192.168.14.0</td>
     <td class="center">/28</td>
     <td class="center">192.168.14.1</td>
-    <td class="center">—</td>
-    <td class="center">Statique</td>
+    <td class="center">192.168.14.10 – .14</td>
+    <td class="center">8h</td>
   </tr>
   <tr>
     <td class="center"><span class="badge-vlan">15</span></td>
@@ -435,6 +427,7 @@ input[type="radio"].ae-radio{display:none;}
     <td class="center">Statique</td>
   </tr>
 </table>
+<p>Le siège n'a pas de WiFi clients. Pour illustrer un pool WiFi, les exemples ci-dessous utilisent le VLAN 32 de Saignon (192.168.32.0/25, routeur de Saignon).</p>
 
 <div class="attention">
   <strong>Important :</strong> Les caméras IP et les serveurs ont des adresses statiques. On ne configure pas de pool DHCP pour ces VLANs. Les adresses de la passerelle (.1) et des équipements fixes sont également <strong>exclues</strong> de la distribution DHCP pour éviter tout conflit.
@@ -449,14 +442,14 @@ input[type="radio"].ae-radio{display:none;}
 
 Router# <span class="cm-val">configure terminal</span>
 
-<span class="cm-com">─── Exclusions VLAN 11 Administration ───</span>
-Router(config)# <span class="cm-val">ip dhcp excluded-address 192.168.11.1 192.168.11.9</span>   <span class="cm-com">← passerelle + adresses réservées</span>
+<span class="cm-com">─── Exclusions VLAN 14 Administration ───</span>
+Router(config)# <span class="cm-val">ip dhcp excluded-address 192.168.14.1 192.168.14.9</span>   <span class="cm-com">← passerelle + adresses réservées</span>
 
-<span class="cm-com">─── Exclusions VLAN 12 Personnel Accueil ───</span>
-Router(config)# <span class="cm-val">ip dhcp excluded-address 192.168.12.1 192.168.12.9</span>
+<span class="cm-com">─── Exclusions VLAN 11 Personnel ───</span>
+Router(config)# <span class="cm-val">ip dhcp excluded-address 192.168.11.1 192.168.11.9</span>
 
-<span class="cm-com">─── Exclusions VLAN 13 Clients WiFi ───</span>
-Router(config)# <span class="cm-val">ip dhcp excluded-address 192.168.13.1 192.168.13.9</span>   <span class="cm-com">← passerelle + AP WiFi</span>
+<span class="cm-com">─── Sur le routeur de Saignon : exclusions VLAN 32 Clients WiFi ───</span>
+Router-Saig(config)# <span class="cm-val">ip dhcp excluded-address 192.168.32.1 192.168.32.9</span>   <span class="cm-com">← passerelle + AP WiFi</span>
 
 Router(config)# <span class="cm-val">end</span>
 </div>
@@ -464,8 +457,8 @@ Router(config)# <span class="cm-val">end</span>
 <div class="retenir">
   <div class="retenir-titre">Syntaxe — ip dhcp excluded-address</div>
   <code>ip dhcp excluded-address [première adresse] [dernière adresse]</code><br><br>
-  Si une seule adresse est à exclure : <code>ip dhcp excluded-address 192.168.11.1</code><br>
-  Si une plage : <code>ip dhcp excluded-address 192.168.11.1 192.168.11.9</code>
+  Si une seule adresse est à exclure : <code>ip dhcp excluded-address 192.168.14.1</code><br>
+  Si une plage : <code>ip dhcp excluded-address 192.168.14.1 192.168.14.9</code>
 </div>
 
 <h2>4.3 Étape 2 — Créer les pools DHCP par VLAN</h2>
@@ -473,33 +466,33 @@ Router(config)# <span class="cm-val">end</span>
 <p>Un <strong>pool DHCP</strong> définit les paramètres attribués aux clients d'un VLAN donné. On crée un pool distinct pour chaque VLAN qui utilise DHCP.</p>
 
 <div class="cli">
-<span class="cm-titre">Pool DHCP — VLAN 11 Administration Apt</span>
+<span class="cm-titre">Pool DHCP — VLAN 14 Administration Apt</span>
 
-Router(config)# <span class="cm-val">ip dhcp pool VLAN11-Admin-Apt</span>           <span class="cm-com">← nom du pool (sans espace)</span>
-Router(dhcp-config)# <span class="cm-val">network 192.168.11.0 255.255.255.240</span>  <span class="cm-com">← réseau concerné + masque</span>
-Router(dhcp-config)# <span class="cm-val">default-router 192.168.11.1</span>           <span class="cm-com">← passerelle distribuée aux clients</span>
-Router(dhcp-config)# <span class="cm-val">dns-server 192.168.15.2</span>               <span class="cm-com">← serveur DNS interne (VLAN Serveurs)</span>
+Router(config)# <span class="cm-val">ip dhcp pool VLAN14-Admin-Apt</span>           <span class="cm-com">← nom du pool (sans espace)</span>
+Router(dhcp-config)# <span class="cm-val">network 192.168.14.0 255.255.255.240</span>  <span class="cm-com">← réseau concerné + masque</span>
+Router(dhcp-config)# <span class="cm-val">default-router 192.168.14.1</span>           <span class="cm-com">← passerelle distribuée aux clients</span>
+Router(dhcp-config)# <span class="cm-val">dns-server 192.168.15.3</span>               <span class="cm-com">← serveur DNS interne (VLAN Serveurs)</span>
 Router(dhcp-config)# <span class="cm-val">lease 0 8 0</span>                           <span class="cm-com">← bail : 0 jours, 8 heures, 0 minutes</span>
 Router(dhcp-config)# <span class="cm-val">exit</span>
 </div>
 
 <div class="cli">
-<span class="cm-titre">Pool DHCP — VLAN 12 Personnel Accueil Apt</span>
+<span class="cm-titre">Pool DHCP — VLAN 11 Personnel Apt</span>
 
-Router(config)# <span class="cm-val">ip dhcp pool VLAN12-Accueil-Apt</span>
-Router(dhcp-config)# <span class="cm-val">network 192.168.12.0 255.255.255.224</span>  <span class="cm-com">← /27 = 255.255.255.224</span>
-Router(dhcp-config)# <span class="cm-val">default-router 192.168.12.1</span>
-Router(dhcp-config)# <span class="cm-val">dns-server 192.168.15.2</span>
+Router(config)# <span class="cm-val">ip dhcp pool VLAN11-Personnel-Apt</span>
+Router(dhcp-config)# <span class="cm-val">network 192.168.11.0 255.255.255.192</span>  <span class="cm-com">← /26 = 255.255.255.192</span>
+Router(dhcp-config)# <span class="cm-val">default-router 192.168.11.1</span>
+Router(dhcp-config)# <span class="cm-val">dns-server 192.168.15.3</span>
 Router(dhcp-config)# <span class="cm-val">lease 0 8 0</span>
 Router(dhcp-config)# <span class="cm-val">exit</span>
 </div>
 
 <div class="cli">
-<span class="cm-titre">Pool DHCP — VLAN 13 Clients WiFi Apt</span>
+<span class="cm-titre">Pool DHCP — VLAN 32 Clients WiFi Saignon (routeur de Saignon)</span>
 
-Router(config)# <span class="cm-val">ip dhcp pool VLAN13-WiFi-Apt</span>
-Router(dhcp-config)# <span class="cm-val">network 192.168.13.0 255.255.255.128</span>  <span class="cm-com">← /25 = 255.255.255.128</span>
-Router(dhcp-config)# <span class="cm-val">default-router 192.168.13.1</span>
+Router-Saig(config)# <span class="cm-val">ip dhcp pool VLAN32-WiFi-Saignon</span>
+Router(dhcp-config)# <span class="cm-val">network 192.168.32.0 255.255.255.128</span>  <span class="cm-com">← /25 = 255.255.255.128</span>
+Router(dhcp-config)# <span class="cm-val">default-router 192.168.32.1</span>
 Router(dhcp-config)# <span class="cm-val">dns-server 8.8.8.8</span>                   <span class="cm-com">← DNS public pour les invités WiFi</span>
 Router(dhcp-config)# <span class="cm-val">lease 0 2 0</span>                           <span class="cm-com">← bail court : 2h pour les clients de passage</span>
 Router(dhcp-config)# <span class="cm-val">exit</span>
@@ -517,11 +510,11 @@ Router(dhcp-config)# <span class="cm-val">exit</span>
 
 <div class="exercice">
   <div class="exercice-titre">Exercice 4 — Rédiger des commandes DHCP</div>
-  <label class="qlabel">Q4.1 — Rédigez la commande d'exclusion pour le VLAN 13 Clients WiFi, en excluant la passerelle (.1), l'adresse du point d'accès WiFi (.2) et les 7 adresses suivantes.</label>
+  <label class="qlabel">Q4.1 — Rédigez la commande d'exclusion pour le VLAN 32 Clients WiFi de Saignon, en excluant la passerelle (.1), l'adresse du point d'accès WiFi (.2) et les 7 adresses suivantes.</label>
   <textarea class="rep rep-xs" id="q4-1" placeholder="ip dhcp excluded-address …"></textarea>
-  <label class="qlabel">Q4.2 — Complétez les commandes manquantes pour créer le pool DHCP du VLAN 12 (Personnel Accueil Apt, réseau 192.168.12.0/27, passerelle .1, DNS interne 192.168.15.2, bail 8h) :</label>
+  <label class="qlabel">Q4.2 — Complétez les commandes manquantes pour créer le pool DHCP du VLAN 11 (Personnel Apt, réseau 192.168.11.0/26, passerelle .1, DNS interne 192.168.15.3, bail 8h) :</label>
   <textarea class="rep rep-md" id="q4-2" placeholder="Router(config)# ip dhcp pool …&#10;Router(dhcp-config)# network …&#10;Router(dhcp-config)# default-router …&#10;Router(dhcp-config)# dns-server …&#10;Router(dhcp-config)# lease …"></textarea>
-  <label class="qlabel">Q4.3 — Pourquoi utilise-t-on le DNS public 8.8.8.8 pour le VLAN Clients WiFi, alors qu'on utilise le DNS interne 192.168.15.2 pour le personnel ?</label>
+  <label class="qlabel">Q4.3 — Pourquoi utilise-t-on le DNS public 8.8.8.8 pour le VLAN Clients WiFi, alors qu'on utilise le DNS interne 192.168.15.3 pour le personnel ?</label>
   <textarea class="rep rep-sm" id="q4-3" placeholder="Votre réponse…"></textarea>
 </div>
 
@@ -537,7 +530,7 @@ Router(dhcp-config)# <span class="cm-val">exit</span>
 <p>La solution : la <strong>réservation DHCP</strong>. On associe l'<strong>adresse MAC</strong> (l'identifiant matériel unique) d'un équipement à une adresse IP fixe. Chaque fois que cet équipement demande une adresse, le serveur DHCP lui donne toujours la même.</p>
 
 <div class="mise-en-situation">
-  <strong>Exemple Provence Évasion :</strong> L'imprimante réseau du VLAN 12 (Accueil Apt) doit toujours avoir l'adresse 192.168.12.5 pour que tous les postes puissent l'atteindre. Son adresse MAC est <code>0050.7966.6800</code>. On crée une réservation DHCP pour garantir cette attribution.
+  <strong>Exemple Provence Évasion :</strong> L'imprimante réseau du VLAN 11 (Personnel Apt) doit toujours avoir l'adresse 192.168.11.5 pour que tous les postes puissent l'atteindre. Son adresse MAC est <code>0050.7966.6800</code>. On crée une réservation DHCP pour garantir cette attribution.
 </div>
 
 <h2>5.2 Commandes de réservation sur Cisco IOS</h2>
@@ -545,25 +538,25 @@ Router(dhcp-config)# <span class="cm-val">exit</span>
 <p>Dans Packet Tracer et sur IOS, une réservation se configure comme un pool DHCP spécial, avec la commande <strong>host</strong> (à la place de <em>network</em>) et la commande <strong>hardware-address</strong> pour préciser l'adresse MAC.</p>
 
 <div class="cli">
-<span class="cm-titre">Réservation DHCP — Imprimante VLAN 12 (Accueil Apt)</span>
+<span class="cm-titre">Réservation DHCP — Imprimante VLAN 11 (Personnel Apt)</span>
 
-Router(config)# <span class="cm-val">ip dhcp pool RESERV-Imprimante-Accueil</span>
-Router(dhcp-config)# <span class="cm-val">host 192.168.12.5 255.255.255.224</span>       <span class="cm-com">← adresse réservée + masque</span>
+Router(config)# <span class="cm-val">ip dhcp pool RESERV-Imprimante-Personnel</span>
+Router(dhcp-config)# <span class="cm-val">host 192.168.11.5 255.255.255.192</span>       <span class="cm-com">← adresse réservée + masque</span>
 Router(dhcp-config)# <span class="cm-val">hardware-address 0050.7966.6800</span>          <span class="cm-com">← adresse MAC de l'imprimante</span>
-Router(dhcp-config)# <span class="cm-val">default-router 192.168.12.1</span>
-Router(dhcp-config)# <span class="cm-val">dns-server 192.168.15.2</span>
+Router(dhcp-config)# <span class="cm-val">default-router 192.168.11.1</span>
+Router(dhcp-config)# <span class="cm-val">dns-server 192.168.15.3</span>
 Router(dhcp-config)# <span class="cm-val">exit</span>
 </div>
 
 <div class="attention">
-  <strong>Important :</strong> L'adresse réservée (ici 192.168.12.5) doit <strong>aussi figurer dans les exclusions</strong> du pool général du VLAN 12, sinon le routeur pourrait l'attribuer à un autre client avant que l'imprimante ne se connecte. Vérifiez toujours la cohérence entre exclusions et réservations.
+  <strong>Important :</strong> L'adresse réservée (ici 192.168.11.5) doit <strong>aussi figurer dans les exclusions</strong> du pool général du VLAN 11, sinon le routeur pourrait l'attribuer à un autre client avant que l'imprimante ne se connecte. Vérifiez toujours la cohérence entre exclusions et réservations.
 </div>
 
 <div class="exercice">
   <div class="exercice-titre">Exercice 5 — Créer une réservation</div>
-  <label class="qlabel">Q5.1 — Une caméra IP de surveillance du hall d'Apt (VLAN 14, adresse MAC 0060.3E9A.1200) doit toujours recevoir l'adresse 192.168.14.10 via DHCP. Rédigez les commandes IOS complètes pour créer cette réservation.</label>
+  <label class="qlabel">Q5.1 — Le poste d'administration réseau d'Apt (VLAN 14, adresse MAC 0060.3E9A.1200) doit toujours recevoir l'adresse 192.168.14.12 via DHCP. Rédigez les commandes IOS complètes pour créer cette réservation.</label>
   <textarea class="rep rep-md" id="q5-1" placeholder="Router(config)# ip dhcp pool …&#10;Router(dhcp-config)# host …&#10;Router(dhcp-config)# hardware-address …&#10;…"></textarea>
-  <label class="qlabel">Q5.2 — Quelle commande d'exclusion complémentaire faudra-t-il ajouter (ou vérifier) pour que cette adresse 192.168.14.10 ne soit jamais attribuée à un autre équipement ?</label>
+  <label class="qlabel">Q5.2 — Quelle commande d'exclusion complémentaire faudra-t-il ajouter (ou vérifier) pour que cette adresse 192.168.14.12 ne soit jamais attribuée à un autre équipement ?</label>
   <textarea class="rep rep-xs" id="q5-2" placeholder="ip dhcp excluded-address …"></textarea>
 </div>
 
@@ -583,10 +576,10 @@ Router(dhcp-config)# <span class="cm-val">exit</span>
 Router# <span class="cm-val">show ip dhcp binding</span>
 <span class="cm-com">
 IP address       Client-ID / HW addr   Lease expiration        Type
-192.168.12.10    0060.3E9A.1100        Jun 15 2026 10:00 AM    Automatic
-192.168.12.11    0060.3E9A.1101        Jun 15 2026 10:05 AM    Automatic
-192.168.12.5     0050.7966.6800        Infinite                Manual
-192.168.13.10    0060.5C4A.0001        Jun 15 2026 09:00 AM    Automatic</span>
+192.168.11.10    0060.3E9A.1100        Jun 15 2026 10:00 AM    Automatic
+192.168.11.11    0060.3E9A.1101        Jun 15 2026 10:05 AM    Automatic
+192.168.11.5     0050.7966.6800        Infinite                Manual
+192.168.14.10    0060.5C4A.0001        Jun 15 2026 09:00 AM    Automatic</span>
 
 <span class="cm-com">─── Voir les statistiques DHCP (paquets échangés, erreurs) ───</span>
 Router# <span class="cm-val">show ip dhcp statistics</span>
@@ -614,9 +607,9 @@ FastEthernet0 Connection:(default port)
    Connection-specific DNS Suffix..:
    Link-local IPv6 Address.........: FE80::201:97FF:FE5E:B401
    IPv6 Address....................: ::
-   IPv4 Address....................: 192.168.12.10
-   Subnet Mask.....................: 255.255.255.224
-   Default Gateway.................: 192.168.12.1</span>
+   IPv4 Address....................: 192.168.11.10
+   Subnet Mask.....................: 255.255.255.192
+   Default Gateway.................: 192.168.11.1</span>
 
 C:\> <span class="cm-val">ipconfig /release</span>   <span class="cm-com">← libère le bail actuel (force un renouvellement)</span>
 C:\> <span class="cm-val">ipconfig /renew</span>    <span class="cm-com">← demande un nouveau bail (redéclenche DORA)</span>
@@ -657,9 +650,9 @@ C:\> <span class="cm-val">ipconfig /renew</span>    <span class="cm-com">← dem
 
 <div class="exercice">
   <div class="exercice-titre">Exercice 6 — Lecture de show ip dhcp binding</div>
-  <label class="qlabel">Q6.1 — Après avoir configuré les pools DHCP du site d'Apt, vous tapez <code>show ip dhcp binding</code> et vous observez que l'adresse 192.168.12.5 est marquée "Manual" alors que toutes les autres sont "Automatic". Qu'est-ce que cela signifie ?</label>
+  <label class="qlabel">Q6.1 — Après avoir configuré les pools DHCP du site d'Apt, vous tapez <code>show ip dhcp binding</code> et vous observez que l'adresse 192.168.11.5 est marquée "Manual" alors que toutes les autres sont "Automatic". Qu'est-ce que cela signifie ?</label>
   <textarea class="rep rep-sm" id="q6-1" placeholder="Votre réponse…"></textarea>
-  <label class="qlabel">Q6.2 — Un PC du VLAN 12 démarre et obtient l'adresse 169.254.87.33. Listez les causes possibles et les vérifications à effectuer (au moins 3).</label>
+  <label class="qlabel">Q6.2 — Un PC du VLAN 11 démarre et obtient l'adresse 169.254.87.33. Listez les causes possibles et les vérifications à effectuer (au moins 3).</label>
   <textarea class="rep rep-md" id="q6-2" placeholder="1. …&#10;2. …&#10;3. …"></textarea>
   <label class="qlabel">Q6.3 — Vous souhaitez forcer un client Packet Tracer à redemander une adresse IP au serveur DHCP. Quelle séquence de commandes utilisez-vous dans l'invite de commandes du PC ?</label>
   <textarea class="rep rep-xs" id="q6-3" placeholder="Commandes …"></textarea>
@@ -680,44 +673,35 @@ C:\> <span class="cm-val">ipconfig /renew</span>    <span class="cm-com">← dem
 Router# <span class="cm-val">configure terminal</span>
 
 <span class="cm-com">══ ÉTAPE 1 : Exclusions ══</span>
+Router(config)# <span class="cm-val">ip dhcp excluded-address 192.168.14.1 192.168.14.9</span>
 Router(config)# <span class="cm-val">ip dhcp excluded-address 192.168.11.1 192.168.11.9</span>
-Router(config)# <span class="cm-val">ip dhcp excluded-address 192.168.12.1 192.168.12.9</span>
-Router(config)# <span class="cm-val">ip dhcp excluded-address 192.168.13.1 192.168.13.9</span>
 
-<span class="cm-com">══ ÉTAPE 2 : Pool VLAN 11 Administration ══</span>
-Router(config)# <span class="cm-val">ip dhcp pool VLAN11-Admin-Apt</span>
-Router(dhcp-config)# <span class="cm-val">network 192.168.11.0 255.255.255.240</span>
+<span class="cm-com">══ ÉTAPE 2 : Pool VLAN 14 Administration ══</span>
+Router(config)# <span class="cm-val">ip dhcp pool VLAN14-Admin-Apt</span>
+Router(dhcp-config)# <span class="cm-val">network 192.168.14.0 255.255.255.240</span>
+Router(dhcp-config)# <span class="cm-val">default-router 192.168.14.1</span>
+Router(dhcp-config)# <span class="cm-val">dns-server 192.168.15.3</span>
+Router(dhcp-config)# <span class="cm-val">lease 0 8 0</span>
+Router(dhcp-config)# <span class="cm-val">exit</span>
+
+<span class="cm-com">══ ÉTAPE 3 : Pool VLAN 11 Personnel ══</span>
+Router(config)# <span class="cm-val">ip dhcp pool VLAN11-Personnel-Apt</span>
+Router(dhcp-config)# <span class="cm-val">network 192.168.11.0 255.255.255.192</span>
 Router(dhcp-config)# <span class="cm-val">default-router 192.168.11.1</span>
-Router(dhcp-config)# <span class="cm-val">dns-server 192.168.15.2</span>
+Router(dhcp-config)# <span class="cm-val">dns-server 192.168.15.3</span>
 Router(dhcp-config)# <span class="cm-val">lease 0 8 0</span>
 Router(dhcp-config)# <span class="cm-val">exit</span>
 
-<span class="cm-com">══ ÉTAPE 3 : Pool VLAN 12 Accueil ══</span>
-Router(config)# <span class="cm-val">ip dhcp pool VLAN12-Accueil-Apt</span>
-Router(dhcp-config)# <span class="cm-val">network 192.168.12.0 255.255.255.224</span>
-Router(dhcp-config)# <span class="cm-val">default-router 192.168.12.1</span>
-Router(dhcp-config)# <span class="cm-val">dns-server 192.168.15.2</span>
-Router(dhcp-config)# <span class="cm-val">lease 0 8 0</span>
-Router(dhcp-config)# <span class="cm-val">exit</span>
-
-<span class="cm-com">══ ÉTAPE 4 : Pool VLAN 13 Clients WiFi ══</span>
-Router(config)# <span class="cm-val">ip dhcp pool VLAN13-WiFi-Apt</span>
-Router(dhcp-config)# <span class="cm-val">network 192.168.13.0 255.255.255.128</span>
-Router(dhcp-config)# <span class="cm-val">default-router 192.168.13.1</span>
-Router(dhcp-config)# <span class="cm-val">dns-server 8.8.8.8</span>
-Router(dhcp-config)# <span class="cm-val">lease 0 2 0</span>
-Router(dhcp-config)# <span class="cm-val">exit</span>
-
-<span class="cm-com">══ ÉTAPE 5 : Réservation imprimante VLAN 12 ══</span>
-Router(config)# <span class="cm-val">ip dhcp excluded-address 192.168.12.5</span>          <span class="cm-com">← exclure avant de réserver</span>
-Router(config)# <span class="cm-val">ip dhcp pool RESERV-Imprimante-Accueil</span>
-Router(dhcp-config)# <span class="cm-val">host 192.168.12.5 255.255.255.224</span>
+<span class="cm-com">══ ÉTAPE 4 : Réservation imprimante VLAN 11 ══</span>
+Router(config)# <span class="cm-val">ip dhcp excluded-address 192.168.11.5</span>          <span class="cm-com">← exclure avant de réserver</span>
+Router(config)# <span class="cm-val">ip dhcp pool RESERV-Imprimante-Personnel</span>
+Router(dhcp-config)# <span class="cm-val">host 192.168.11.5 255.255.255.192</span>
 Router(dhcp-config)# <span class="cm-val">hardware-address 0050.7966.6800</span>
-Router(dhcp-config)# <span class="cm-val">default-router 192.168.12.1</span>
-Router(dhcp-config)# <span class="cm-val">dns-server 192.168.15.2</span>
+Router(dhcp-config)# <span class="cm-val">default-router 192.168.11.1</span>
+Router(dhcp-config)# <span class="cm-val">dns-server 192.168.15.3</span>
 Router(dhcp-config)# <span class="cm-val">exit</span>
 
-<span class="cm-com">══ ÉTAPE 6 : Sauvegarde ══</span>
+<span class="cm-com">══ ÉTAPE 5 : Sauvegarde ══</span>
 Router(config)# <span class="cm-val">end</span>
 Router# <span class="cm-val">write memory</span>                                            <span class="cm-com">← sauvegarde obligatoire !</span>
 Router# <span class="cm-val">show ip dhcp pool</span>                                        <span class="cm-com">← vérification finale</span>
@@ -843,13 +827,13 @@ Router# <span class="cm-val">show ip dhcp pool</span>                           
   <label class="qlabel">ES.1 — Rédigez toutes les commandes d'exclusion nécessaires (VLANs 21, 22, 24 — pensez à la passerelle et aux adresses réservées avant la plage DHCP).</label>
   <textarea class="rep rep-md" id="es1" placeholder="ip dhcp excluded-address …&#10;ip dhcp excluded-address …&#10;ip dhcp excluded-address …"></textarea>
 
-  <label class="qlabel">ES.2 — Rédigez la configuration complète du pool DHCP pour le VLAN 21 (Personnel Roussillon). DNS interne : 192.168.15.2 (site d'Apt).</label>
+  <label class="qlabel">ES.2 — Rédigez la configuration complète du pool DHCP pour le VLAN 21 (Personnel Roussillon). DNS interne : 192.168.15.3 (site d'Apt).</label>
   <textarea class="rep rep-md" id="es2" placeholder="Router(config)# ip dhcp pool …&#10;…"></textarea>
 
   <label class="qlabel">ES.3 — Rédigez la configuration complète du pool DHCP pour le VLAN 22 (Clients WiFi Roussillon). DNS : 8.8.8.8 pour les invités.</label>
   <textarea class="rep rep-md" id="es3" placeholder="Router(config)# ip dhcp pool …&#10;…"></textarea>
 
-  <label class="qlabel">ES.4 — Rédigez la configuration complète du pool DHCP pour le VLAN 24 (Administration Roussillon). DNS interne : 192.168.15.2.</label>
+  <label class="qlabel">ES.4 — Rédigez la configuration complète du pool DHCP pour le VLAN 24 (Administration Roussillon). DNS interne : 192.168.15.3.</label>
   <textarea class="rep rep-md" id="es4" placeholder="Router(config)# ip dhcp pool …&#10;…"></textarea>
 
   <label class="qlabel">ES.5 — Le NAS (stockage réseau) du VLAN 21 doit toujours recevoir l'adresse 192.168.21.5. Son adresse MAC est 0090.2B3C.4D01. Créez la réservation DHCP complète.</label>

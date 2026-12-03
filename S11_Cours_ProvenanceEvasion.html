@@ -73,6 +73,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 .schema-box .sch-titre{font-family:'Roboto',sans-serif;font-weight:700;color:var(--marine);font-size:13px;margin-bottom:10px;}
 .securite-box{border:2px solid var(--vert);background:#f6fbed;border-radius:8px;padding:12px 16px;margin:12px 0 16px;font-size:12px;line-height:1.75;}
 .securite-box .sec-titre{font-family:'Roboto',sans-serif;font-weight:700;color:#4a7a1a;font-size:13px;margin-bottom:6px;}
+.indice{display:block;font-size:11.5px;line-height:1.55;color:#1E3A5F;background:#f6fbed;border-left:3px solid #8BC34A;padding:5px 10px;margin:3px 0 8px;border-radius:0 4px 4px 0;}.indice b{color:#4a7a1a;}
 </style>
 </head>
 <body>
@@ -154,35 +155,34 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h2>2.2 Les commandes show : lire l'état d'un équipement</h2>
 <p>Les commandes <code>show</code> sur un équipement Cisco affichent son état courant sans rien modifier. Elles sont la base de tout diagnostic.</p>
 
-<div class="cli"><span class="cm-titre"># Commandes de diagnostic — exemples sur R-Apt</span>
-<span class="cm-prompt">R-Apt#</span> ping 192.168.20.10
-<span class="cm-com">Sending 5, 100-byte ICMP Echos to 192.168.20.10, timeout is 2 seconds:</span>
+<div class="cli"><span class="cm-titre"># Commandes de diagnostic — exemples sur Router-Apt</span>
+<span class="cm-prompt">Router-Apt#</span> ping 192.168.21.10
+<span class="cm-com">Sending 5, 100-byte ICMP Echos to 192.168.21.10, timeout is 2 seconds:</span>
 <span class="cm-val">!!!!!</span>
 <span class="cm-com">Success rate is 100 percent (5/5), round-trip min/avg/max = 1/2/4 ms</span>
 
-<span class="cm-prompt">R-Apt#</span> traceroute 192.168.40.10
-<span class="cm-com">Tracing the route to 192.168.40.10</span>
-  1 <span class="cm-val">192.168.14.1</span> 1 msec 0 msec 1 msec
-  2 <span class="cm-val">10.0.14.2</span> 2 msec 1 msec 2 msec
-  3 <span class="cm-val">192.168.40.10</span> 3 msec 2 msec 3 msec
+<span class="cm-prompt">Router-Apt#</span> traceroute 192.168.41.10
+<span class="cm-com">Tracing the route to 192.168.41.10</span>
+  1 <span class="cm-val">10.0.0.10</span> 2 msec 1 msec 2 msec
+  2 <span class="cm-val">192.168.41.10</span> 3 msec 2 msec 3 msec
 
-<span class="cm-prompt">R-Apt#</span> show ip interface brief
+<span class="cm-prompt">Router-Apt#</span> show ip interface brief
 <span class="cm-com">Interface              IP-Address      OK? Method Status   Protocol</span>
-GigabitEthernet0/0     192.168.10.1    YES manual up       up
-Serial0/0/0            10.0.12.1       YES manual up       up
+GigabitEthernet0/0.11  192.168.11.1    YES manual up       up
+Serial0/0/0            10.0.0.1        YES manual up       up
 
-<span class="cm-prompt">R-Apt#</span> show ip ssh
+<span class="cm-prompt">Router-Apt#</span> show ip ssh
 <span class="cm-com">SSH Enabled - version 2.0</span>
 
-<span class="cm-prompt">R-Apt#</span> show access-lists INTER-SITES-SEC
+<span class="cm-prompt">Router-Apt#</span> show access-lists INTER-SITES-SEC
 <span class="cm-com">Extended IP access list INTER-SITES-SEC</span>
-  10 deny ip 192.168.24.0 0.0.0.255 192.168.10.0 0.0.0.255 (<span class="cm-val">14 matches</span>)
+  10 deny ip 192.168.22.0 0.0.0.127 192.168.15.0 0.0.0.15 (<span class="cm-val">14 matches</span>)
   20 permit ip any any (<span class="cm-val">238 matches</span>)
 </div>
 
 <div class="exercice">
   <div class="exercice-titre">Exercice 2 — Lire des sorties de diagnostic</div>
-  <label class="qlabel">Q2.1 — Dans la sortie de <code>traceroute</code> ci-dessus, combien de routeurs intermédiaires sont traversés entre R-Apt et 192.168.40.10 ? Justifiez avec les adresses affichées.</label>
+  <label class="qlabel">Q2.1 — Dans la sortie de <code>traceroute</code> ci-dessus, combien de routeurs intermédiaires sont traversés entre Router-Apt et 192.168.41.10 ? Justifiez avec les adresses affichées.</label>
   <textarea class="rep rep-sm" id="ex2-q1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q2.2 — La sortie de <code>show access-lists</code> indique 14 matches sur la première règle <code>deny</code>. Que pouvez-vous en déduire sur l'activité du réseau, en lien avec le contexte VLAN WiFi (24) → Serveurs (10) ?</label>
   <textarea class="rep rep-sm" id="ex2-q2" placeholder="Votre réponse…"></textarea>
@@ -199,10 +199,10 @@ Serial0/0/0            10.0.12.1       YES manual up       up
 
 <table class="data-table">
   <tr><th>ID</th><th>Test</th><th>Résultat attendu</th><th>Résultat obtenu</th><th>Statut</th></tr>
-  <tr><td class="center">T01</td><td class="left">Ping PC-Accueil-Apt (VLAN 10) → Serveur DNS (VLAN 10)</td><td class="left">Réponse ICMP, 0 % de perte</td><td class="left">5/5 réponses reçues</td><td class="center">Conforme</td></tr>
-  <tr><td class="center">T02</td><td class="left">Connexion SSH depuis PC-Admin-1 vers SW-Roussillon</td><td class="left">Authentification réussie, session chiffrée</td><td class="left">Connexion établie en SSHv2</td><td class="center">Conforme</td></tr>
-  <tr><td class="center">T03</td><td class="left">Ping VLAN 24 (WiFi clients, Apt) → VLAN 10 (Serveurs, Apt)</td><td class="left">Échec — paquet bloqué par l'ACL de sécurité</td><td class="left">Délai d'attente dépassé (timeout)</td><td class="center">Conforme</td></tr>
-  <tr><td class="center">T04</td><td class="left">Connexion Telnet vers R-Apt</td><td class="left">Échec — Telnet désactivé sur les lignes vty</td><td class="left">Connexion refusée</td><td class="center">Conforme</td></tr>
+  <tr><td class="center">T01</td><td class="left">Ping PC-Accueil-Apt (VLAN 11) → Serveur DNS (VLAN 15)</td><td class="left">Réponse ICMP, 0 % de perte</td><td class="left">5/5 réponses reçues</td><td class="center">Conforme</td></tr>
+  <tr><td class="center">T02</td><td class="left">Connexion SSH depuis PC-Admin-1 vers SW-Rous</td><td class="left">Authentification réussie, session chiffrée</td><td class="left">Connexion établie en SSHv2</td><td class="center">Conforme</td></tr>
+  <tr><td class="center">T03</td><td class="left">Ping VLAN 22 (WiFi clients, Roussillon) → VLAN 15 (Serveurs, Apt)</td><td class="left">Échec — paquet bloqué par l'ACL de sécurité</td><td class="left">Délai d'attente dépassé (timeout)</td><td class="center">Conforme</td></tr>
+  <tr><td class="center">T04</td><td class="left">Connexion Telnet vers Router-Apt</td><td class="left">Échec — Telnet désactivé sur les lignes vty</td><td class="left">Connexion refusée</td><td class="center">Conforme</td></tr>
 </table>
 
 <div class="attention">

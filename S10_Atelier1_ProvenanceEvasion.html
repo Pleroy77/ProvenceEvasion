@@ -87,6 +87,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 .test-table td{border:1px solid #c0d0e0;padding:6px 8px;vertical-align:middle;}
 .test-table tr:nth-child(even) td{background:var(--ciel-bg);}
 .test-table td select,.test-table td input[type=text]{width:100%;border:1px solid #c8d8e8;border-radius:3px;padding:3px 6px;font-family:'Montserrat',sans-serif;font-size:11px;}
+.indice{display:block;font-size:11.5px;line-height:1.55;color:#1E3A5F;background:#f6fbed;border-left:3px solid #8BC34A;padding:5px 10px;margin:3px 0 8px;border-radius:0 4px 4px 0;}.indice b{color:#4a7a1a;}
 </style>
 </head>
 <body>
@@ -143,7 +144,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <div class="retenir-titre">Objectifs de l'Atelier 1</div>
   <ul>
     <li>Récupérer la topologie Packet Tracer complète des 4 sites interconnectés (produite à l'issue de S6)</li>
-    <li>Configurer SSH en détail sur le routeur et le switch d'Apt (R-Apt, SW-Apt)</li>
+    <li>Configurer SSH en détail sur le routeur et le switch d'Apt (Router-Apt, SW-Apt)</li>
     <li>Appliquer la même procédure aux 3 autres sites (Roussillon, Saignon, Cucuron)</li>
     <li>Désactiver Telnet sur l'ensemble des 8 équipements</li>
     <li>Tester les connexions SSH depuis un poste d'administration</li>
@@ -152,7 +153,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="consigne">
-  <strong>Consigne :</strong> Ouvrez votre fichier de topologie complète des 4 sites interconnectés (produit à la fin de S6). Sauvegardez-le immédiatement sous le nouveau nom <strong>PE_Complet_S10_Atelier1.pkt</strong> avant toute modification.
+  <strong>Consigne :</strong> Ouvrez votre fichier <strong>PE_S9A2_[Nom]_[Prenom].pkt</strong> (fin de S9 : 4 sites interconnectés, DNS, NAS et ACL en place). Sauvegardez-le immédiatement sous le nouveau nom <strong>PE_S10A1_[Nom]_[Prenom].pkt</strong> avant toute modification.
 </div>
 
 <hr class="sep">
@@ -164,14 +165,14 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <table class="data-table">
   <tr><th>Site</th><th>Équipement</th><th>Nom (hostname à donner)</th><th>Adresse de gestion</th></tr>
-  <tr><td rowspan="2">Apt (siège)</td><td>Routeur</td><td class="left">R-Apt</td><td class="center">192.168.14.1</td></tr>
+  <tr><td rowspan="2">Apt (siège)</td><td>Routeur</td><td class="left">Router-Apt</td><td class="center">192.168.14.1</td></tr>
   <tr><td>Switch</td><td class="left">SW-Apt</td><td class="center">192.168.14.2</td></tr>
-  <tr><td rowspan="2">Roussillon</td><td>Routeur</td><td class="left">R-Roussillon</td><td class="center">192.168.24.1</td></tr>
-  <tr><td>Switch</td><td class="left">SW-Roussillon</td><td class="center">192.168.24.2</td></tr>
-  <tr><td rowspan="2">Saignon</td><td>Routeur</td><td class="left">R-Saignon</td><td class="center">192.168.34.1</td></tr>
-  <tr><td>Switch</td><td class="left">SW-Saignon</td><td class="center">192.168.34.2</td></tr>
-  <tr><td rowspan="2">Cucuron</td><td>Routeur</td><td class="left">R-Cucuron</td><td class="center">192.168.44.1</td></tr>
-  <tr><td>Switch</td><td class="left">SW-Cucuron</td><td class="center">192.168.44.2</td></tr>
+  <tr><td rowspan="2">Roussillon</td><td>Routeur</td><td class="left">Router-Rous</td><td class="center">192.168.24.1</td></tr>
+  <tr><td>Switch</td><td class="left">SW-Rous</td><td class="center">192.168.24.2</td></tr>
+  <tr><td rowspan="2">Saignon</td><td>Routeur</td><td class="left">Router-Saig</td><td class="center">192.168.34.1</td></tr>
+  <tr><td>Switch</td><td class="left">SW-Saig</td><td class="center">192.168.34.2</td></tr>
+  <tr><td rowspan="2">Cucuron</td><td>Routeur</td><td class="left">Router-Cuc</td><td class="center">192.168.44.1</td></tr>
+  <tr><td>Switch</td><td class="left">SW-Cuc</td><td class="center">192.168.44.2</td></tr>
 </table>
 
 <div class="exercice">
@@ -187,14 +188,15 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <!-- ══ PARTIE 3 ══ -->
 <h1>3. Configuration SSH détaillée — équipements du siège (Apt)</h1>
 
-<h2>3.1 Routeur R-Apt</h2>
+<h2>3.1 Routeur Router-Apt</h2>
 
 <div class="pt-step"><span class="pt-num">Étape 1</span> Cliquez sur le routeur d'Apt dans Packet Tracer → onglet CLI. Passez en mode configuration globale.</div>
 
 <div class="exercice">
-  <div class="exercice-titre">À faire — SSH sur R-Apt</div>
-  <label class="qlabel">Écrivez la séquence complète de commandes pour configurer SSH version 2 sur R-Apt : hostname <code>R-Apt</code>, domaine <code>provence-evasion.local</code>, clé RSA 1024 bits, utilisateur <code>admin</code> avec mot de passe sécurisé, restriction des lignes vty au SSH, login local, déconnexion automatique après 5 minutes d'inactivité :</label>
-  <textarea class="rep rep-lg" id="ex3-cmd-routeur" placeholder="Router&gt; enable&#10;Router# configure terminal&#10;Router(config)# hostname R-Apt&#10;…"></textarea>
+  <div class="exercice-titre">À faire — SSH sur Router-Apt</div>
+  <label class="qlabel">Écrivez la séquence complète de commandes pour configurer SSH version 2 sur Router-Apt : hostname <code>Router-Apt</code>, domaine <code>provence-evasion.local</code>, clé RSA 1024 bits, utilisateur <code>admin</code> avec mot de passe sécurisé, restriction des lignes vty au SSH, login local, déconnexion automatique après 5 minutes d'inactivité :</label>
+  <div class="indice"><b>Indice —</b> SSH exige un nom d'hôte et un nom de domaine avant de générer la clé RSA (<code>crypto key generate rsa</code>, 1024 bits minimum pour SSH v2). Ensuite : <code>ip ssh version 2</code>, un utilisateur local, et sur <code>line vty 0 4</code> : <code>login local</code> et <code>transport input ssh</code>.</div>
+  <textarea class="rep rep-lg" id="ex3-cmd-routeur" placeholder="Router&gt; enable&#10;Router# configure terminal&#10;Router(config)# hostname Router-Apt&#10;…"></textarea>
   <label class="qlabel">Q3.1 — Après <code>show ip ssh</code>, quelles informations indiquent que SSH est bien actif et en version 2 ?</label>
   <textarea class="rep rep-sm" id="ex3-q1" placeholder="Votre réponse…"></textarea>
 </div>
@@ -214,16 +216,16 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="pt-step"><span class="pt-num">Étape 3</span> Depuis PC-Admin-1 (Apt), tentez une connexion Telnet vers 192.168.14.1, puis une connexion SSH vers la même adresse.</div>
 
 <div class="exercice">
-  <div class="exercice-titre">Premiers tests — R-Apt</div>
+  <div class="exercice-titre">Premiers tests — Router-Apt</div>
   <table class="test-table">
     <tr><th>Commande testée</th><th>Cible</th><th>Résultat</th><th>Explication</th></tr>
     <tr>
-      <td>telnet 192.168.14.1</td><td>R-Apt</td>
+      <td>telnet 192.168.14.1</td><td>Router-Apt</td>
       <td><select id="t1-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="t1-exp" placeholder="transport input ssh interdit…"></td>
     </tr>
     <tr>
-      <td>ssh -l admin 192.168.14.1</td><td>R-Apt</td>
+      <td>ssh -l admin 192.168.14.1</td><td>Router-Apt</td>
       <td><select id="t2-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="t2-exp" placeholder="…"></td>
     </tr>
@@ -241,9 +243,9 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <strong>Consigne :</strong> Répétez exactement la même procédure (hostname, domain-name, clé RSA, utilisateur, restriction SSH, login local, exec-timeout) sur les 6 équipements restants : routeurs et switches de Roussillon, Saignon et Cucuron. Adaptez uniquement le hostname à chaque équipement — le domaine <code>provence-evasion.local</code> et le nom d'utilisateur <code>admin</code> restent identiques sur tous les équipements du projet.
 </div>
 
-<div class="pt-step"><span class="pt-num">Étape 4</span> Configurez R-Roussillon et SW-Roussillon, puis vérifiez avec <code>show ip ssh</code> sur le routeur.</div>
-<div class="pt-step"><span class="pt-num">Étape 5</span> Configurez R-Saignon et SW-Saignon, puis vérifiez.</div>
-<div class="pt-step"><span class="pt-num">Étape 6</span> Configurez R-Cucuron et SW-Cucuron, puis vérifiez.</div>
+<div class="pt-step"><span class="pt-num">Étape 4</span> Configurez Router-Rous et SW-Rous, puis vérifiez avec <code>show ip ssh</code> sur le routeur.</div>
+<div class="pt-step"><span class="pt-num">Étape 5</span> Configurez Router-Saig et SW-Saig, puis vérifiez.</div>
+<div class="pt-step"><span class="pt-num">Étape 6</span> Configurez Router-Cuc et SW-Cuc, puis vérifiez.</div>
 
 <h2>4.1 Tableau de suivi de la sécurisation</h2>
 <p>Remplissez ce tableau au fur et à mesure de votre progression sur les 8 équipements :</p>
@@ -251,7 +253,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <table class="equip-table">
   <tr><th>Équipement</th><th>Clé RSA générée (bits)</th><th>Utilisateur créé</th><th>Telnet désactivé</th><th>show ip ssh — version 2 active</th></tr>
   <tr>
-    <td class="td-fixe">R-Apt</td>
+    <td class="td-fixe">Router-Apt</td>
     <td><input type="text" id="suivi-rapt-rsa" placeholder="1024"></td>
     <td><input type="text" id="suivi-rapt-user" placeholder="admin"></td>
     <td><select id="suivi-rapt-tel"><option value="">—</option><option>Oui</option><option>Non</option></select></td>
@@ -265,42 +267,42 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     <td><select id="suivi-swapt-v2"><option value="">—</option><option>Oui</option><option>Non</option></select></td>
   </tr>
   <tr>
-    <td class="td-fixe">R-Roussillon</td>
+    <td class="td-fixe">Router-Rous</td>
     <td><input type="text" id="suivi-rrou-rsa"></td>
     <td><input type="text" id="suivi-rrou-user"></td>
     <td><select id="suivi-rrou-tel"><option value="">—</option><option>Oui</option><option>Non</option></select></td>
     <td><select id="suivi-rrou-v2"><option value="">—</option><option>Oui</option><option>Non</option></select></td>
   </tr>
   <tr>
-    <td class="td-fixe">SW-Roussillon</td>
+    <td class="td-fixe">SW-Rous</td>
     <td><input type="text" id="suivi-swrou-rsa"></td>
     <td><input type="text" id="suivi-swrou-user"></td>
     <td><select id="suivi-swrou-tel"><option value="">—</option><option>Oui</option><option>Non</option></select></td>
     <td><select id="suivi-swrou-v2"><option value="">—</option><option>Oui</option><option>Non</option></select></td>
   </tr>
   <tr>
-    <td class="td-fixe">R-Saignon</td>
+    <td class="td-fixe">Router-Saig</td>
     <td><input type="text" id="suivi-rsai-rsa"></td>
     <td><input type="text" id="suivi-rsai-user"></td>
     <td><select id="suivi-rsai-tel"><option value="">—</option><option>Oui</option><option>Non</option></select></td>
     <td><select id="suivi-rsai-v2"><option value="">—</option><option>Oui</option><option>Non</option></select></td>
   </tr>
   <tr>
-    <td class="td-fixe">SW-Saignon</td>
+    <td class="td-fixe">SW-Saig</td>
     <td><input type="text" id="suivi-swsai-rsa"></td>
     <td><input type="text" id="suivi-swsai-user"></td>
     <td><select id="suivi-swsai-tel"><option value="">—</option><option>Oui</option><option>Non</option></select></td>
     <td><select id="suivi-swsai-v2"><option value="">—</option><option>Oui</option><option>Non</option></select></td>
   </tr>
   <tr>
-    <td class="td-fixe">R-Cucuron</td>
+    <td class="td-fixe">Router-Cuc</td>
     <td><input type="text" id="suivi-rcuc-rsa"></td>
     <td><input type="text" id="suivi-rcuc-user"></td>
     <td><select id="suivi-rcuc-tel"><option value="">—</option><option>Oui</option><option>Non</option></select></td>
     <td><select id="suivi-rcuc-v2"><option value="">—</option><option>Oui</option><option>Non</option></select></td>
   </tr>
   <tr>
-    <td class="td-fixe">SW-Cucuron</td>
+    <td class="td-fixe">SW-Cuc</td>
     <td><input type="text" id="suivi-swcuc-rsa"></td>
     <td><input type="text" id="suivi-swcuc-user"></td>
     <td><select id="suivi-swcuc-tel"><option value="">—</option><option>Oui</option><option>Non</option></select></td>
@@ -319,7 +321,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <div class="exercice-titre">Tests de connexion SSH — Tableau de résultats</div>
   <table class="test-table">
     <tr><th>Équipement cible</th><th>Adresse</th><th>Résultat SSH</th><th>Explication si échec</th></tr>
-    <tr><td>R-Apt</td><td>192.168.14.1</td>
+    <tr><td>Router-Apt</td><td>192.168.14.1</td>
       <td><select id="ssh-rapt-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="ssh-rapt-exp"></td>
     </tr>
@@ -327,32 +329,33 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
       <td><select id="ssh-swapt-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="ssh-swapt-exp"></td>
     </tr>
-    <tr><td>R-Roussillon</td><td>192.168.24.1</td>
+    <tr><td>Router-Rous</td><td>192.168.24.1</td>
       <td><select id="ssh-rrou-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="ssh-rrou-exp"></td>
     </tr>
-    <tr><td>SW-Roussillon</td><td>192.168.24.2</td>
+    <tr><td>SW-Rous</td><td>192.168.24.2</td>
       <td><select id="ssh-swrou-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="ssh-swrou-exp"></td>
     </tr>
-    <tr><td>R-Saignon</td><td>192.168.34.1</td>
+    <tr><td>Router-Saig</td><td>192.168.34.1</td>
       <td><select id="ssh-rsai-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="ssh-rsai-exp"></td>
     </tr>
-    <tr><td>SW-Saignon</td><td>192.168.34.2</td>
+    <tr><td>SW-Saig</td><td>192.168.34.2</td>
       <td><select id="ssh-swsai-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="ssh-swsai-exp"></td>
     </tr>
-    <tr><td>R-Cucuron</td><td>192.168.44.1</td>
+    <tr><td>Router-Cuc</td><td>192.168.44.1</td>
       <td><select id="ssh-rcuc-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="ssh-rcuc-exp"></td>
     </tr>
-    <tr><td>SW-Cucuron</td><td>192.168.44.2</td>
+    <tr><td>SW-Cuc</td><td>192.168.44.2</td>
       <td><select id="ssh-swcuc-res"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
       <td><input type="text" id="ssh-swcuc-exp"></td>
     </tr>
   </table>
   <label class="qlabel">Q5.1 — Si une connexion SSH vers un équipement distant échoue alors que la configuration SSH semble correcte, quelle est la première chose à vérifier (en lien avec le routage inter-sites vu en S5-S6) ?</label>
+  <div class="indice"><b>Indice —</b> avant d'accuser SSH, vérifiez la couche réseau : un simple ping vers l'adresse de gestion de l'équipement réussit-il ?</div>
   <textarea class="rep rep-sm" id="ex5-q1" placeholder="Votre réponse…"></textarea>
 </div>
 

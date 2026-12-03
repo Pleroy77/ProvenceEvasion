@@ -292,7 +292,7 @@ Switch# <span class="cm-val">configure terminal</span>
 Switch(config)# <span class="cm-val">interface FastEthernet0/1</span>
 Switch(config-if)# <span class="cm-val">switchport mode access</span>
 Switch(config-if)# <span class="cm-val">switchport access vlan 21</span>        <span class="cm-com">  ← affecte ce port au VLAN 21</span>
-Switch(config-if)# <span class="cm-val">description PC-Personnel-Roussillon</span>  <span class="cm-com">← optionnel mais recommandé</span>
+Switch(config-if)# <span class="cm-val">description PC-Rous-1</span>  <span class="cm-com">← optionnel mais recommandé</span>
 Switch(config-if)# <span class="cm-val">end</span>
 Switch# <span class="cm-val">write memory</span>                               <span class="cm-com">  ← sauvegarde la configuration</span>
 </div>
@@ -581,7 +581,7 @@ Switch# <span class="cm-val">show interfaces FastEthernet0/1 switchport</span>  
   <tr><td class="center"><span class="badge-vlan">VLAN 36</span></td><td>Séminaires</td><td>192.168.36.0/26</td><td>192.168.36.1</td></tr>
 
   <tr><td rowspan="3" class="left"><strong>Cucuron</strong></td>
-    <td class="center"><span class="badge-vlan">VLAN 41</span></td><td>Personnel</td><td>192.168.41.0/27</td><td>192.168.41.1</td></tr>
+    <td class="center"><span class="badge-vlan">VLAN 41</span></td><td>Personnel</td><td>192.168.41.0/26</td><td>192.168.41.1</td></tr>
   <tr><td class="center"><span class="badge-vlan">VLAN 42</span></td><td>Clients WiFi</td><td>192.168.42.0/25</td><td>192.168.42.1</td></tr>
   <tr><td class="center"><span class="badge-vlan">VLAN 43</span></td><td>Caméras IP</td><td>192.168.43.0/28</td><td>192.168.43.1</td></tr>
 </table>

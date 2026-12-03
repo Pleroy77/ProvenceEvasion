@@ -86,6 +86,7 @@ footer{background:var(--marine);color:#fff;padding:8px 24px;display:flex;justify
 #toast{display:none;position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:var(--marine);color:#fff;padding:10px 28px;border-radius:8px;font-family:'Roboto',sans-serif;font-weight:700;font-size:11pt;z-index:200;box-shadow:0 4px 16px rgba(0,0,0,.2);}
 .section-synth-titre{font-family:'Roboto',sans-serif;font-weight:700;font-size:13pt;color:#fff;background:var(--marine);padding:10px 18px;border-radius:6px 6px 0 0;margin-top:24px;}
 .conclusion{background:var(--ciel-bg);border:1px solid var(--ciel);border-top:none;border-radius:0 0 6px 6px;padding:18px 20px;line-height:2.2;}
+.indice{display:block;font-size:11.5px;line-height:1.55;color:#1E3A5F;background:#f6fbed;border-left:3px solid #8BC34A;padding:5px 10px;margin:3px 0 8px;border-radius:0 4px 4px 0;}.indice b{color:#4a7a1a;}
 .header{display:flex;align-items:center;justify-content:space-between;padding:10px 28px 8px;border-bottom:2.5px solid var(--marine);}
 .header-logo{display:flex;align-items:center;}
 .header-lycee{font-family:'Roboto',sans-serif;font-size:11px;color:var(--marine);text-align:right;line-height:1.4;}
@@ -184,18 +185,18 @@ Codes: C - connected, S - static, R - RIP, O - OSPF
 
 Gateway of last resort is not set
 
-C    10.0.0.0/30 is directly connected, GigabitEthernet0/1
-C    10.0.0.4/30 is directly connected, GigabitEthernet0/2
-C    10.0.0.8/30 is directly connected, GigabitEthernet0/3
-C    192.168.11.0/24 is directly connected, GigabitEthernet0/0.11
-C    192.168.13.0/24 is directly connected, GigabitEthernet0/0.13
-C    192.168.14.0/24 is directly connected, GigabitEthernet0/0.14
-C    192.168.15.0/24 is directly connected, GigabitEthernet0/0.15
+C    10.0.0.0/30 is directly connected, Serial0/0/0
+C    10.0.0.4/30 is directly connected, Serial0/0/1
+C    10.0.0.8/30 is directly connected, Serial0/1/0
+C    192.168.11.0/26 is directly connected, GigabitEthernet0/0.11
+C    192.168.13.0/28 is directly connected, GigabitEthernet0/0.13
+C    192.168.14.0/28 is directly connected, GigabitEthernet0/0.14
+C    192.168.15.0/28 is directly connected, GigabitEthernet0/0.15
 <span class="comment">     &lt;-- Les routes statiques vers Roussillon, Saignon, Cucuron s'ajouteront ici --&gt;</span>
 S    192.168.21.0/26 [1/0] via 10.0.0.2
 S    192.168.22.0/25 [1/0] via 10.0.0.2
 S    192.168.23.0/28 [1/0] via 10.0.0.2
-S    192.168.24.0/29 [1/0] via 10.0.0.2</div>
+S    192.168.24.0/28 [1/0] via 10.0.0.2</div>
 
 <label class="qlabel"><span class="num-q">3</span>Dans la table de routage ci-dessus, que signifie <code>[1/0]</code> après <code>S 192.168.21.0/26</code> ?</label>
 <textarea class="rep rep-sm" id="q2-2" placeholder="[distance administrative / métrique] — Expliquez chaque valeur…"></textarea>
@@ -251,9 +252,9 @@ S    192.168.24.0/29 [1/0] via 10.0.0.2</div>
 
 <table class="data-table">
   <tr><th>Liaison</th><th>Réseau /30</th><th>Adresse Router-Apt</th><th>Adresse site secondaire</th><th>Interface Apt</th></tr>
-  <tr><td>Apt ↔ Roussillon</td><td class="td-code">10.0.0.0/30</td><td class="td-code">10.0.0.1</td><td class="td-code">10.0.0.2</td><td class="td-code">Gi0/1</td></tr>
-  <tr><td>Apt ↔ Saignon</td><td class="td-code">10.0.0.4/30</td><td class="td-code">10.0.0.5</td><td class="td-code">10.0.0.6</td><td class="td-code">Gi0/2</td></tr>
-  <tr><td>Apt ↔ Cucuron</td><td class="td-code">10.0.0.8/30</td><td class="td-code">10.0.0.9</td><td class="td-code">10.0.0.10</td><td class="td-code">Gi0/3</td></tr>
+  <tr><td>Apt ↔ Roussillon</td><td class="td-code">10.0.0.0/30</td><td class="td-code">10.0.0.1</td><td class="td-code">10.0.0.2</td><td class="td-code">Se0/0/0</td></tr>
+  <tr><td>Apt ↔ Saignon</td><td class="td-code">10.0.0.4/30</td><td class="td-code">10.0.0.5</td><td class="td-code">10.0.0.6</td><td class="td-code">Se0/0/1</td></tr>
+  <tr><td>Apt ↔ Cucuron</td><td class="td-code">10.0.0.8/30</td><td class="td-code">10.0.0.9</td><td class="td-code">10.0.0.10</td><td class="td-code">Se0/1/0</td></tr>
 </table>
 
 <label class="qlabel"><span class="num-q">5</span>Pourquoi utilise-t-on des sous-réseaux /30 pour les liaisons WAN plutôt que /24 ? Calculez le nombre d'adresses utilisables dans un /30.</label>
@@ -272,36 +273,37 @@ S    192.168.24.0/29 [1/0] via 10.0.0.2</div>
 <div class="cli">Router-Apt(config)# ip route 192.168.21.0 255.255.255.192 10.0.0.2</div>
 
 <h2>4.2 Routes statiques nécessaires sur Router-Apt</h2>
-<p>Router-Apt doit connaître tous les réseaux de tous les sites secondaires. Pour Roussillon (4 VLANs), Saignon (4 VLANs) et Cucuron (4 VLANs), cela fait <strong>12 routes statiques</strong> à saisir.</p>
+<p>Router-Apt doit connaître tous les réseaux de tous les sites secondaires. Pour Roussillon (4 VLANs), Saignon (5 VLANs, dont les Séminaires) et Cucuron (4 VLANs), cela fait <strong>13 routes statiques</strong> à saisir.</p>
 
 <table class="data-table">
   <tr><th>Site</th><th>VLAN</th><th>Réseau</th><th>Masque</th><th>Next-hop</th></tr>
   <tr><td rowspan="4"><span class="badge-site">Roussillon</span></td><td>21</td><td class="td-code">192.168.21.0</td><td class="td-code">255.255.255.192</td><td class="td-code">10.0.0.2</td></tr>
   <tr><td>22</td><td class="td-code">192.168.22.0</td><td class="td-code">255.255.255.128</td><td class="td-code">10.0.0.2</td></tr>
   <tr><td>23</td><td class="td-code">192.168.23.0</td><td class="td-code">255.255.255.240</td><td class="td-code">10.0.0.2</td></tr>
-  <tr><td>24</td><td class="td-code">192.168.24.0</td><td class="td-code">255.255.255.248</td><td class="td-code">10.0.0.2</td></tr>
-  <tr><td rowspan="4"><span class="badge-site">Saignon</span></td><td>31</td><td class="td-code">192.168.31.0</td><td class="td-code">255.255.255.192</td><td class="td-code">10.0.0.6</td></tr>
-  <tr><td>32</td><td class="td-code">192.168.32.0</td><td class="td-code">255.255.255.192</td><td class="td-code">10.0.0.6</td></tr>
+  <tr><td>24</td><td class="td-code">192.168.24.0</td><td class="td-code">255.255.255.240</td><td class="td-code">10.0.0.2</td></tr>
+  <tr><td rowspan="5"><span class="badge-site">Saignon</span></td><td>31</td><td class="td-code">192.168.31.0</td><td class="td-code">255.255.255.192</td><td class="td-code">10.0.0.6</td></tr>
+  <tr><td>32</td><td class="td-code">192.168.32.0</td><td class="td-code">255.255.255.128</td><td class="td-code">10.0.0.6</td></tr>
   <tr><td>33</td><td class="td-code">192.168.33.0</td><td class="td-code">255.255.255.240</td><td class="td-code">10.0.0.6</td></tr>
-  <tr><td>34</td><td class="td-code">192.168.34.0</td><td class="td-code">255.255.255.248</td><td class="td-code">10.0.0.6</td></tr>
+  <tr><td>34</td><td class="td-code">192.168.34.0</td><td class="td-code">255.255.255.240</td><td class="td-code">10.0.0.6</td></tr>
+  <tr><td>36</td><td class="td-code">192.168.36.0</td><td class="td-code">255.255.255.192</td><td class="td-code">10.0.0.6</td></tr>
   <tr><td rowspan="4"><span class="badge-site">Cucuron</span></td><td>41</td><td class="td-code">192.168.41.0</td><td class="td-code">255.255.255.192</td><td class="td-code">10.0.0.10</td></tr>
   <tr><td>42</td><td class="td-code">192.168.42.0</td><td class="td-code">255.255.255.128</td><td class="td-code">10.0.0.10</td></tr>
   <tr><td>43</td><td class="td-code">192.168.43.0</td><td class="td-code">255.255.255.240</td><td class="td-code">10.0.0.10</td></tr>
-  <tr><td>44</td><td class="td-code">192.168.44.0</td><td class="td-code">255.255.255.248</td><td class="td-code">10.0.0.10</td></tr>
+  <tr><td>44</td><td class="td-code">192.168.44.0</td><td class="td-code">255.255.255.240</td><td class="td-code">10.0.0.10</td></tr>
 </table>
 
-<label class="qlabel"><span class="num-q">6</span>Rédigez les 4 commandes ip route que Router-Roussillon doit appliquer pour atteindre les VLANs d'Apt (VLAN 11, 13, 14, 15).</label>
+<label class="qlabel"><span class="num-q">6</span>Rédigez les 4 commandes ip route que Router-Rous doit appliquer pour atteindre les VLANs d'Apt (VLAN 11, 13, 14, 15).</label>
 <textarea class="rep rep-lg" id="q4-1" placeholder="ip route 192.168.11.0 … …&#10;ip route 192.168.13.0 … …&#10;ip route 192.168.14.0 … …&#10;ip route 192.168.15.0 … …"></textarea>
 
 <h2>4.3 Route par défaut sur les sites secondaires</h2>
 <p>Au lieu de saisir toutes les routes vers Apt ET les autres sites secondaires, les routeurs secondaires utilisent une <strong>route par défaut</strong> (default route) : tout trafic sans correspondance plus précise est envoyé vers Router-Apt, qui se chargera du routage final.</p>
-<div class="cli"><span class="comment">! Sur Router-Roussillon :</span>
+<div class="cli"><span class="comment">! Sur Router-Rous :</span>
 Router-Rous(config)# ip route 0.0.0.0 0.0.0.0 10.0.0.1
 
-<span class="comment">! Sur Router-Saignon :</span>
+<span class="comment">! Sur Router-Saig :</span>
 Router-Saig(config)# ip route 0.0.0.0 0.0.0.0 10.0.0.5
 
-<span class="comment">! Sur Router-Cucuron :</span>
+<span class="comment">! Sur Router-Cuc :</span>
 Router-Cuc(config)# ip route 0.0.0.0 0.0.0.0 10.0.0.9</div>
 
 <label class="qlabel"><span class="num-q">7</span>Pourquoi la route par défaut 0.0.0.0/0 est-elle appelée "route de dernier recours" ? Que se passerait-il si un routeur secondaire n'en avait pas ?</label>
@@ -330,11 +332,11 @@ GigabitEthernet0/0.11 192.168.11.1   YES manual up                    up
 GigabitEthernet0/0.13 192.168.13.1   YES manual up                    up
 GigabitEthernet0/0.14 192.168.14.1   YES manual up                    up
 GigabitEthernet0/0.15 192.168.15.1   YES manual up                    up
-GigabitEthernet0/1    10.0.0.1       YES manual up                    up
-GigabitEthernet0/2    10.0.0.5       YES manual up                    up
-GigabitEthernet0/3    10.0.0.9       YES manual up                    up</div>
+Serial0/0/0           10.0.0.1       YES manual up                    up
+Serial0/0/1           10.0.0.5       YES manual up                    up
+Serial0/1/0           10.0.0.9       YES manual up                    up</div>
 
-<label class="qlabel"><span class="num-q">8</span>Dans la sortie ci-dessus, l'interface Gi0/3 est "up/up" mais vous n'arrivez pas à pinger 10.0.0.10 (Router-Cucuron). Citez au moins 3 causes possibles à investiguer.</label>
+<label class="qlabel"><span class="num-q">8</span>Dans la sortie ci-dessus, l'interface Serial0/1/0 est "up/up" mais vous n'arrivez pas à pinger 10.0.0.10 (Router-Cuc). Citez au moins 3 causes possibles à investiguer.</label>
 <textarea class="rep rep-lg" id="q5-1" placeholder="Cause 1 : …&#10;Cause 2 : …&#10;Cause 3 : …"></textarea>
 
 <hr class="sep">

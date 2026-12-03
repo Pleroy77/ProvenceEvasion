@@ -82,6 +82,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 .btn-send{background:var(--marine);color:#fff;border:none;border-radius:6px;padding:10px 22px;font-family:'Roboto',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:background .2s;}
 .btn-send:hover{background:var(--bleu);}
 .toast{display:none;position:fixed;bottom:70px;right:28px;background:var(--marine);color:#fff;padding:10px 20px;border-radius:6px;font-size:13px;z-index:200;}
+.indice{display:block;font-size:11.5px;line-height:1.55;color:#1E3A5F;background:#f6fbed;border-left:3px solid #8BC34A;padding:5px 10px;margin:3px 0 8px;border-radius:0 4px 4px 0;}.indice b{color:#4a7a1a;}
 </style>
 </head>
 <body>
@@ -109,7 +110,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     <tr><th class="th-head"></th><th class="th-head">Code</th><th class="th-head">Compétence</th><th class="th-head">Bloc</th></tr>
     <tr class="tr-bloc"><td colspan="4">Bloc 1 — Concevoir, réaliser, maintenir</td></tr>
     <tr class="tr-odd"><td class="td-check"><span class="chk-off">☐</span></td><td class="td-code">C03</td><td>Participer à un projet</td><td>Bloc 1</td></tr>
-    <tr class="tr-even"><td class="td-check"><span class="chk-on">☑</span></td><td class="td-code">C07</td><td>Réaliser des maquettes et prototypes</td><td>Bloc 1</td></tr>
+    <tr class="tr-even"><td class="td-check"><span class="chk-off">☐</span></td><td class="td-code">C07</td><td>Réaliser des maquettes et prototypes</td><td>Bloc 1</td></tr>
     <tr class="tr-odd"><td class="td-check"><span class="chk-off">☐</span></td><td class="td-code">C11</td><td>Maintenir un système électronique ou réseau informatique</td><td>Bloc 1</td></tr>
     <tr class="tr-bloc"><td colspan="4">Bloc 2 — Installer, exploiter, valider</td></tr>
     <tr class="tr-even"><td class="td-check"><span class="chk-on">☑</span></td><td class="td-code">C06</td><td>Valider la conformité d'une installation</td><td>Bloc 2</td></tr>
@@ -127,7 +128,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>1. Contexte et objectifs de l'atelier</h1>
 
 <div class="mise-en-situation">
-  <strong>Mission Axentis :</strong> Le site d'Apt (siège de Provence Évasion) compte 3 VLANs actifs nécessitant une distribution automatique d'adresses IP : VLAN 11 (Administration), VLAN 12 (Accueil) et VLAN 13 (Clients WiFi). Votre mission est de configurer le service DHCP directement sur le routeur Cisco du site, à partir du fichier Packet Tracer fourni par votre professeur.
+  <strong>Mission Axentis :</strong> Le site d'Apt (siège de Provence Évasion) compte 4 VLANs : VLAN 11 (Personnel), VLAN 13 (Caméras IP), VLAN 14 (Administration) et VLAN 15 (Serveurs). Deux d'entre eux ont besoin d'une distribution automatique d'adresses IP : le VLAN 11 (postes du personnel) et le VLAN 14 (postes d'administration). Votre mission est de configurer le service DHCP directement sur le routeur Cisco du site, à partir du fichier Packet Tracer fourni par votre professeur.
 </div>
 
 <p><strong>À l'issue de cet atelier, vous serez capable de :</strong></p>
@@ -140,8 +141,9 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </ul>
 
 <div class="consigne">
-  <strong>Fichier de départ :</strong> Ouvrez le fichier <strong>PE_Apt_S3_Atelier2.pkt</strong> (topology d'Apt avec VLANs et trunk déjà configurés). Sauvegardez-le immédiatement sous <strong>PE_Apt_S4_Atelier1.pkt</strong> avant toute modification.
-</div>
+  <strong>Fichier de départ :</strong> Créez un nouveau fichier <strong>PE_S4A1_[Nom]_[Prenom].pkt</strong> et construisez la topologie d'Apt ci-dessous (routeur 1941, switch 2960, VLANs, trunk et sous-interfaces), en appliquant la même méthode qu'en S3 pour Roussillon. Si votre professeur vous fournit un fichier de départ, utilisez-le.</div>
+<div class="indice"><b>Indice —</b> reprenez vos commandes de S3 Atelier 1 et 2 : seuls les numéros de VLAN, les ports et les adresses changent. Les masques des sous-interfaces sont ceux de votre plan d'adressage (S2).</div>
+
 
 <h2>1.1 Rappel de la topologie d'Apt</h2>
 
@@ -149,21 +151,22 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <div class="sch-titre">Topologie réseau — Site d'Apt (Siège Provence Évasion)</div>
 <pre>
                     ROUTEUR Cisco (sous-interfaces)
-                    Gi0/0.11 — 192.168.11.1  (VLAN 11 Admin)
-                    Gi0/0.12 — 192.168.12.1  (VLAN 12 Accueil)
-                    Gi0/0.13 — 192.168.13.1  (VLAN 13 WiFi)
-                         │ Gi0/0 (Trunk)
+                    Gi0/0.11 — 192.168.11.1  (VLAN 11 Personnel)
+                    Gi0/0.13 — 192.168.13.1  (VLAN 13 Caméras)
+                    Gi0/0.14 — 192.168.14.1  (VLAN 14 Administration)
+                    Gi0/0.15 — 192.168.15.1  (VLAN 15 Serveurs)
+                         │ Gi0/0 routeur ↔ Gi0/1 switch (Trunk)
                          │
                ┌─────────────────────────────┐
                │      SWITCH Cisco 2960       │
                │                             │
-  PC-Admin-1   ┤─ Fa0/1  (Access VLAN 11)   │
-  PC-Admin-2   ┤─ Fa0/2  (Access VLAN 11)   │
-  PC-Accueil-1 ┤─ Fa0/5  (Access VLAN 12)   │
-  PC-Accueil-2 ┤─ Fa0/6  (Access VLAN 12)   │
-  AP-WiFi      ┤─ Fa0/9  (Access VLAN 13)   │
-  PC-WiFi-1    ┤─ (connecté à l'AP WiFi)    │
-  Imprimante   ┤─ Fa0/8  (Access VLAN 12)   │
+  PC-Accueil-1 ┤─ Fa0/1  (Access VLAN 11)   │
+  PC-Accueil-2 ┤─ Fa0/2  (Access VLAN 11)   │
+  Imprimante   ┤─ Fa0/8  (Access VLAN 11)   │
+  Caméra-1     ┤─ Fa0/9  (Access VLAN 13)   │
+  PC-Admin-1   ┤─ Fa0/21 (Access VLAN 14)   │
+  PC-Admin-2   ┤─ Fa0/22 (Access VLAN 14)   │
+  Serveur-DNS  ┤─ Fa0/23 (Access VLAN 15)   │
                └─────────────────────────────┘
 </pre>
 </div>
@@ -186,12 +189,13 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="pt-step"><span class="pt-num">Étape 1</span> Cliquez sur <strong>PC-Admin-1</strong> → onglet <strong>Desktop</strong> → <strong>IP Configuration</strong>.</div>
 <div class="pt-step"><span class="pt-num">Étape 2</span> Sélectionnez l'option <strong>DHCP</strong> (au lieu de Static). Le PC affiche immédiatement <em>"DHCP request failed"</em> — c'est normal, le serveur n'est pas encore configuré.</div>
-<div class="pt-step"><span class="pt-num">Étape 3</span> Répétez pour <strong>PC-Admin-2</strong>, <strong>PC-Accueil-1</strong>, <strong>PC-Accueil-2</strong> et <strong>PC-WiFi-1</strong>.</div>
-<div class="pt-step"><span class="pt-num">Étape 4</span> L'imprimante réseau reste en IP statique (192.168.12.5 — elle aura une réservation).</div>
+<div class="pt-step"><span class="pt-num">Étape 3</span> Répétez pour <strong>PC-Admin-2</strong>, <strong>PC-Accueil-1</strong> et <strong>PC-Accueil-2</strong>. La caméra et le serveur restent en adressage statique.</div>
+<div class="pt-step"><span class="pt-num">Étape 4</span> L'imprimante réseau reste en IP statique (192.168.11.5 — elle aura une réservation).</div>
 
 <div class="exercice">
   <div class="exercice-titre">Question intermédiaire</div>
   <label class="qlabel">Q2.1 — Après avoir passé les PC en mode DHCP (avant toute config routeur), quelle adresse affichent-ils ? Pourquoi cette adresse particulière ?</label>
+  <div class="indice"><b>Indice —</b> sans réponse d'un serveur DHCP, un poste Windows s'attribue lui-même une adresse dans une plage réservée à cet usage. Cherchez « APIPA » dans le cours.</div>
   <textarea class="rep rep-sm" id="q2-1" placeholder="Adresse observée : …&#10;Explication : …"></textarea>
 </div>
 
@@ -207,9 +211,9 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <table class="data-table">
   <tr><th>VLAN</th><th>Réseau</th><th>Adresses à exclure</th><th>Raison</th></tr>
-  <tr><td class="center"><span class="badge-vlan">11</span></td><td class="center">192.168.11.0/28</td><td class="center">192.168.11.1 – .9</td><td class="left">Passerelle (.1), adresses réservées futures</td></tr>
-  <tr><td class="center"><span class="badge-vlan">12</span></td><td class="center">192.168.12.0/27</td><td class="center">192.168.12.1 – .9</td><td class="left">Passerelle (.1), imprimante (.5) incluse dans cette plage</td></tr>
-  <tr><td class="center"><span class="badge-vlan">13</span></td><td class="center">192.168.13.0/25</td><td class="center">192.168.13.1 – .9</td><td class="left">Passerelle (.1), point d'accès WiFi (.2)</td></tr>
+  <tr><td class="center"><span class="badge-vlan">14</span></td><td class="center">192.168.14.0/28</td><td class="center">192.168.14.1 – .9</td><td class="left">Passerelle (.1), switch (.2), adresses réservées futures</td></tr>
+  <tr><td class="center"><span class="badge-vlan">11</span></td><td class="center">192.168.11.0/26</td><td class="center">192.168.11.1 – .9</td><td class="left">Passerelle (.1), imprimante (.5) incluse dans cette plage</td></tr>
+  <tr><td class="center"><span class="badge-vlan">13, 15</span></td><td class="center">—</td><td class="center">aucune</td><td class="left">Pas de pool DHCP : caméras et serveurs sont en adressage statique</td></tr>
 </table>
 
 <div class="dossier-section">
@@ -217,12 +221,12 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <p>Saisissez les commandes d'exclusion suivantes sur le routeur :</p>
   <div class="cli"><span class="cm-titre">Exclusions DHCP — Routeur Apt</span>
 
-Router(config)# <span class="cm-val">ip dhcp excluded-address 192.168.11.1 192.168.11.9</span>
-Router(config)# <span class="cm-val">ip dhcp excluded-address 192.168.12.1 192.168.12.9</span>
-Router(config)# <span class="cm-val">ip dhcp excluded-address 192.168.13.1 192.168.13.9</span></div>
+Router(config)# <span class="cm-val">ip dhcp excluded-address 192.168.14.1 192.168.14.9</span>
+Router(config)# <span class="cm-val">ip dhcp excluded-address 192.168.11.1 192.168.11.9</span></div>
   <label class="qlabel">DT1.1 — Après avoir saisi les exclusions, comment pouvez-vous vérifier qu'elles sont bien enregistrées dans la configuration ? (indice : commande show running-config)</label>
   <textarea class="rep rep-sm" id="dt1-1" placeholder="Commande utilisée : …&#10;Ce que vous observez : …"></textarea>
   <label class="qlabel">DT1.2 — Pourquoi exclut-on les adresses .1 à .9 et non seulement .1 (la passerelle) ?</label>
+  <div class="indice"><b>Indice —</b> relisez la convention d'adressage du projet : à quoi sont réservées les adresses .2 à .9 ?</div>
   <textarea class="rep rep-sm" id="dt1-2" placeholder="Votre réponse…"></textarea>
 </div>
 
@@ -230,57 +234,59 @@ Router(config)# <span class="cm-val">ip dhcp excluded-address 192.168.13.1 192.1
 
 <h1>4. Création des pools DHCP par VLAN</h1>
 
-<h2>4.1 Pool VLAN 11 — Administration</h2>
+<h2>4.1 Pool VLAN 14 — Administration</h2>
 
 <div class="dossier-section">
-  <div class="dossier-titre">Dossier de travail 2 — Pool VLAN 11 Administration <span class="dossier-num">À faire</span></div>
+  <div class="dossier-titre">Dossier de travail 2 — Pool VLAN 14 Administration <span class="dossier-num">À faire</span></div>
   <p>Créez le pool DHCP pour le VLAN Administration :</p>
-  <div class="cli"><span class="cm-titre">Pool DHCP — VLAN 11 Administration Apt</span>
+  <div class="cli"><span class="cm-titre">Pool DHCP — VLAN 14 Administration Apt</span>
 
-Router(config)# <span class="cm-val">ip dhcp pool VLAN11-Admin-Apt</span>
-Router(dhcp-config)# <span class="cm-val">network 192.168.11.0 255.255.255.240</span>
-Router(dhcp-config)# <span class="cm-val">default-router 192.168.11.1</span>
-Router(dhcp-config)# <span class="cm-val">dns-server 192.168.15.2</span>
+Router(config)# <span class="cm-val">ip dhcp pool VLAN14-Admin-Apt</span>
+Router(dhcp-config)# <span class="cm-val">network 192.168.14.0 255.255.255.240</span>
+Router(dhcp-config)# <span class="cm-val">default-router 192.168.14.1</span>
+Router(dhcp-config)# <span class="cm-val">dns-server 192.168.15.3</span>
 Router(dhcp-config)# <span class="cm-val">lease 0 8 0</span>
 Router(dhcp-config)# <span class="cm-val">exit</span></div>
   <label class="qlabel">DT2.1 — Après avoir créé ce pool, revenez sur PC-Admin-1 (Desktop → IP Configuration → DHCP). Notez l'adresse IP obtenue, le masque, la passerelle et le DNS.</label>
   <table class="data-table">
     <tr><th>Paramètre</th><th>Valeur obtenue sur PC-Admin-1</th></tr>
-    <tr><td class="left">Adresse IP</td><td><input type="text" id="dt2-ip" placeholder="192.168.11.…"></td></tr>
+    <tr><td class="left">Adresse IP</td><td><input type="text" id="dt2-ip" placeholder="192.168.14.…"></td></tr>
     <tr><td class="left">Masque de sous-réseau</td><td><input type="text" id="dt2-mask" placeholder="255.255.255.…"></td></tr>
-    <tr><td class="left">Passerelle par défaut</td><td><input type="text" id="dt2-gw" placeholder="192.168.11.…"></td></tr>
+    <tr><td class="left">Passerelle par défaut</td><td><input type="text" id="dt2-gw" placeholder="192.168.14.…"></td></tr>
     <tr><td class="left">Serveur DNS</td><td><input type="text" id="dt2-dns" placeholder="192.168.…"></td></tr>
   </table>
   <label class="qlabel">DT2.2 — L'adresse obtenue est-elle dans la bonne plage (entre .10 et .14) ? Si non, qu'est-ce qui pourrait en être la cause ?</label>
   <textarea class="rep rep-sm" id="dt2-2" placeholder="Adresse dans la bonne plage ? Oui/Non — Explication si Non…"></textarea>
 </div>
 
-<h2>4.2 Pool VLAN 12 — Accueil</h2>
+<h2>4.2 Pool VLAN 11 — Personnel</h2>
 
 <div class="dossier-section">
-  <div class="dossier-titre">Dossier de travail 3 — Pool VLAN 12 Accueil <span class="dossier-num">À compléter</span></div>
-  <p>À vous de jouer ! Complétez les commandes manquantes pour créer le pool du VLAN 12 (réseau 192.168.12.0/27, passerelle .1, DNS interne 192.168.15.2, bail 8h) :</p>
+  <div class="dossier-titre">Dossier de travail 3 — Pool VLAN 11 Personnel <span class="dossier-num">À compléter</span></div>
+  <p>À vous de jouer ! Complétez les commandes manquantes pour créer le pool du VLAN 11 (réseau 192.168.11.0, passerelle .1, DNS interne 192.168.15.3, bail 8h) :</p>
+  <div class="indice"><b>Indice —</b> le masque n'est pas donné : retrouvez le préfixe du VLAN Personnel dans votre plan d'adressage, puis convertissez-le en notation décimale pour la commande <code>network</code>. Inspirez-vous du pool du VLAN 14 ci-dessus.</div>
   <label class="qlabel">DT3.1 — Rédigez ici les commandes complètes avant de les saisir dans Packet Tracer :</label>
   <textarea class="rep rep-md" id="dt3-1" placeholder="Router(config)# ip dhcp pool …&#10;Router(dhcp-config)# network …&#10;Router(dhcp-config)# default-router …&#10;Router(dhcp-config)# dns-server …&#10;Router(dhcp-config)# lease …&#10;Router(dhcp-config)# exit"></textarea>
   <label class="qlabel">DT3.2 — Saisissez les commandes dans PT. Notez les adresses obtenues sur PC-Accueil-1 et PC-Accueil-2 :</label>
   <table class="data-table">
     <tr><th>PC</th><th>Adresse IP obtenue</th><th>Masque</th><th>Passerelle</th></tr>
-    <tr><td class="center">PC-Accueil-1</td><td><input type="text" id="dt3-pc1-ip" placeholder="192.168.12.…"></td><td><input type="text" id="dt3-pc1-mask" placeholder="255.255.255.…"></td><td><input type="text" id="dt3-pc1-gw" placeholder="192.168.12.…"></td></tr>
-    <tr><td class="center">PC-Accueil-2</td><td><input type="text" id="dt3-pc2-ip" placeholder="192.168.12.…"></td><td><input type="text" id="dt3-pc2-mask" placeholder="255.255.255.…"></td><td><input type="text" id="dt3-pc2-gw" placeholder="192.168.12.…"></td></tr>
+    <tr><td class="center">PC-Accueil-1</td><td><input type="text" id="dt3-pc1-ip" placeholder="192.168.11.…"></td><td><input type="text" id="dt3-pc1-mask" placeholder="255.255.255.…"></td><td><input type="text" id="dt3-pc1-gw" placeholder="192.168.11.…"></td></tr>
+    <tr><td class="center">PC-Accueil-2</td><td><input type="text" id="dt3-pc2-ip" placeholder="192.168.11.…"></td><td><input type="text" id="dt3-pc2-mask" placeholder="255.255.255.…"></td><td><input type="text" id="dt3-pc2-gw" placeholder="192.168.11.…"></td></tr>
   </table>
 </div>
 
-<h2>4.3 Pool VLAN 13 — Clients WiFi</h2>
+<h2>4.3 VLAN 13 (Caméras) et VLAN 15 (Serveurs) — adressage statique</h2>
 
 <div class="dossier-section">
-  <div class="dossier-titre">Dossier de travail 4 — Pool VLAN 13 Clients WiFi <span class="dossier-num">À compléter</span></div>
-  <p>Créez maintenant le pool pour le VLAN 13 (réseau 192.168.13.0/25, passerelle .1, DNS public 8.8.8.8, bail 2h) :</p>
-  <label class="qlabel">DT4.1 — Rédigez les commandes complètes :</label>
-  <textarea class="rep rep-md" id="dt4-1" placeholder="Router(config)# ip dhcp pool …&#10;…"></textarea>
-  <label class="qlabel">DT4.2 — Pourquoi le DNS est-il différent pour ce VLAN (8.8.8.8 au lieu de 192.168.15.2) ?</label>
+  <div class="dossier-titre">Dossier de travail 4 — Caméras et serveurs <span class="dossier-num">À compléter</span></div>
+  <p>Les VLAN 13 et 15 n'ont pas de pool DHCP. Configurez à la main la caméra (Caméra-1) et le serveur DNS (Serveur-DNS) selon la convention d'adressage du projet.</p>
+  <label class="qlabel">DT4.1 — Pourquoi ne distribue-t-on pas les adresses des caméras et des serveurs par DHCP ? Donnez la configuration IP complète (IP, masque, passerelle) que vous avez saisie sur Caméra-1 et sur Serveur-DNS :</label>
+  <div class="indice"><b>Indice —</b> demandez-vous ce qui se passerait pour les postes si l'adresse du serveur DNS changeait à chaque redémarrage. Pour les adresses, la convention réserve .2 à .9 aux équipements fixes ; le DNS d'Apt est en .3.</div>
+  <textarea class="rep rep-md" id="dt4-1" placeholder="Pourquoi : …&#10;Caméra-1 : IP … / masque … / passerelle …&#10;Serveur-DNS : IP … / masque … / passerelle …"></textarea>
+  <label class="qlabel">DT4.2 — Sur les sites qui ont un WiFi clients (comme le VLAN 22 de Roussillon en Atelier 2), le pool distribue le DNS public 8.8.8.8 au lieu du DNS interne 192.168.15.3. Pourquoi ce choix ?</label>
   <textarea class="rep rep-sm" id="dt4-2" placeholder="Votre réponse…"></textarea>
-  <label class="qlabel">DT4.3 — Notez l'adresse obtenue sur PC-WiFi-1 :</label>
-  <textarea class="rep rep-xs" id="dt4-3" placeholder="IP : … / Masque : … / GW : …"></textarea>
+  <label class="qlabel">DT4.3 — Depuis PC-Accueil-1, faites un ping vers le serveur DNS. Résultat et explication :</label>
+  <textarea class="rep rep-xs" id="dt4-3" placeholder="Résultat : … — Explication : …"></textarea>
 </div>
 
 <hr class="sep">
@@ -288,7 +294,7 @@ Router(dhcp-config)# <span class="cm-val">exit</span></div>
 <h1>5. Réservation DHCP — L'imprimante réseau</h1>
 
 <div class="mise-en-situation">
-  <strong>Contexte :</strong> L'imprimante réseau du VLAN 12 (Accueil) doit toujours recevoir l'adresse <strong>192.168.12.5</strong> pour que tous les postes puissent l'atteindre via un raccourci fixe. Dans Packet Tracer, vous trouverez son adresse MAC dans l'onglet Config → FastEthernet0 → Physical Address.
+  <strong>Contexte :</strong> L'imprimante réseau du VLAN 11 (Personnel) doit toujours recevoir l'adresse <strong>192.168.11.5</strong> pour que tous les postes puissent l'atteindre via un raccourci fixe. Dans Packet Tracer, vous trouverez son adresse MAC dans l'onglet Config → FastEthernet0 → Physical Address.
 </div>
 
 <div class="dossier-section">
@@ -296,6 +302,7 @@ Router(dhcp-config)# <span class="cm-val">exit</span></div>
   <label class="qlabel">DT5.1 — Notez l'adresse MAC de l'imprimante (trouvée dans Packet Tracer) :</label>
   <textarea class="rep rep-xs" id="dt5-1" placeholder="Adresse MAC : 00XX.XXXX.XXXX"></textarea>
   <label class="qlabel">DT5.2 — Rédigez les commandes complètes pour créer la réservation (n'oubliez pas d'exclure d'abord l'adresse .5 si ce n'est pas déjà dans la plage d'exclusion) :</label>
+  <div class="indice"><b>Indice —</b> inspirez-vous de l'exemple de réservation du cours S4 : un pool dédié, la commande <code>host</code> avec l'adresse et le masque, puis <code>hardware-address</code> avec la MAC relevée en DT5.1.</div>
   <textarea class="rep rep-md" id="dt5-2" placeholder="Router(config)# ip dhcp excluded-address …   ← si nécessaire&#10;Router(config)# ip dhcp pool …&#10;Router(dhcp-config)# host …&#10;Router(dhcp-config)# hardware-address …&#10;…"></textarea>
   <label class="qlabel">DT5.3 — Après avoir saisi les commandes, passez l'imprimante en DHCP dans PT (Config → FastEthernet0 → DHCP). Quelle adresse obtient-elle ?</label>
   <textarea class="rep rep-xs" id="dt5-3" placeholder="Adresse obtenue : …"></textarea>
@@ -321,13 +328,14 @@ Router(dhcp-config)# <span class="cm-val">exit</span></div>
 
   <table class="data-table">
     <tr><th>Source</th><th>Destination</th><th>Commande ping</th><th>Résultat (OK / Échec)</th></tr>
-    <tr><td class="center">PC-Admin-1</td><td class="center">192.168.11.1 (GW)</td><td class="left"><code>ping 192.168.11.1</code></td><td><input type="text" id="t1" placeholder="OK / Échec"></td></tr>
-    <tr><td class="center">PC-Admin-1</td><td class="center">PC-Admin-2</td><td class="left"><code>ping 192.168.11.xx</code></td><td><input type="text" id="t2" placeholder="OK / Échec"></td></tr>
-    <tr><td class="center">PC-Accueil-1</td><td class="center">192.168.12.1 (GW)</td><td class="left"><code>ping 192.168.12.1</code></td><td><input type="text" id="t3" placeholder="OK / Échec"></td></tr>
-    <tr><td class="center">PC-Accueil-1</td><td class="center">Imprimante .5</td><td class="left"><code>ping 192.168.12.5</code></td><td><input type="text" id="t4" placeholder="OK / Échec"></td></tr>
-    <tr><td class="center">PC-Admin-1</td><td class="center">PC-Accueil-1</td><td class="left"><code>ping 192.168.12.xx</code></td><td><input type="text" id="t5" placeholder="OK / Échec"></td></tr>
+    <tr><td class="center">PC-Admin-1</td><td class="center">192.168.14.1 (GW)</td><td class="left"><code>ping 192.168.14.1</code></td><td><input type="text" id="t1" placeholder="OK / Échec"></td></tr>
+    <tr><td class="center">PC-Admin-1</td><td class="center">PC-Admin-2</td><td class="left"><code>ping 192.168.14.xx</code></td><td><input type="text" id="t2" placeholder="OK / Échec"></td></tr>
+    <tr><td class="center">PC-Accueil-1</td><td class="center">192.168.11.1 (GW)</td><td class="left"><code>ping 192.168.11.1</code></td><td><input type="text" id="t3" placeholder="OK / Échec"></td></tr>
+    <tr><td class="center">PC-Accueil-1</td><td class="center">Imprimante .5</td><td class="left"><code>ping 192.168.11.5</code></td><td><input type="text" id="t4" placeholder="OK / Échec"></td></tr>
+    <tr><td class="center">PC-Admin-1</td><td class="center">PC-Accueil-1</td><td class="left"><code>ping 192.168.11.xx</code></td><td><input type="text" id="t5" placeholder="OK / Échec"></td></tr>
   </table>
   <label class="qlabel">DT6.3 — Le ping entre PC-Admin-1 et PC-Accueil-1 (deux VLANs différents) fonctionne-t-il ? Pourquoi (ou pourquoi pas) ?</label>
+  <div class="indice"><b>Indice —</b> les deux PC sont dans des VLAN différents : regardez si le routeur possède une sous-interface active dans chacun de ces VLAN.</div>
   <textarea class="rep rep-sm" id="dt6-3" placeholder="Résultat : OK / Échec&#10;Explication : …"></textarea>
 </div>
 
@@ -412,9 +420,9 @@ function compresserImage(input, idPrev, idHint, callback) {
 const criteres = [
   "J'ai su passer les PC en mode DHCP dans Packet Tracer",
   "J'ai configuré les exclusions DHCP sans erreur",
-  "J'ai créé le pool VLAN 11 (Administration) de façon autonome",
-  "J'ai créé le pool VLAN 12 (Accueil) sans aide",
-  "J'ai créé le pool VLAN 13 (WiFi) sans aide",
+  "J'ai créé le pool VLAN 14 (Administration) de façon autonome",
+  "J'ai créé le pool VLAN 11 (Personnel) sans aide",
+  "J'ai configuré la caméra et le serveur en adressage statique",
   "J'ai créé une réservation DHCP liée à une adresse MAC",
   "J'ai utilisé show ip dhcp binding pour vérifier les baux",
   "J'ai réalisé et interprété les tests de ping intra-VLAN",

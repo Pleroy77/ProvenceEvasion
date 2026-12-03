@@ -76,6 +76,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 .duree-badge{display:inline-block;background:var(--marine);color:#fff;border-radius:4px;padding:2px 10px;font-size:11px;font-weight:600;margin-left:8px;vertical-align:middle;}
 .doc-contexte{background:#f0f4ff;border:1px solid var(--bleu);border-radius:8px;padding:14px 18px;margin:14px 0 18px;font-size:12px;line-height:1.8;}
 .doc-contexte .doc-titre{font-family:'Roboto',sans-serif;font-weight:700;color:var(--marine);font-size:13px;margin-bottom:8px;}
+.indice{display:block;font-size:11.5px;line-height:1.55;color:#1E3A5F;background:#f6fbed;border-left:3px solid #8BC34A;padding:5px 10px;margin:3px 0 8px;border-radius:0 4px 4px 0;}.indice b{color:#4a7a1a;}
 </style>
 </head>
 <body>
@@ -328,41 +329,44 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="retenir">
   <div class="retenir-titre">Convention d'adressage du projet</div>
-  <p><strong>192.168.[site].[vlan].x</strong> où :</p>
+  <p><strong>192.168.SV.0/xx</strong> — le 3ème octet est formé de deux chiffres :</p>
   <ul>
-    <li>Site 10 = Apt (siège) &nbsp;|&nbsp; Site 20 = Roussillon &nbsp;|&nbsp; Site 30 = Saignon &nbsp;|&nbsp; Site 40 = Cucuron</li>
-    <li>Dernier octet du 3ème groupe = numéro de VLAN : 0 = Administration, 10 = Personnel, 20 = Clients WiFi, 30 = Caméras</li>
+    <li><strong>S</strong> (dizaines) = site : 1 = Apt (siège) &nbsp;|&nbsp; 2 = Roussillon &nbsp;|&nbsp; 3 = Saignon &nbsp;|&nbsp; 4 = Cucuron</li>
+    <li><strong>V</strong> (unités) = type de VLAN : 1 = Personnel, 2 = Clients WiFi, 3 = Caméras, 4 = Administration (5 = Serveurs et 6 = Séminaires, pour plus tard)</li>
+    <li>Le numéro de VLAN est le même nombre que le 3ème octet : le VLAN 22 utilise le réseau 192.168.22.0.</li>
   </ul>
-  <p>Exemple : 192.168.<strong>20</strong>.<strong>20</strong>.0/25 = site Roussillon, VLAN Clients WiFi</p>
+  <p>Exemple : 192.168.<strong>2</strong><strong>2</strong>.0/25 = site Roussillon (2), VLAN Clients WiFi (2), soit le VLAN 22.</p>
+  <p>Une adresse IPv4 compte toujours <strong>4 octets</strong> : la convention ne fait que choisir la valeur du 3ème.</p>
 </div>
 
 <div class="exercice">
   <div class="exercice-titre">Exercice 5 — Construction du plan d'adressage du site de Roussillon</div>
   <label class="qlabel">Q5.1 — En appliquant la convention d'adressage, complétez le plan d'adressage pour le site du Mas des Ocres (Roussillon). Choisissez le masque le plus adapté au nombre d'hôtes prévu.</label>
+  <div class="indice"><b>Indice —</b> pour chaque ligne, commencez par le numéro de VLAN : il vous donne directement le 3ème octet du réseau. Pour le masque, repartez du nombre d'équipements recensés à l'exercice 1 et de vos réponses aux questions Q4.2 et Q4.3. Ces masques seront revus en S2, quand on comparera les quatre sites.</div>
   <table class="data-table">
     <tr><th>VLAN</th><th>Nom</th><th>Adresse réseau</th><th>Masque CIDR</th><th>Nb hôtes max</th><th>Passerelle (1ère IP)</th><th>Plage hôtes</th></tr>
-    <tr><td class="center">10</td><td>Administration</td>
-      <td><input type="text" id="pl-1-net" placeholder="192.168.20.0.x"></td>
+    <tr><td class="center">24</td><td>Administration</td>
+      <td><input type="text" id="pl-1-net" placeholder="192.168.2?.0"></td>
       <td><input type="text" id="pl-1-cidr"></td>
       <td><input type="text" id="pl-1-nb"></td>
       <td><input type="text" id="pl-1-gw"></td>
       <td><input type="text" id="pl-1-range"></td>
     </tr>
-    <tr><td class="center">20</td><td>Personnel</td>
+    <tr><td class="center">21</td><td>Personnel</td>
       <td><input type="text" id="pl-2-net"></td>
       <td><input type="text" id="pl-2-cidr"></td>
       <td><input type="text" id="pl-2-nb"></td>
       <td><input type="text" id="pl-2-gw"></td>
       <td><input type="text" id="pl-2-range"></td>
     </tr>
-    <tr><td class="center">30</td><td>Clients WiFi</td>
+    <tr><td class="center">22</td><td>Clients WiFi</td>
       <td><input type="text" id="pl-3-net"></td>
       <td><input type="text" id="pl-3-cidr"></td>
       <td><input type="text" id="pl-3-nb"></td>
       <td><input type="text" id="pl-3-gw"></td>
       <td><input type="text" id="pl-3-range"></td>
     </tr>
-    <tr><td class="center">40</td><td>Caméras IP</td>
+    <tr><td class="center">23</td><td>Caméras IP</td>
       <td><input type="text" id="pl-4-net"></td>
       <td><input type="text" id="pl-4-cidr"></td>
       <td><input type="text" id="pl-4-nb"></td>
@@ -374,7 +378,8 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <label class="qlabel">Q5.2 — Pourquoi la passerelle (gateway) est-elle toujours attribuée à la première adresse IP disponible du sous-réseau ? Quel équipement du réseau joue ce rôle ?</label>
   <textarea class="rep rep-sm" id="ex5-q2"></textarea>
 
-  <label class="qlabel">Q5.3 — Sur le site de Roussillon, le PC de l'accueil a l'adresse IP 192.168.20.10.2 (VLAN Personnel). Une caméra IP a l'adresse 192.168.20.40.5 (VLAN Caméras). Peuvent-ils communiquer directement ? Justifiez en vous appuyant sur leur adresse réseau.</label>
+  <label class="qlabel">Q5.3 — Sur le site de Roussillon, le PC de l'accueil a l'adresse IP 192.168.21.12 (VLAN Personnel). Une caméra IP a l'adresse 192.168.23.5 (VLAN Caméras). Peuvent-ils communiquer directement ? Justifiez en vous appuyant sur leur adresse réseau.</label>
+  <div class="indice"><b>Indice —</b> appliquez le masque de chaque VLAN à l'adresse de chaque équipement pour retrouver son adresse réseau. Deux équipements ne communiquent directement que s'ils sont dans le même réseau.</div>
   <textarea class="rep rep-md" id="ex5-q3"></textarea>
 </div>
 
@@ -406,7 +411,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <textarea class="rep rep-xl" id="ex6-q1" placeholder="Exemple de représentation textuelle :&#10;&#10;[ WAN ]&#10;     |&#10;  [ R Freebox ]&#10;     |&#10;  [ SW 5 ports ]&#10;  /    \&#10;[PC1] [PC2]&#10;&#10;Représentez ici le réseau ACTUEL de Roussillon..."></textarea>
 
   <label class="qlabel">Q6.2 — Représentez maintenant le réseau FUTUR du Mas des Ocres, tel qu'il devrait être après votre intervention. Faites apparaître les VLANs que vous avez définis à l'exercice 5 en les indiquant entre parenthèses à côté de chaque équipement.</label>
-  <textarea class="rep rep-xl" id="ex6-q2" placeholder="Exemple :&#10;&#10;[ WAN ]&#10;     |&#10;  [ R ]&#10;     |&#10;[ SW manageable ]&#10;  /    |    \&#10;(VLAN 10) (VLAN 30) (VLAN 40)&#10;[PC Accueil] [AP Clients] [CAM ×4]&#10;&#10;Représentez ici le réseau FUTUR de Roussillon..."></textarea>
+  <textarea class="rep rep-xl" id="ex6-q2" placeholder="Exemple :&#10;&#10;[ WAN ]&#10;     |&#10;  [ R ]&#10;     |&#10;[ SW manageable ]&#10;  /    |    \&#10;(VLAN 21) (VLAN 22) (VLAN 23)&#10;[PC Accueil] [AP Clients] [CAM ×4]&#10;&#10;Représentez ici le réseau FUTUR de Roussillon..."></textarea>
 
   <label class="qlabel">Q6.3 — Quelle est la principale différence structurelle entre le réseau actuel et le réseau futur ? Qu'est-ce que cela change concrètement pour les utilisateurs ?</label>
   <textarea class="rep rep-md" id="ex6-q3"></textarea>
@@ -563,10 +568,10 @@ function genererJSON() {
     },
     exercice5: {
       plan_roussillon: [
-        { vlan:10, nom:'Administration', reseau:v('pl-1-net'), cidr:v('pl-1-cidr'), nb:v('pl-1-nb'), gw:v('pl-1-gw'), range:v('pl-1-range') },
-        { vlan:20, nom:'Personnel',      reseau:v('pl-2-net'), cidr:v('pl-2-cidr'), nb:v('pl-2-nb'), gw:v('pl-2-gw'), range:v('pl-2-range') },
-        { vlan:30, nom:'Clients WiFi',   reseau:v('pl-3-net'), cidr:v('pl-3-cidr'), nb:v('pl-3-nb'), gw:v('pl-3-gw'), range:v('pl-3-range') },
-        { vlan:40, nom:'Caméras IP',     reseau:v('pl-4-net'), cidr:v('pl-4-cidr'), nb:v('pl-4-nb'), gw:v('pl-4-gw'), range:v('pl-4-range') }
+        { vlan:24, nom:'Administration', reseau:v('pl-1-net'), cidr:v('pl-1-cidr'), nb:v('pl-1-nb'), gw:v('pl-1-gw'), range:v('pl-1-range') },
+        { vlan:21, nom:'Personnel',      reseau:v('pl-2-net'), cidr:v('pl-2-cidr'), nb:v('pl-2-nb'), gw:v('pl-2-gw'), range:v('pl-2-range') },
+        { vlan:22, nom:'Clients WiFi',   reseau:v('pl-3-net'), cidr:v('pl-3-cidr'), nb:v('pl-3-nb'), gw:v('pl-3-gw'), range:v('pl-3-range') },
+        { vlan:23, nom:'Caméras IP',     reseau:v('pl-4-net'), cidr:v('pl-4-cidr'), nb:v('pl-4-nb'), gw:v('pl-4-gw'), range:v('pl-4-range') }
       ],
       q2: v('ex5-q2'),
       q3: v('ex5-q3')

@@ -93,6 +93,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 .phys-titre{font-family:'Roboto',sans-serif;font-weight:700;color:var(--orange);margin-bottom:8px;font-size:13px;}
 .duree-badge{display:inline-block;background:var(--vert);color:#fff;font-family:'Roboto',sans-serif;font-weight:700;font-size:11px;padding:3px 10px;border-radius:12px;margin-left:10px;}
 
+.indice{display:block;font-size:11.5px;line-height:1.55;color:#1E3A5F;background:#f6fbed;border-left:3px solid #8BC34A;padding:5px 10px;margin:3px 0 8px;border-radius:0 4px 4px 0;}.indice b{color:#4a7a1a;}
 </style>
 </head>
 <body>
@@ -115,12 +116,12 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     <input id="eleve-prenom" placeholder="Prénom">
     <input id="eleve-classe" placeholder="Classe">
     <input id="eleve-date" type="date">
-  </div><table class="comp-table"><tr><th class="th-head">Code</th><th class="th-head">Compétence</th><th class="th-head">Bloc</th><th class="th-head">✓</th></tr><tr class="tr-bloc"><td colspan="4">Bloc 1 — Réaliser</td></tr><tr class="tr-even"><td class="td-code">C03</td><td>Participer à un projet</td><td>Bloc 1</td><td class="td-check"><span class="chk-off">☐</span></td></tr><tr class="tr-odd"><td class="td-code">C07</td><td>Réaliser des maquettes et prototypes</td><td>Bloc 1</td><td class="td-check"><span class="chk-on">☑</span></td></tr><tr class="tr-even"><td class="td-code">C11</td><td>Maintenir un système électronique ou réseau informatique</td><td>Bloc 1</td><td class="td-check"><span class="chk-off">☐</span></td></tr><tr class="tr-bloc"><td colspan="4">Bloc 2 — Déployer</td></tr><tr class="tr-odd"><td class="td-code">C06</td><td>Valider la conformité d'une installation</td><td>Bloc 2</td><td class="td-check"><span class="chk-on">☑</span></td></tr><tr class="tr-even"><td class="td-code">C09</td><td>Installer les éléments d'un système électronique ou informatique</td><td>Bloc 2</td><td class="td-check"><span class="chk-on">☑</span></td></tr><tr class="tr-odd"><td class="td-code">C10</td><td>Exploiter un réseau informatique</td><td>Bloc 2</td><td class="td-check"><span class="chk-on">☑</span></td></tr><tr class="tr-bloc"><td colspan="4">Bloc 3 — Analyser</td></tr><tr class="tr-even"><td class="td-code">C01</td><td>Communiquer en situation professionnelle (français / anglais)</td><td>Bloc 3</td><td class="td-check"><span class="chk-off">☐</span></td></tr><tr class="tr-odd"><td class="td-code">C04</td><td>Analyser une structure matérielle et logicielle</td><td>Bloc 3</td><td class="td-check"><span class="chk-off">☐</span></td></tr><tr class="tr-even"><td class="td-code">C08</td><td>Coder</td><td>Bloc 3</td><td class="td-check"><span class="chk-off">☐</span></td></tr></table></div>
+  </div><table class="comp-table"><tr><th class="th-head">Code</th><th class="th-head">Compétence</th><th class="th-head">Bloc</th><th class="th-head">✓</th></tr><tr class="tr-bloc"><td colspan="4">Bloc 1 — Réaliser</td></tr><tr class="tr-even"><td class="td-code">C03</td><td>Participer à un projet</td><td>Bloc 1</td><td class="td-check"><span class="chk-off">☐</span></td></tr><tr class="tr-odd"><td class="td-code">C07</td><td>Réaliser des maquettes et prototypes</td><td>Bloc 1</td><td class="td-check"><span class="chk-off">☐</span></td></tr><tr class="tr-even"><td class="td-code">C11</td><td>Maintenir un système électronique ou réseau informatique</td><td>Bloc 1</td><td class="td-check"><span class="chk-off">☐</span></td></tr><tr class="tr-bloc"><td colspan="4">Bloc 2 — Déployer</td></tr><tr class="tr-odd"><td class="td-code">C06</td><td>Valider la conformité d'une installation</td><td>Bloc 2</td><td class="td-check"><span class="chk-on">☑</span></td></tr><tr class="tr-even"><td class="td-code">C09</td><td>Installer les éléments d'un système électronique ou informatique</td><td>Bloc 2</td><td class="td-check"><span class="chk-on">☑</span></td></tr><tr class="tr-odd"><td class="td-code">C10</td><td>Exploiter un réseau informatique</td><td>Bloc 2</td><td class="td-check"><span class="chk-on">☑</span></td></tr><tr class="tr-bloc"><td colspan="4">Bloc 3 — Analyser</td></tr><tr class="tr-even"><td class="td-code">C01</td><td>Communiquer en situation professionnelle (français / anglais)</td><td>Bloc 3</td><td class="td-check"><span class="chk-off">☐</span></td></tr><tr class="tr-odd"><td class="td-code">C04</td><td>Analyser une structure matérielle et logicielle</td><td>Bloc 3</td><td class="td-check"><span class="chk-off">☐</span></td></tr><tr class="tr-even"><td class="td-code">C08</td><td>Coder</td><td>Bloc 3</td><td class="td-check"><span class="chk-off">☐</span></td></tr></table></div>
 
 <div class="content">
 
 <div class="consigne">
-  <strong>Consignes générales :</strong> Tu travailles en autonomie sur ta maquette Packet Tracer Provence Évasion issue de S7 (4 sites opérationnels, DNS fonctionnel). Tu suis les étapes dans l'ordre. Durée : 4h. Travail individuel.
+  <strong>Consignes générales :</strong> Vous travaillez en autonomie sur votre maquette Packet Tracer Provence Évasion issue de S7 : ouvrez <strong>PE_S7A2_[Nom]_[Prenom].pkt</strong> (4 sites opérationnels, DNS fonctionnel) et enregistrez-la sous <strong>PE_S8A1_[Nom]_[Prenom].pkt</strong>. Vous suivez les étapes dans l'ordre. Durée : 4h. Travail individuel.
 </div>
 
 <!-- ══ PHASE A ══ -->
@@ -132,19 +133,19 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="etape">
   <div class="etape-titre"><div class="etape-num">1</div>Vérification du routage inter-sites</div>
-  <p>Effectue les 4 pings suivants et note les résultats. En cas d'échec, corrige avant de continuer.</p>
+  <p>Effectuez les 4 pings suivants et notez les résultats. En cas d'échec, corrigez avant de continuer.</p>
   <table class="data-table">
     <tr><th>Source</th><th>Destination</th><th>Résultat attendu</th><th>Résultat obtenu</th></tr>
-    <tr><td>PC-Personnel-Apt (VLAN 11)</td><td>PC-Personnel-Roussillon (VLAN 21)</td><td>Succès</td><td><input type="text" id="v1" style="width:100%;border:1px solid #c0d0e0;border-radius:4px;padding:3px 6px;font-size:12px;"></td></tr>
-    <tr><td>PC-Personnel-Apt (VLAN 11)</td><td>PC-Personnel-Saignon (VLAN 31)</td><td>Succès</td><td><input type="text" id="v2" style="width:100%;border:1px solid #c0d0e0;border-radius:4px;padding:3px 6px;font-size:12px;"></td></tr>
-    <tr><td>PC-Personnel-Apt (VLAN 11)</td><td>PC-Personnel-Cucuron (VLAN 41)</td><td>Succès</td><td><input type="text" id="v3" style="width:100%;border:1px solid #c0d0e0;border-radius:4px;padding:3px 6px;font-size:12px;"></td></tr>
-    <tr><td>PC-Personnel-Roussillon (VLAN 21)</td><td>Serveur DNS (192.168.15.3)</td><td>Succès</td><td><input type="text" id="v4" style="width:100%;border:1px solid #c0d0e0;border-radius:4px;padding:3px 6px;font-size:12px;"></td></tr>
+    <tr><td>PC-Apt-1 (VLAN 11)</td><td>PC-Rous-1 (VLAN 21)</td><td>Succès</td><td><input type="text" id="v1" style="width:100%;border:1px solid #c0d0e0;border-radius:4px;padding:3px 6px;font-size:12px;"></td></tr>
+    <tr><td>PC-Apt-1 (VLAN 11)</td><td>PC-Saig-1 (VLAN 31)</td><td>Succès</td><td><input type="text" id="v2" style="width:100%;border:1px solid #c0d0e0;border-radius:4px;padding:3px 6px;font-size:12px;"></td></tr>
+    <tr><td>PC-Apt-1 (VLAN 11)</td><td>PC-Cuc-1 (VLAN 41)</td><td>Succès</td><td><input type="text" id="v3" style="width:100%;border:1px solid #c0d0e0;border-radius:4px;padding:3px 6px;font-size:12px;"></td></tr>
+    <tr><td>PC-Rous-1 (VLAN 21)</td><td>Serveur DNS (192.168.15.3)</td><td>Succès</td><td><input type="text" id="v4" style="width:100%;border:1px solid #c0d0e0;border-radius:4px;padding:3px 6px;font-size:12px;"></td></tr>
   </table>
   <label class="qlabel">A1.1 — Si un ping échoue, quelle est la cause la plus probable et comment la corriger ?</label>
   <textarea class="rep rep-sm" id="a1-1" placeholder="Cause probable : …&#10;Correction : …"></textarea>
 <div class="upload-zone" onclick="document.getElementById('img-1').click()">
   <input type="file" id="img-1" accept="image/*" onchange="compresserImage(this.files[0],'prev-1','hint-1',d=>imgData['img1']=d)" style="display:none;">
-  <div class="upload-text">Capture : 4 pings réussis depuis PC-Apt vers les 3 sites</div>
+  <div class="upload-text">Capture : 4 pings réussis depuis PC-Apt-1 vers les 3 sites</div>
   <div class="upload-hint" id="hint-1">Formats : JPG, PNG – compression automatique</div>
   <img id="prev-1" style="display:none; max-width:100%; margin-top:10px">
 </div>
@@ -152,9 +153,9 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="etape">
   <div class="etape-titre"><div class="etape-num">2</div>Vérification du VLAN 15 (Serveurs)</div>
-  <p>Depuis PC-Personnel-Apt (VLAN 11), ping vers le serveur DNS/DHCP (192.168.15.3). Ce ping doit réussir car le routeur d'Apt assure le routage entre VLAN 11 et VLAN 15.</p>
-  <label class="qlabel">A1.2 — Le ping vers 192.168.15.3 fonctionne-t-il depuis VLAN 11 ? Et depuis VLAN 12 (Clients WiFi) ? Explique la différence.</label>
-  <textarea class="rep rep-sm" id="a1-2" placeholder="Depuis VLAN 11 : …&#10;Depuis VLAN 12 : …&#10;Différence : …"></textarea>
+  <p>Depuis PC-Apt-1 (VLAN 11), ping vers le serveur DNS/DHCP (192.168.15.3). Ce ping doit réussir car le routeur d'Apt assure le routage entre VLAN 11 et VLAN 15.</p>
+  <label class="qlabel">A1.2 — Le ping vers 192.168.15.3 fonctionne-t-il depuis VLAN 11 ? Et depuis le VLAN 22 (Clients WiFi de Roussillon) ? Expliquez la différence.</label>
+  <textarea class="rep rep-sm" id="a1-2" placeholder="Depuis VLAN 11 : …&#10;Depuis VLAN 22 : …&#10;Différence : …"></textarea>
 </div>
 
 <hr class="sep">
@@ -164,16 +165,17 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="etape">
   <div class="etape-titre"><div class="etape-num">3</div>Ajouter le serveur NAS-APT dans la topologie</div>
-  <p>Dans la zone du siège d'Apt, ajoute un serveur générique (Server-PT). Nomme-le <strong>NAS-APT</strong>. Branche-le sur le switch d'Apt via un câble droit. Affecte le port au VLAN 15.</p>
-  <label class="qlabel">B1.1 — Quelles commandes entres-tu sur le switch d'Apt pour affecter le port connecté à NAS-APT au VLAN 15 en mode Access ?</label>
-  <div class="cli">Switch-Apt(config)# interface <input type="text" id="b1-if" style="background:transparent;border:none;border-bottom:1px solid #5BB8E8;color:#FFD54F;width:90px;font-family:'Courier New';font-size:12px;">
-Switch-Apt(config-if)# <input type="text" id="b1-mode" style="background:transparent;border:none;border-bottom:1px solid #5BB8E8;color:#FFD54F;width:180px;font-family:'Courier New';font-size:12px;">
-Switch-Apt(config-if)# <input type="text" id="b1-vlan" style="background:transparent;border:none;border-bottom:1px solid #5BB8E8;color:#FFD54F;width:180px;font-family:'Courier New';font-size:12px;">
-Switch-Apt(config-if)# no shutdown
-Switch-Apt(config-if)# exit
-Switch-Apt(config)# end
-Switch-Apt# write memory</div>
-  <label class="qlabel">B1.2 — Vérifie que le VLAN 15 existe bien sur le switch. Quelle commande utilises-tu ?</label>
+  <p>Dans la zone du siège d'Apt, ajoutez un serveur générique (Server-PT). Nomme-le <strong>NAS-APT</strong>. Branche-le sur le switch d'Apt via un câble droit. Affectez le port au VLAN 15.</p>
+  <label class="qlabel">B1.1 — Quelles commandes entrez-vous sur le switch d'Apt pour affecter le port connecté à NAS-APT au VLAN 15 en mode Access ?</label>
+  <div class="indice"><b>Indice —</b> même méthode qu'en S7 pour le serveur DNS : port en mode access, VLAN 15. Choisissez un port libre (par exemple Fa0/22) et notez-le dans votre dossier.</div>
+  <div class="cli">SW-Apt(config)# interface <input type="text" id="b1-if" style="background:transparent;border:none;border-bottom:1px solid #5BB8E8;color:#FFD54F;width:90px;font-family:'Courier New';font-size:12px;">
+SW-Apt(config-if)# <input type="text" id="b1-mode" style="background:transparent;border:none;border-bottom:1px solid #5BB8E8;color:#FFD54F;width:180px;font-family:'Courier New';font-size:12px;">
+SW-Apt(config-if)# <input type="text" id="b1-vlan" style="background:transparent;border:none;border-bottom:1px solid #5BB8E8;color:#FFD54F;width:180px;font-family:'Courier New';font-size:12px;">
+SW-Apt(config-if)# no shutdown
+SW-Apt(config-if)# exit
+SW-Apt(config)# end
+SW-Apt# write memory</div>
+  <label class="qlabel">B1.2 — Vérifiez que le VLAN 15 existe bien sur le switch. Quelle commande utilisez-vous ?</label>
   <textarea class="rep rep-xs" id="b1-2" placeholder="Commande…"></textarea>
 <div class="upload-zone" onclick="document.getElementById('img-2').click()">
   <input type="file" id="img-2" accept="image/*" onchange="compresserImage(this.files[0],'prev-2','hint-2',d=>imgData['img2']=d)" style="display:none;">
@@ -189,14 +191,15 @@ Switch-Apt# write memory</div>
   <table class="data-table">
     <tr><th>Paramètre</th><th>Valeur</th><th>Justification</th></tr>
     <tr><td>Adresse IP</td><td class="center">192.168.15.4</td><td>Convention .4 = NAS (serveur critique)</td></tr>
-    <tr><td>Masque</td><td class="center">255.255.255.0</td><td>/24 comme tout le VLAN 15</td></tr>
+    <tr><td>Masque</td><td class="center">255.255.255.240</td><td>/28 comme tout le VLAN 15</td></tr>
     <tr><td>Passerelle</td><td class="center">192.168.15.1</td><td>Interface routeur sur VLAN 15</td></tr>
     <tr><td>DNS</td><td class="center">192.168.15.3</td><td>Serveur DNS interne</td></tr>
   </table>
   <label class="qlabel">B2.1 — Après configuration, ping depuis NAS-APT vers la passerelle (192.168.15.1). Résultat ?</label>
   <textarea class="rep rep-xs" id="b2-1" placeholder="Succès / Échec — si échec : cause probable ?"></textarea>
-  <label class="qlabel">B2.2 — Ping depuis PC-Personnel-Apt (192.168.11.x) vers NAS-APT (192.168.15.4). Résultat ? Explique le chemin réseau parcouru.</label>
-  <textarea class="rep rep-sm" id="b2-2" placeholder="Résultat : …&#10;Chemin : PC-Apt → Switch Apt (VLAN 11) → Routeur Apt (192.168.11.1 → 192.168.15.1) → Switch Apt (VLAN 15) → NAS-APT"></textarea>
+  <label class="qlabel">B2.2 — Ping depuis PC-Apt-1 (192.168.11.x) vers NAS-APT (192.168.15.4). Résultat ? Expliquez le chemin réseau parcouru.</label>
+  <div class="indice"><b>Indice —</b> le PC et le NAS sont dans deux VLAN différents du même switch : le paquet doit remonter jusqu'au routeur par le trunk, puis redescendre.</div>
+  <textarea class="rep rep-sm" id="b2-2" placeholder="Résultat : …&#10;Chemin : PC-Apt-1 → … → NAS-APT"></textarea>
 <div class="upload-zone" onclick="document.getElementById('img-3').click()">
   <input type="file" id="img-3" accept="image/*" onchange="compresserImage(this.files[0],'prev-3','hint-3',d=>imgData['img3']=d)" style="display:none;">
   <div class="upload-text">Capture : IP Configuration de NAS-APT + ping vers passerelle</div>
@@ -207,16 +210,16 @@ Switch-Apt# write memory</div>
 
 <div class="etape">
   <div class="etape-titre"><div class="etape-num">5</div>Activer le service FTP et créer les comptes utilisateurs</div>
-  <p>Dans Services → FTP du serveur NAS-APT, active le service et crée exactement ces 3 comptes :</p>
+  <p>Dans Services → FTP du serveur NAS-APT, activez le service et créez exactement ces 3 comptes :</p>
   <table class="data-table">
     <tr><th>Compte</th><th>Mot de passe</th><th>Write</th><th>Read</th><th>Delete</th><th>Rename</th><th>List</th><th>Profil</th></tr>
     <tr><td><strong>employe</strong></td><td>ciel2026</td><td class="center">✓</td><td class="center">✓</td><td class="center">✗</td><td class="center">✓</td><td class="center">✓</td><td>Personnel – R/W (sans suppression)</td></tr>
     <tr><td><strong>direction</strong></td><td>directeurApt</td><td class="center">✓</td><td class="center">✓</td><td class="center">✓</td><td class="center">✓</td><td class="center">✓</td><td>Direction – Contrôle total</td></tr>
     <tr><td><strong>lecture</strong></td><td>readonly2026</td><td class="center">✗</td><td class="center">✓</td><td class="center">✗</td><td class="center">✗</td><td class="center">✓</td><td>Accès lecture seule (tarifs, modèles)</td></tr>
   </table>
-  <label class="qlabel">B3.1 — Pourquoi le compte <code>employe</code> n'a-t-il pas le droit Delete ? Cite un exemple concret où cela protège les données de Provence Évasion.</label>
+  <label class="qlabel">B3.1 — Pourquoi le compte <code>employe</code> n'a-t-il pas le droit Delete ? Citez un exemple concret où cela protège les données de Provence Évasion.</label>
   <textarea class="rep rep-sm" id="b3-1" placeholder="Votre réponse…"></textarea>
-  <label class="qlabel">B3.2 — Quel compte Laurent Ferracci (PDG) doit-il utiliser pour accéder au NAS ? Justifie.</label>
+  <label class="qlabel">B3.2 — Quel compte Laurent Ferracci (PDG) doit-il utiliser pour accéder au NAS ? Justifiez.</label>
   <textarea class="rep rep-xs" id="b3-2" placeholder="Compte : …  — Justification : …"></textarea>
 <div class="upload-zone" onclick="document.getElementById('img-4').click()">
   <input type="file" id="img-4" accept="image/*" onchange="compresserImage(this.files[0],'prev-4','hint-4',d=>imgData['img4']=d)" style="display:none;">
@@ -237,37 +240,41 @@ Switch-Apt# write memory</div>
 
 <div class="etape">
   <div class="etape-titre"><div class="etape-num">6</div>Ajouter NAS-Roussillon dans la topologie</div>
-  <p>Dans la zone du site de Roussillon, ajoute un serveur générique. Nomme-le <strong>NAS-Roussillon</strong>. Il se place dans le <strong>VLAN 25 (Serveurs Roussillon)</strong> avec l'IP <strong>192.168.25.4</strong>.</p>
-  <label class="qlabel">C1.1 — Si le VLAN 25 n'existe pas encore sur le switch de Roussillon, quelles commandes dois-tu entrer pour le créer ?</label>
-  <div class="cli">Switch-Roussillon(config)# <input type="text" id="c1-vlan" style="background:transparent;border:none;border-bottom:1px solid #5BB8E8;color:#FFD54F;width:80px;font-family:'Courier New';font-size:12px;">
-Switch-Roussillon(config-vlan)# name <input type="text" id="c1-name" style="background:transparent;border:none;border-bottom:1px solid #5BB8E8;color:#FFD54F;width:160px;font-family:'Courier New';font-size:12px;">
-Switch-Roussillon(config-vlan)# exit</div>
-  <label class="qlabel">C1.2 — Configure l'adresse IP de NAS-Roussillon. Complète le tableau :</label>
+  <p>Dans la zone du site de Roussillon, ajoutez un serveur générique. Nomme-le <strong>NAS-Roussillon</strong>. Il se place dans le <strong>VLAN 25 (Serveurs Roussillon)</strong> avec l'IP <strong>192.168.25.4</strong>. Le VLAN 25 respecte la convention : site 2, type 5 (Serveurs).</p>
+  <div class="indice"><b>Indice —</b> pour que le VLAN 25 fonctionne, trois éléments sont à prévoir côté Roussillon : le VLAN sur le switch, son autorisation sur le trunk (en S3 vous n'aviez autorisé que les VLAN 21 à 24) et une nouvelle sous-interface sur le routeur (Gi0/0.25).</div>
+  <label class="qlabel">C1.1 — Si le VLAN 25 n'existe pas encore sur le switch de Roussillon, quelles commandes devez-vous entrer pour le créer ?</label>
+  <div class="cli">SW-Rous(config)# <input type="text" id="c1-vlan" style="background:transparent;border:none;border-bottom:1px solid #5BB8E8;color:#FFD54F;width:80px;font-family:'Courier New';font-size:12px;">
+SW-Rous(config-vlan)# name <input type="text" id="c1-name" style="background:transparent;border:none;border-bottom:1px solid #5BB8E8;color:#FFD54F;width:160px;font-family:'Courier New';font-size:12px;">
+SW-Rous(config-vlan)# exit</div>
+  <label class="qlabel">C1.2 — Configurez l'adresse IP de NAS-Roussillon. Complétez le tableau :</label>
+  <div class="indice"><b>Indice —</b> un VLAN Serveurs a le même préfixe sur tous les sites que celui d'Apt (VLAN 15). La passerelle suit la convention .1.</div>
   <table class="data-table">
     <tr><th>Paramètre</th><th>Valeur à entrer</th></tr>
     <tr><td>Adresse IP</td><td><input type="text" id="c1-ip" style="width:150px;border:1px solid #c0d0e0;border-radius:4px;padding:3px 6px;font-size:12px;"></td></tr>
     <tr><td>Masque</td><td><input type="text" id="c1-mask" style="width:150px;border:1px solid #c0d0e0;border-radius:4px;padding:3px 6px;font-size:12px;"></td></tr>
     <tr><td>Passerelle</td><td><input type="text" id="c1-gw" style="width:150px;border:1px solid #c0d0e0;border-radius:4px;padding:3px 6px;font-size:12px;"></td></tr>
   </table>
-  <label class="qlabel">C1.3 — Quelle route statique doit-on ajouter sur le routeur d'Apt pour qu'il puisse atteindre le réseau 192.168.25.0/24 ?</label>
-  <textarea class="rep rep-xs" id="c1-3" placeholder="ip route 192.168.25.0 255.255.255.0 …"></textarea>
+  <label class="qlabel">C1.3 — Quelle route statique doit-on ajouter sur le routeur d'Apt pour qu'il puisse atteindre le réseau 192.168.25.0 ?</label>
+  <div class="indice"><b>Indice —</b> Router-Apt a une route par VLAN distant (S5). Le VLAN 25 est nouveau : même syntaxe que pour les VLAN 21 à 24, avec le masque du préfixe /28 et le même next-hop.</div>
+  <textarea class="rep rep-xs" id="c1-3" placeholder="ip route 192.168.25.0 … …"></textarea>
 </div>
 
 <div class="etape">
   <div class="etape-titre"><div class="etape-num">7</div>Configurer le service FTP de NAS-Roussillon</div>
-  <p>Active le service FTP sur NAS-Roussillon avec les mêmes 3 comptes que NAS-APT (mêmes identifiants et droits). Crée ensuite un fichier test : dans un PC de Roussillon, crée un fichier texte nommé <code>planning-roussillon.txt</code> et envoie-le sur NAS-Roussillon.</p>
+  <p>Activez le service FTP sur NAS-Roussillon avec les mêmes 3 comptes que NAS-APT (mêmes identifiants et droits). Créez ensuite un fichier test : dans un PC de Roussillon, créez un fichier texte nommé <code>planning-roussillon.txt</code> et envoie-le sur NAS-Roussillon.</p>
   <div class="cli">
-<span class="cm-com">─── Depuis PC-Personnel-Roussillon (192.168.21.x) ───</span>
+<span class="cm-com">─── Depuis PC-Rous-1 (192.168.21.x) ───</span>
 PC> <span class="cm-val">ftp 192.168.25.4</span>           <span class="cm-com">← NAS local de Roussillon</span>
 Username: <span class="cm-val">employe</span>
 Password: <span class="cm-val">ciel2026</span>
 ftp> <span class="cm-val">put planning-roussillon.txt</span>
-ftp> <span class="cm-val">dir</span>                       <span class="cm-com">← vérifie la présence du fichier</span>
+ftp> <span class="cm-val">dir</span>                       <span class="cm-com">← vérifiez la présence du fichier</span>
 ftp> <span class="cm-val">quit</span>
 </div>
   <label class="qlabel">C2.1 — La connexion FTP locale (Roussillon → NAS-Roussillon) a-t-elle réussi ?</label>
   <textarea class="rep rep-xs" id="c2-1" placeholder="Succès / Échec"></textarea>
-  <label class="qlabel">C2.2 — Depuis PC-Personnel-Apt (siège), accède maintenant à NAS-Roussillon (192.168.25.4). Pourquoi cette connexion inter-sites fonctionne-t-elle ?</label>
+  <label class="qlabel">C2.2 — Depuis PC-Apt-1 (siège), accède maintenant à NAS-Roussillon (192.168.25.4). Pourquoi cette connexion inter-sites fonctionne-t-elle ?</label>
+  <div class="indice"><b>Indice —</b> comparez le chemin aller (route ajoutée en C1.3) et le chemin retour (route par défaut de Router-Rous).</div>
   <textarea class="rep rep-sm" id="c2-2" placeholder="Votre réponse…"></textarea>
 <div class="upload-zone" onclick="document.getElementById('img-5').click()">
   <input type="file" id="img-5" accept="image/*" onchange="compresserImage(this.files[0],'prev-5','hint-5',d=>imgData['img5']=d)" style="display:none;">
@@ -286,21 +293,21 @@ ftp> <span class="cm-val">quit</span>
   <div class="etape-titre"><div class="etape-num">8</div>Tests FTP depuis Apt vers NAS-APT</div>
   <div class="cli">
 <span class="cm-com">─── Test 1 : Apt → NAS-APT avec compte employe ───</span>
-PC-Apt> <span class="cm-val">ftp 192.168.15.4</span>
+PC-Apt-1> <span class="cm-val">ftp 192.168.15.4</span>
 Username: <span class="cm-val">employe</span>  Password: <span class="cm-val">ciel2026</span>
 ftp> <span class="cm-val">put rapport-apt.txt</span>
 ftp> <span class="cm-val">dir</span>
 ftp> <span class="cm-val">quit</span>
 
 <span class="cm-com">─── Test 2 : Apt → NAS-APT avec compte direction ───</span>
-PC-Apt> <span class="cm-val">ftp 192.168.15.4</span>
+PC-Apt-1> <span class="cm-val">ftp 192.168.15.4</span>
 Username: <span class="cm-val">direction</span>  Password: <span class="cm-val">directeurApt</span>
 ftp> <span class="cm-val">delete rapport-apt.txt</span>   <span class="cm-com">← seul direction peut supprimer</span>
 ftp> <span class="cm-val">dir</span>                      <span class="cm-com">← fichier doit avoir disparu</span>
 ftp> <span class="cm-val">quit</span>
 
 <span class="cm-com">─── Test 3 : Apt → NAS-APT avec compte lecture (put doit échouer) ───</span>
-PC-Apt> <span class="cm-val">ftp 192.168.15.4</span>
+PC-Apt-1> <span class="cm-val">ftp 192.168.15.4</span>
 Username: <span class="cm-val">lecture</span>  Password: <span class="cm-val">readonly2026</span>
 ftp> <span class="cm-val">put test.txt</span>           <span class="cm-com">← DOIT être refusé</span>
 ftp> <span class="cm-val">dir</span>                    <span class="cm-com">← lecture seule OK</span>
@@ -310,7 +317,7 @@ ftp> <span class="cm-val">quit</span>
   <textarea class="rep rep-sm" id="d1-1" placeholder="Test 1 (employe) : …&#10;Test 2 (direction) : …&#10;Test 3 (lecture) : …"></textarea>
 <div class="upload-zone" onclick="document.getElementById('img-6').click()">
   <input type="file" id="img-6" accept="image/*" onchange="compresserImage(this.files[0],'prev-6','hint-6',d=>imgData['img6']=d)" style="display:none;">
-  <div class="upload-text">Capture : les 3 sessions FTP depuis PC-Apt (employe, direction, lecture)</div>
+  <div class="upload-text">Capture : les 3 sessions FTP depuis PC-Apt-1 (employe, direction, lecture)</div>
   <div class="upload-hint" id="hint-6">Formats : JPG, PNG – compression automatique</div>
   <img id="prev-6" style="display:none; max-width:100%; margin-top:10px">
 </div>
@@ -318,7 +325,7 @@ ftp> <span class="cm-val">quit</span>
 
 <div class="etape">
   <div class="etape-titre"><div class="etape-num">9</div>Tests FTP depuis Roussillon, Saignon et Cucuron vers NAS-APT</div>
-  <p>Depuis chaque site, connecte-toi au NAS central (192.168.15.4) avec le compte <code>employe</code>, dépose un fichier de test et vérifie qu'il est lisible depuis Apt.</p>
+  <p>Depuis chaque site, connectez-vous au NAS central (192.168.15.4) avec le compte <code>employe</code>, dépose un fichier de test et vérifiez qu'il est lisible depuis Apt.</p>
   <table class="data-table">
     <tr><th>Site source</th><th>VLAN</th><th>Fichier déposé</th><th>Ping NAS-APT</th><th>FTP connexion</th><th>put réussi ?</th></tr>
     <tr><td>Roussillon</td><td>21</td><td>doc-roussillon.txt</td>
@@ -337,7 +344,7 @@ ftp> <span class="cm-val">quit</span>
       <td><input type="text" id="d2-c-put" style="width:60px;border:1px solid #c0d0e0;border-radius:3px;padding:2px 5px;font-size:11px;"></td>
     </tr>
   </table>
-  <label class="qlabel">D2.1 — Depuis PC-Apt, effectue un <code>dir</code> sur NAS-APT. Vois-tu les 3 fichiers déposés par Roussillon, Saignon et Cucuron ? Qu'est-ce que cela confirme ?</label>
+  <label class="qlabel">D2.1 — Depuis PC-Apt-1, effectuez un <code>dir</code> sur NAS-APT. Voyez-vous les 3 fichiers déposés par Roussillon, Saignon et Cucuron ? Qu'est-ce que cela confirme ?</label>
   <textarea class="rep rep-sm" id="d2-1" placeholder="Votre réponse…"></textarea>
 <div class="upload-zone" onclick="document.getElementById('img-7').click()">
   <input type="file" id="img-7" accept="image/*" onchange="compresserImage(this.files[0],'prev-7','hint-7',d=>imgData['img7']=d)" style="display:none;">
@@ -349,10 +356,10 @@ ftp> <span class="cm-val">quit</span>
 
 <div class="etape">
   <div class="etape-titre"><div class="etape-num">10</div>Test d'isolation — les clients WiFi ne doivent pas accéder aux NAS</div>
-  <p>Depuis un PC dans le VLAN 12 (Clients WiFi d'Apt), tente un ping vers NAS-APT (192.168.15.4).</p>
-  <label class="qlabel">D3.1 — Résultat du ping depuis VLAN 12 vers NAS-APT ? Explique pourquoi sans ACL ce résultat peut varier, et ce que tu devras corriger en S9.</label>
-  <textarea class="rep rep-sm" id="d3-1" placeholder="Résultat : …&#10;Explication : sans ACL, le routage inter-VLAN est autorisé par défaut. En S9 on bloquera…"></textarea>
-  <label class="qlabel">D3.2 — Résume en une phrase le principe de sécurité qui sera appliqué en S9 pour protéger les NAS des clients WiFi.</label>
+  <p>Depuis un PC dans le VLAN 22 (Clients WiFi de Roussillon), tentez un ping vers NAS-APT (192.168.15.4).</p>
+  <label class="qlabel">D3.1 — Résultat du ping depuis le VLAN 22 vers NAS-APT ? Expliquez pourquoi sans ACL ce résultat peut varier, et ce que vous devrez corriger en S9.</label>
+  <textarea class="rep rep-sm" id="d3-1" placeholder="Résultat : …&#10;Explication : …"></textarea>
+  <label class="qlabel">D3.2 — Résumez en une phrase le principe de sécurité qui sera appliqué en S9 pour protéger les NAS des clients WiFi.</label>
   <textarea class="rep rep-xs" id="d3-2" placeholder="En S9, on configurera des ACL sur le routeur pour…"></textarea>
 </div>
 
@@ -364,7 +371,7 @@ ftp> <span class="cm-val">quit</span>
 <div class="exercice-synth">
   <div class="exercice-titre">Rédaction complète de la Section 9 — Organisation des partages réseau</div>
 
-  <label class="qlabel">S1 — Description des serveurs NAS. Complète le tableau de la section 9 :</label>
+  <label class="qlabel">S1 — Description des serveurs NAS. Complétez le tableau de la section 9 :</label>
   <table class="data-table">
     <tr><th>Serveur</th><th>VLAN</th><th>Adresse IP</th><th>Passerelle</th><th>Sites pouvant y accéder</th></tr>
     <tr><td><strong>NAS-APT</strong></td>
@@ -381,16 +388,16 @@ ftp> <span class="cm-val">quit</span>
     </tr>
   </table>
 
-  <label class="qlabel">S2 — Arborescence des partages réseau. Recopie et complète l'arborescence ci-dessous pour NAS-APT (ajoute les droits en face de chaque partage) :</label>
+  <label class="qlabel">S2 — Arborescence des partages réseau. Recopiez et complétez l'arborescence ci-dessous pour NAS-APT (ajoutez les droits en face de chaque partage) :</label>
   <textarea class="rep rep-lg" id="s2-arbo" placeholder="\NAS-APT\&#10;  ├── Reservations\       ← Accès : …&#10;  ├── Comptabilite\       ← Accès : …&#10;  ├── RH\                 ← Accès : …&#10;  ├── Commun\             ← Accès : …&#10;  └── Public\             ← Accès : …"></textarea>
 
-  <label class="qlabel">S3 — Tableau des droits d'accès FTP par compte. Rédige le tableau complet (comptes, permissions, profil représenté) tel qu'il figurera dans le dossier.</label>
+  <label class="qlabel">S3 — Tableau des droits d'accès FTP par compte. Rédigez le tableau complet (comptes, permissions, profil représenté) tel qu'il figurera dans le dossier.</label>
   <textarea class="rep rep-lg" id="s3-droits" placeholder="Compte | MDP | Write | Read | Delete | Rename | List | Profil&#10;employe   | …&#10;direction | …&#10;lecture   | …"></textarea>
 
-  <label class="qlabel">S4 — Compte-rendu des tests. Rédige un bilan professionnel des tests effectués (source, destination, compte, résultat) sous forme de tableau ou de liste structurée.</label>
-  <textarea class="rep rep-lg" id="s4-tests" placeholder="Test 1 : PC-Personnel-Apt (VLAN 11) → NAS-APT (192.168.15.4) — compte employe — put : OK&#10;Test 2 : …&#10;…&#10;Conclusion : tous les sites du groupe accèdent au NAS central…"></textarea>
+  <label class="qlabel">S4 — Compte-rendu des tests. Rédigez un bilan professionnel des tests effectués (source, destination, compte, résultat) sous forme de tableau ou de liste structurée.</label>
+  <textarea class="rep rep-lg" id="s4-tests" placeholder="Test 1 : PC-Apt-1 (VLAN 11) → NAS-APT (192.168.15.4) — compte employe — put : OK&#10;Test 2 : …&#10;…&#10;Conclusion : tous les sites du groupe accèdent au NAS central…"></textarea>
 
-  <label class="qlabel">S5 — Justification technique. En 4 à 6 phrases, explique pourquoi les NAS sont placés dans des VLANs dédiés, quel lien cela a avec la sécurité, et ce qui sera renforcé en S9.</label>
+  <label class="qlabel">S5 — Justification technique. En 4 à 6 phrases, expliquez pourquoi les NAS sont placés dans des VLANs dédiés, quel lien cela a avec la sécurité, et ce qui sera renforcé en S9.</label>
   <textarea class="rep rep-lg" id="s5-justif" placeholder="Les serveurs NAS sont placés dans des VLANs dédiés (VLAN 15 et 25) afin de…"></textarea>
 
   <div class="autoeval" id="ae-container"></div>

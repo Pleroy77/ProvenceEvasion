@@ -77,6 +77,7 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 .uz input[type=file]{display:none;}
 .uz-t{font-weight:600;color:var(--bleu);margin-bottom:4px;}
 .uz-h{font-size:11px;color:#888;}
+.indice{display:block;font-size:11.5px;line-height:1.55;color:#1E3A5F;background:#f6fbed;border-left:3px solid #8BC34A;padding:5px 10px;margin:3px 0 8px;border-radius:0 4px 4px 0;}.indice b{color:#4a7a1a;}
 .header-logo{display:flex;align-items:center;}
 </style>
 </head>
@@ -104,6 +105,7 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
   <table class="comp-table">
     <tr><th class="th-head td-check"></th><th class="th-head td-code">Code</th><th class="th-head">Compétence</th></tr>
     <tr><td class="tr-bloc" colspan="3">Bloc 2 – Installation et maintenance de réseaux informatiques (U3)</td></tr>
+    <tr class="tr-odd"><td class="td-check"><span class="chk-on">☑</span></td><td class="td-code">C06</td><td>Valider la conformité d'une installation</td></tr>
     <tr class="tr-even"><td class="td-check"><span class="chk-on">☑</span></td><td class="td-code">C09</td><td>Installer les éléments d'un système informatique</td></tr>
     <tr class="tr-odd"><td class="td-check"><span class="chk-on">☑</span></td><td class="td-code">C10</td><td>Exploiter un réseau informatique</td></tr>
     <tr><td class="tr-bloc" colspan="3">Bloc 3 – Études et développement (U4)</td></tr>
@@ -129,15 +131,15 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 
 <table class="data-table">
   <tr><th>VLAN</th><th>Nom</th><th>Réseau</th><th>Passerelle (sous-if)</th><th>Wildcard mask à calculer</th></tr>
-  <tr><td class="c">21</td><td>Personnel</td><td class="c">172.16.21.0/24</td><td class="c">G0/0.21 — 172.16.21.1</td>
+  <tr><td class="c">21</td><td>Personnel</td><td class="c">192.168.21.0/26</td><td class="c">G0/0.21 — 192.168.21.1</td>
     <td><input type="text" id="wc21" class="ifield" placeholder="0.0.0.?"></td></tr>
-  <tr><td class="c">22</td><td>Direction</td><td class="c">172.16.22.0/24</td><td class="c">G0/0.22 — 172.16.22.1</td>
+  <tr><td class="c">24</td><td>Administration</td><td class="c">192.168.24.0/28</td><td class="c">G0/0.24 — 192.168.24.1</td>
     <td><input type="text" id="wc22" class="ifield" placeholder="0.0.0.?"></td></tr>
-  <tr><td class="c">23</td><td>Caméras IP</td><td class="c">172.16.23.0/24</td><td class="c">G0/0.23 — 172.16.23.1</td>
+  <tr><td class="c">23</td><td>Caméras IP</td><td class="c">192.168.23.0/28</td><td class="c">G0/0.23 — 192.168.23.1</td>
     <td><input type="text" id="wc23" class="ifield" placeholder="0.0.0.?"></td></tr>
-  <tr><td class="c">24</td><td>WiFi clients</td><td class="c">172.16.24.0/24</td><td class="c">G0/0.24 — 172.16.24.1</td>
+  <tr><td class="c">22</td><td>WiFi clients</td><td class="c">192.168.22.0/25</td><td class="c">G0/0.22 — 192.168.22.1</td>
     <td><input type="text" id="wc24" class="ifield" placeholder="0.0.0.?"></td></tr>
-  <tr style="background:#f6fbed"><td class="c">10</td><td>Serveurs Apt (siège)</td><td class="c">172.16.10.0/24</td><td class="c">ROUTEUR-APT</td>
+  <tr style="background:#f6fbed"><td class="c">15</td><td>Serveurs Apt (siège)</td><td class="c">192.168.15.0/28</td><td class="c">Router-Apt</td>
     <td><input type="text" id="wc10" class="ifield" placeholder="0.0.0.?"></td></tr>
 </table>
 
@@ -145,10 +147,10 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 
 <table class="data-table">
   <tr><th>IP</th><th>Rôle</th><th>Port(s)</th><th>VLANs autorisés à y accéder (à compléter)</th></tr>
-  <tr><td class="c">172.16.10.10</td><td>DNS interne</td><td class="c">UDP/TCP 53</td><td><input type="text" id="srv-dns" style="width:100%;border:1px solid #c0d0e0;padding:3px;font-size:11px;border-radius:4px;" placeholder="Tous sauf WiFi / …"></td></tr>
-  <tr><td class="c">172.16.10.20</td><td>Vidéosurveillance (VMS)</td><td class="c">TCP 8080</td><td><input type="text" id="srv-vms" style="width:100%;border:1px solid #c0d0e0;padding:3px;font-size:11px;border-radius:4px;" placeholder="Caméras VLAN 23 uniquement / …"></td></tr>
-  <tr><td class="c">172.16.10.30</td><td>DHCP secondaire</td><td class="c">UDP 67/68</td><td><input type="text" id="srv-dhcp" style="width:100%;border:1px solid #c0d0e0;padding:3px;font-size:11px;border-radius:4px;" placeholder="…"></td></tr>
-  <tr><td class="c">172.16.10.50</td><td>Partages fichiers (SMB)</td><td class="c">TCP 445</td><td><input type="text" id="srv-smb" style="width:100%;border:1px solid #c0d0e0;padding:3px;font-size:11px;border-radius:4px;" placeholder="Personnel, Direction / …"></td></tr>
+  <tr><td class="c">192.168.15.3</td><td>DNS interne</td><td class="c">UDP/TCP 53</td><td><input type="text" id="srv-dns" style="width:100%;border:1px solid #c0d0e0;padding:3px;font-size:11px;border-radius:4px;" placeholder="Tous sauf WiFi / …"></td></tr>
+  <tr><td class="c">192.168.13.3</td><td>Vidéosurveillance (VMS)</td><td class="c">TCP 8080</td><td><input type="text" id="srv-vms" style="width:100%;border:1px solid #c0d0e0;padding:3px;font-size:11px;border-radius:4px;" placeholder="Caméras VLAN 23 uniquement / …"></td></tr>
+  <tr><td class="c">192.168.15.5</td><td>DHCP secondaire</td><td class="c">UDP 67/68</td><td><input type="text" id="srv-dhcp" style="width:100%;border:1px solid #c0d0e0;padding:3px;font-size:11px;border-radius:4px;" placeholder="…"></td></tr>
+  <tr><td class="c">192.168.15.4</td><td>Partages fichiers (SMB)</td><td class="c">TCP 445</td><td><input type="text" id="srv-smb" style="width:100%;border:1px solid #c0d0e0;padding:3px;font-size:11px;border-radius:4px;" placeholder="Personnel, Administration / …"></td></tr>
 </table>
 
 <h2>1.3 Tableau d'analyse des flux — Politique de sécurité Ferracci</h2>
@@ -156,13 +158,13 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 
 <table class="data-table" style="font-size:11.5px;">
   <tr><th>#</th><th>Source</th><th>Destination</th><th>Proto/Port</th><th>Décision</th><th>Justification</th></tr>
-  <tr><td class="c">F1</td><td>VLAN 24 – WiFi</td><td>Serveurs Apt 172.16.10.0/24</td><td>IP tout</td>
+  <tr><td class="c">F1</td><td>VLAN 22 – WiFi</td><td>Serveurs Apt 192.168.15.0/28</td><td>IP tout</td>
     <td><select id="f1d" style="font-size:11px;border:1px solid #c0d0e0;border-radius:3px;padding:2px;"><option value="">—</option><option>DENY</option><option>PERMIT</option></select></td>
     <td><input type="text" id="f1j" style="width:100%;border:1px solid #c0d0e0;padding:3px;font-size:11px;border-radius:3px;" placeholder="…"></td></tr>
-  <tr><td class="c">F2</td><td>VLAN 24 – WiFi</td><td>Internet (passerelle WAN)</td><td>IP tout</td>
+  <tr><td class="c">F2</td><td>VLAN 22 – WiFi</td><td>Internet (passerelle WAN)</td><td>IP tout</td>
     <td><select id="f2d" style="font-size:11px;border:1px solid #c0d0e0;border-radius:3px;padding:2px;"><option value="">—</option><option>DENY</option><option>PERMIT</option></select></td>
     <td><input type="text" id="f2j" style="width:100%;border:1px solid #c0d0e0;padding:3px;font-size:11px;border-radius:3px;" placeholder="…"></td></tr>
-  <tr><td class="c">F3</td><td>VLAN 23 – Caméras</td><td>Serveur VMS 172.16.10.20</td><td>TCP 8080</td>
+  <tr><td class="c">F3</td><td>VLAN 23 – Caméras</td><td>Serveur VMS 192.168.13.3</td><td>TCP 8080</td>
     <td><select id="f3d" style="font-size:11px;border:1px solid #c0d0e0;border-radius:3px;padding:2px;"><option value="">—</option><option>DENY</option><option>PERMIT</option></select></td>
     <td><input type="text" id="f3j" style="width:100%;border:1px solid #c0d0e0;padding:3px;font-size:11px;border-radius:3px;" placeholder="…"></td></tr>
   <tr><td class="c">F4</td><td>VLAN 23 – Caméras</td><td>Tout autre réseau interne</td><td>IP tout</td>
@@ -171,19 +173,19 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
   <tr><td class="c">F5</td><td>VLAN 21 – Personnel</td><td>Fichiers Apt TCP 445</td><td>TCP 445</td>
     <td><select id="f5d" style="font-size:11px;border:1px solid #c0d0e0;border-radius:3px;padding:2px;"><option value="">—</option><option>DENY</option><option>PERMIT</option></select></td>
     <td><input type="text" id="f5j" style="width:100%;border:1px solid #c0d0e0;padding:3px;font-size:11px;border-radius:3px;" placeholder="…"></td></tr>
-  <tr><td class="c">F6</td><td>VLAN 21 – Personnel</td><td>DNS Apt 172.16.10.10 UDP 53</td><td>UDP 53</td>
+  <tr><td class="c">F6</td><td>VLAN 21 – Personnel</td><td>DNS Apt 192.168.15.3 UDP 53</td><td>UDP 53</td>
     <td><select id="f6d" style="font-size:11px;border:1px solid #c0d0e0;border-radius:3px;padding:2px;"><option value="">—</option><option>DENY</option><option>PERMIT</option></select></td>
     <td><input type="text" id="f6j" style="width:100%;border:1px solid #c0d0e0;padding:3px;font-size:11px;border-radius:3px;" placeholder="…"></td></tr>
   <tr><td class="c">F7</td><td>VLAN 21 – Personnel</td><td>SSH routeur (TCP 22)</td><td>TCP 22</td>
     <td><select id="f7d" style="font-size:11px;border:1px solid #c0d0e0;border-radius:3px;padding:2px;"><option value="">—</option><option>DENY</option><option>PERMIT</option></select></td>
     <td><input type="text" id="f7j" style="width:100%;border:1px solid #c0d0e0;padding:3px;font-size:11px;border-radius:3px;" placeholder="…"></td></tr>
-  <tr><td class="c">F8</td><td>VLAN 22 – Direction</td><td>Serveurs Apt (tout)</td><td>IP tout</td>
+  <tr><td class="c">F8</td><td>VLAN 24 – Administration</td><td>Serveurs Apt (tout)</td><td>IP tout</td>
     <td><select id="f8d" style="font-size:11px;border:1px solid #c0d0e0;border-radius:3px;padding:2px;"><option value="">—</option><option>DENY</option><option>PERMIT</option></select></td>
     <td><input type="text" id="f8j" style="width:100%;border:1px solid #c0d0e0;padding:3px;font-size:11px;border-radius:3px;" placeholder="…"></td></tr>
-  <tr><td class="c">F9</td><td>VLAN 22 – Direction</td><td>SSH routeur (TCP 22)</td><td>TCP 22</td>
+  <tr><td class="c">F9</td><td>VLAN 24 – Administration</td><td>SSH routeur (TCP 22)</td><td>TCP 22</td>
     <td><select id="f9d" style="font-size:11px;border:1px solid #c0d0e0;border-radius:3px;padding:2px;"><option value="">—</option><option>DENY</option><option>PERMIT</option></select></td>
     <td><input type="text" id="f9j" style="width:100%;border:1px solid #c0d0e0;padding:3px;font-size:11px;border-radius:3px;" placeholder="…"></td></tr>
-  <tr><td class="c">F10</td><td>VLAN 21 – Personnel</td><td>VLAN 22 Direction (inter-VLAN)</td><td>IP tout</td>
+  <tr><td class="c">F10</td><td>VLAN 21 – Personnel</td><td>VLAN 24 Administration (inter-VLAN)</td><td>IP tout</td>
     <td><select id="f10d" style="font-size:11px;border:1px solid #c0d0e0;border-radius:3px;padding:2px;"><option value="">—</option><option>DENY</option><option>PERMIT</option></select></td>
     <td><input type="text" id="f10j" style="width:100%;border:1px solid #c0d0e0;padding:3px;font-size:11px;border-radius:3px;" placeholder="…"></td></tr>
 </table>
@@ -191,9 +193,10 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 <div class="ex">
   <div class="ex-t">Bilan d'analyse préalable</div>
   <label class="q">Q1.1 — Combien d'ACL allez-vous créer ? Donnez le nom, le rôle et l'interface d'application de chacune :</label>
-  <textarea class="rep rep-md" id="q11" placeholder="ACL 1 : WIFI-RESTRICTION → bloque … → appliquée sur G0/0.24 sens IN&#10;ACL 2 : CAMERAS-ISOLATION → …&#10;ACL 3 : PERSONNEL-RESTRICTIONS → …&#10;&#10;Nombre total de règles prévues : …"></textarea>
+  <textarea class="rep rep-md" id="q11" placeholder="ACL 1 : WIFI-RESTRICTION → bloque … → appliquée sur G0/0.22 sens IN&#10;ACL 2 : CAMERAS-ISOLATION → …&#10;ACL 3 : PERSONNEL-RESTRICTIONS → …&#10;&#10;Nombre total de règles prévues : …"></textarea>
   <label class="q">Q1.2 — Pourquoi applique-t-on les ACL étendues en IN (entrant) plutôt qu'en OUT (sortant) sur les sous-interfaces ? Illustrez avec un paquet WiFi vers les serveurs :</label>
-  <textarea class="rep rep-md" id="q12" placeholder="En appliquant IN sur G0/0.24, l'ACL évalue les paquets dès qu'ils entrent dans le routeur depuis le VLAN WiFi. Si on appliquait OUT sur l'interface vers les serveurs, le paquet aurait déjà traversé …&#10;Avantage de IN : …&#10;Trajet du paquet WiFi → serveur sans ACL : …"></textarea>
+  <div class="indice"><b>Indice —</b> une ACL étendue se place au plus près de la source : on rejette le paquet dès qu'il entre dans le routeur, avant qu'il consomme des ressources.</div>
+  <textarea class="rep rep-md" id="q12" placeholder="En appliquant IN sur G0/0.22, l'ACL évalue les paquets dès qu'ils entrent dans le routeur depuis le VLAN WiFi. Si on appliquait OUT sur l'interface vers les serveurs, le paquet aurait déjà traversé …&#10;Avantage de IN : …&#10;Trajet du paquet WiFi → serveur sans ACL : …"></textarea>
   <label class="q">Q1.3 — Qu'est-ce qu'une ACL implicite deny all ? Pourquoi cela impose de toujours terminer par un permit explicite si on veut laisser passer du trafic légitime ?</label>
   <textarea class="rep rep-sm" id="q13" placeholder="La règle implicite finale de toute ACL Cisco est … Elle s'applique quand …&#10;Conséquence si on oublie le permit : …"></textarea>
 </div>
@@ -202,21 +205,21 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 <!-- ═══════════════════════════════════════════════════════════════ -->
 <h1>2. Configuration des ACL dans Packet Tracer</h1>
 
-<div class="mes"><strong>Fichier :</strong> Reprenez <code>Roussillon_S8.pkt</code>. Avant toute ACL, vérifiez que les 5 pings de référence ci-dessous réussissent tous. Si l'un échoue, corrigez la topologie avant de continuer.</div>
+<div class="mes"><strong>Fichier :</strong> Reprenez <code>PE_S8A2_[Nom]_[Prenom].pkt</code> et enregistrez-le sous <code>PE_S9A1_[Nom]_[Prenom].pkt</code>. Avant toute ACL, vérifiez que les 5 pings de référence ci-dessous réussissent tous. Si l'un échoue, corrigez la topologie avant de continuer.</div>
 
 <h2>2.0 État initial — pings de référence</h2>
 <table class="tt">
   <tr><th>Ping</th><th>Source</th><th>Destination</th><th>Résultat avant ACL</th><th>Attendu</th></tr>
-  <tr><td>P0-1</td><td>PC-WiFi (172.16.24.x)</td><td>172.16.10.50 (fichiers)</td><td><input type="text" id="p01" placeholder="…"></td><td class="ok" style="text-align:center">Succès</td></tr>
-  <tr><td>P0-2</td><td>PC-Perso (172.16.21.x)</td><td>172.16.10.50</td><td><input type="text" id="p02" placeholder="…"></td><td class="ok" style="text-align:center">Succès</td></tr>
-  <tr><td>P0-3</td><td>Cam-IP (172.16.23.x)</td><td>172.16.10.20 (VMS)</td><td><input type="text" id="p03" placeholder="…"></td><td class="ok" style="text-align:center">Succès</td></tr>
-  <tr><td>P0-4</td><td>PC-Dir (172.16.22.x)</td><td>172.16.10.50</td><td><input type="text" id="p04" placeholder="…"></td><td class="ok" style="text-align:center">Succès</td></tr>
-  <tr><td>P0-5</td><td>PC-Perso</td><td>172.16.10.10 (DNS)</td><td><input type="text" id="p05" placeholder="…"></td><td class="ok" style="text-align:center">Succès</td></tr>
+  <tr><td>P0-1</td><td>PC-WiFi (192.168.22.x)</td><td>192.168.15.4 (fichiers)</td><td><input type="text" id="p01" placeholder="…"></td><td class="ok" style="text-align:center">Succès</td></tr>
+  <tr><td>P0-2</td><td>PC-Rous-1 (192.168.21.x)</td><td>192.168.15.4</td><td><input type="text" id="p02" placeholder="…"></td><td class="ok" style="text-align:center">Succès</td></tr>
+  <tr><td>P0-3</td><td>Cam-IP (192.168.23.x)</td><td>192.168.13.3 (VMS)</td><td><input type="text" id="p03" placeholder="…"></td><td class="ok" style="text-align:center">Succès</td></tr>
+  <tr><td>P0-4</td><td>PC-Admin (192.168.24.x)</td><td>192.168.15.4</td><td><input type="text" id="p04" placeholder="…"></td><td class="ok" style="text-align:center">Succès</td></tr>
+  <tr><td>P0-5</td><td>PC-Rous-1</td><td>192.168.15.3 (DNS)</td><td><input type="text" id="p05" placeholder="…"></td><td class="ok" style="text-align:center">Succès</td></tr>
 </table>
 <div class="ex">
   <div class="ex-t">Table de routage initiale</div>
-  <label class="q">Copiez le résultat de <code>show ip route</code> sur ROUTEUR-ROUSSILLON :</label>
-  <textarea class="rep rep-lg" id="route-init" placeholder="S    172.16.10.0/24 [1/0] via …&#10;C    172.16.21.0/24 is directly connected, G0/0.21&#10;…"></textarea>
+  <label class="q">Copiez le résultat de <code>show ip route</code> sur Router-Rous :</label>
+  <textarea class="rep rep-lg" id="route-init" placeholder="S    192.168.15.0/28 [1/0] via …&#10;C    192.168.21.0/26 is directly connected, G0/0.21&#10;…"></textarea>
 </div>
 
 <h2>2.1 ACL n°1 — WIFI-RESTRICTION</h2>
@@ -226,42 +229,44 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 <div class="ex">
   <div class="ex-t">Rédaction sur papier avant saisie</div>
   <label class="q">Rédigez les règles complètes de WIFI-RESTRICTION avec la syntaxe Cisco exacte (wildcards calculés en 1.1) :</label>
-  <textarea class="rep rep-lg" id="wifi-papier" placeholder="ip access-list extended WIFI-RESTRICTION&#10; deny ip 172.16.24.0 ___.___.___.___  172.16.10.0 ___.___.___.___ &#10; permit ip 172.16.24.0 ___.___.___.___  any&#10;&#10;Explication de l'ordre : la règle deny est placée avant car …"></textarea>
+  <div class="indice"><b>Indice —</b> le wildcard est l'inverse du masque : 255.255.255.255 − masque. Pour le WiFi en /25 (255.255.255.128), le wildcard est 0.0.0.127 ; pour les serveurs en /28, calculez de la même façon.</div>
+  <textarea class="rep rep-lg" id="wifi-papier" placeholder="ip access-list extended WIFI-RESTRICTION&#10; deny ip 192.168.22.0 ___.___.___.___  192.168.15.0 ___.___.___.___ &#10; permit ip 192.168.22.0 ___.___.___.___  any&#10;&#10;Explication de l'ordre : la règle deny est placée avant car …"></textarea>
   <label class="q">Q2.1 — Pourquoi une ACL standard (1-99) ne suffit pas ici ? Quelle information ne peut-elle pas filtrer ?</label>
   <textarea class="rep rep-sm" id="q21" placeholder="Une ACL standard ne filtre que sur … elle ne peut pas distinguer …&#10;Ici on a besoin de filtrer aussi sur … donc on utilise une ACL …"></textarea>
 </div>
 
-<div class="pts"><span class="ptn">PT-1</span> Configurez WIFI-RESTRICTION sur ROUTEUR-ROUSSILLON :</div>
-<div class="cli"><span class="t">! ROUTEUR-ROUSSILLON</span>
+<div class="pts"><span class="ptn">PT-1</span> Configurez WIFI-RESTRICTION sur Router-Rous :</div>
+<div class="cli"><span class="t">! Router-Rous</span>
 <span class="p">Router(config)#</span> ip access-list extended <span class="v">WIFI-RESTRICTION</span>
 <span class="p">Router(config-ext-nacl)#</span> <span class="g">! saisissez vos règles ici</span>
 <span class="p">Router(config-ext-nacl)#</span> exit
-<span class="p">Router(config)#</span> interface GigabitEthernet0/0.24
+<span class="p">Router(config)#</span> interface GigabitEthernet0/0.22
 <span class="p">Router(config-subif)#</span> ip access-group WIFI-RESTRICTION <span class="v">in</span>
 <span class="p">Router(config-subif)#</span> end
 <span class="p">Router#</span> show access-lists WIFI-RESTRICTION
-<span class="p">Router#</span> show ip interface GigabitEthernet0/0.24 | include access</div>
+<span class="p">Router#</span> show ip interface GigabitEthernet0/0.22 | include access</div>
 
 <div class="ex">
   <div class="ex-t">Saisie et sorties CLI</div>
   <label class="q">Commandes exactes saisies (avec prompts) :</label>
   <textarea class="rep rep-xl" id="wifi-saisie" placeholder="Router(config)# ip access-list extended WIFI-RESTRICTION&#10; deny ip …&#10;…"></textarea>
   <label class="q">Résultat de <code>show access-lists WIFI-RESTRICTION</code> :</label>
-  <textarea class="rep rep-md" id="wifi-show" placeholder="Extended IP access list WIFI-RESTRICTION&#10;  10 deny ip 172.16.24.0 0.0.0.255 172.16.10.0 0.0.0.255&#10;  20 permit ip 172.16.24.0 0.0.0.255 any"></textarea>
-  <label class="q">Résultat de <code>show ip interface GigabitEthernet0/0.24 | include access</code> :</label>
+  <textarea class="rep rep-md" id="wifi-show" placeholder="Collez ici la sortie de show access-lists WIFI-RESTRICTION…"></textarea>
+  <label class="q">Résultat de <code>show ip interface GigabitEthernet0/0.22 | include access</code> :</label>
   <textarea class="rep rep-xs" id="wifi-intf" placeholder="Inbound access list is WIFI-RESTRICTION"></textarea>
 </div>
 
 <h2>2.2 ACL n°2 — CAMERAS-ISOLATION</h2>
 <div class="chrono"><div class="chrono-t">~20 min</div></div>
-<p>Objectif : les caméras (VLAN 23) ne peuvent joindre <strong>que</strong> le serveur VMS 172.16.10.20 sur TCP 8080. Tout autre trafic est bloqué, y compris le ping.</p>
+<p>Objectif : les caméras (VLAN 23) ne peuvent joindre <strong>que</strong> le serveur VMS 192.168.13.3 sur TCP 8080. Tout autre trafic est bloqué, y compris le ping.</p>
 
 <div class="ex">
   <div class="ex-t">Rédaction + saisie CAMERAS-ISOLATION</div>
   <label class="q">Rédigez les règles (attention au piège de l'ordre : permit spécifique AVANT deny général) :</label>
-  <textarea class="rep rep-lg" id="cam-papier" placeholder="ip access-list extended CAMERAS-ISOLATION&#10; permit tcp 172.16.23.0 ___.___.___.___ host 172.16.10.20 eq 8080&#10; deny ip 172.16.23.0 ___.___.___.___ any&#10;&#10;Pourquoi permit en premier : …"></textarea>
+  <div class="indice"><b>Indice —</b> une ACL est lue de haut en bas et s'arrête à la première règle qui correspond. Le « permit » vers le serveur VMS doit donc être placé avant le « deny » général.</div>
+  <textarea class="rep rep-lg" id="cam-papier" placeholder="ip access-list extended CAMERAS-ISOLATION&#10; permit tcp 192.168.23.0 ___.___.___.___ host 192.168.13.3 eq 8080&#10; deny ip 192.168.23.0 ___.___.___.___ any&#10;&#10;Pourquoi permit en premier : …"></textarea>
   <label class="q">Q2.2 — Si une caméra utilise aussi le ping ICMP pour tester la connexion au VMS avant d'envoyer le flux, sera-t-elle bloquée par cette ACL ? Justifiez et, si nécessaire, ajoutez la règle manquante :</label>
-  <textarea class="rep rep-md" id="q22" placeholder="ICMP n'est pas TCP donc …&#10;La règle permit tcp … eq 8080 ne couvre pas ICMP car …&#10;Si on veut autoriser le ping de test : permit icmp 172.16.23.0 0.0.0.255 host 172.16.10.20&#10;Décision retenue : …"></textarea>
+  <textarea class="rep rep-md" id="q22" placeholder="ICMP est-il couvert par la règle permit tcp … eq 8080 ? …&#10;Conséquence pour le ping de test : …&#10;Règle à ajouter si on veut l'autoriser : …&#10;Décision retenue : …"></textarea>
   <label class="q">Saisie CLI + résultat show access-lists CAMERAS-ISOLATION :</label>
   <textarea class="rep rep-xl" id="cam-saisie" placeholder="ip access-list extended CAMERAS-ISOLATION&#10; …&#10;interface GigabitEthernet0/0.23&#10; ip access-group CAMERAS-ISOLATION in&#10;&#10;show access-lists CAMERAS-ISOLATION :&#10;…"></textarea>
 </div>
@@ -273,9 +278,10 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 <div class="ex">
   <div class="ex-t">Rédaction + saisie PERSONNEL-RESTRICTIONS</div>
   <label class="q">Rédigez les règles dans l'ordre optimal. Justifiez pourquoi les deny sont placés avant le permit général :</label>
-  <textarea class="rep rep-xl" id="perso-papier" placeholder="ip access-list extended PERSONNEL-RESTRICTIONS&#10; deny tcp 172.16.21.0 0.0.0.255 any eq 22      ! bloquer SSH&#10; deny tcp 172.16.21.0 0.0.0.255 any eq 80      ! bloquer HTTP admin&#10; permit tcp 172.16.21.0 0.0.0.255 172.16.10.0 0.0.0.255 eq 445  ! SMB&#10; permit udp 172.16.21.0 0.0.0.255 host 172.16.10.10 eq 53       ! DNS&#10; permit ip 172.16.21.0 0.0.0.255 any           ! reste&#10;&#10;Justification de l'ordre :&#10;…"></textarea>
-  <label class="q">Q2.3 — La règle finale <code>permit ip 172.16.21.0 0.0.0.255 any</code> autorise-t-elle aussi le trafic vers d'autres sites (Saignon, Cucuron via le WAN) ? Expliquez pourquoi c'est correct ou non dans ce contexte :</label>
-  <textarea class="rep rep-md" id="q23" placeholder="Oui / Non — Cette règle permit ip … any autorise …&#10;Les paquets vers Saignon et Cucuron passeront par …&#10;C'est acceptable car la sécurité inter-sites sera gérée par … (ACL sur ROUTEUR-APT en A2)"></textarea>
+  <textarea class="rep rep-xl" id="perso-papier" placeholder="ip access-list extended PERSONNEL-RESTRICTIONS&#10; deny tcp 192.168.21.0 ___.___.___.___ any eq __   ! bloquer SSH&#10; …&#10; permit …&#10;&#10;Justification de l'ordre : …"></textarea>
+  <label class="q">Q2.3 — La règle finale <code>permit ip 192.168.21.0 0.0.0.63 any</code> autorise-t-elle aussi le trafic vers d'autres sites (Saignon, Cucuron via le WAN) ? Expliquez pourquoi c'est correct ou non dans ce contexte :</label>
+  <div class="indice"><b>Indice —</b> « any » désigne toutes les destinations, sans exception.</div>
+  <textarea class="rep rep-md" id="q23" placeholder="Oui / Non — Cette règle permit ip … any autorise …&#10;Les paquets vers Saignon et Cucuron passeront par …&#10;C'est acceptable car la sécurité inter-sites sera gérée par … (ACL sur Router-Apt en A2)"></textarea>
   <label class="q">Saisie CLI + show access-lists PERSONNEL-RESTRICTIONS :</label>
   <textarea class="rep rep-xl" id="perso-saisie" placeholder="ip access-list extended PERSONNEL-RESTRICTIONS&#10; …&#10;interface GigabitEthernet0/0.21&#10; ip access-group PERSONNEL-RESTRICTIONS in&#10;&#10;show access-lists :&#10;…"></textarea>
 </div>
@@ -288,26 +294,26 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 
 <table class="tt">
   <tr><th>N°</th><th>Source</th><th>Destination / Proto</th><th>Attendu</th><th>Résultat PT</th><th>✓/✗</th><th>ACL déclenchée</th></tr>
-  <tr><td>R01</td><td>PC-WiFi (172.16.24.x)</td><td>172.16.10.50 TCP 445</td><td class="ko">Échec</td><td><input type="text" id="r01" placeholder="…"></td><td><select id="r01c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r01a" placeholder="…"></td></tr>
-  <tr><td>R02</td><td>PC-WiFi</td><td>172.16.10.10 UDP 53</td><td class="ko">Échec</td><td><input type="text" id="r02" placeholder="…"></td><td><select id="r02c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r02a" placeholder="…"></td></tr>
-  <tr><td>R03</td><td>PC-WiFi</td><td>172.16.10.20 TCP 8080</td><td class="ko">Échec</td><td><input type="text" id="r03" placeholder="…"></td><td><select id="r03c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r03a" placeholder="…"></td></tr>
-  <tr><td>R04</td><td>PC-WiFi</td><td>172.16.24.1 (gateway locale)</td><td class="ok">Succès</td><td><input type="text" id="r04" placeholder="…"></td><td><select id="r04c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r04a" placeholder="…"></td></tr>
-  <tr><td>R05</td><td>PC-WiFi</td><td>172.16.21.x (PC-Perso)</td><td class="ko">Échec (Apt bloqué ≠ interne)</td><td><input type="text" id="r05" placeholder="…"></td><td><select id="r05c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r05a" placeholder="…"></td></tr>
-  <tr><td>R06</td><td>Cam-IP (172.16.23.x)</td><td>172.16.10.20 TCP 8080</td><td class="ok">Succès</td><td><input type="text" id="r06" placeholder="…"></td><td><select id="r06c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r06a" placeholder="…"></td></tr>
-  <tr><td>R07</td><td>Cam-IP</td><td>172.16.10.50 TCP 445</td><td class="ko">Échec</td><td><input type="text" id="r07" placeholder="…"></td><td><select id="r07c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r07a" placeholder="…"></td></tr>
-  <tr><td>R08</td><td>Cam-IP</td><td>172.16.21.x (PC-Perso)</td><td class="ko">Échec</td><td><input type="text" id="r08" placeholder="…"></td><td><select id="r08c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r08a" placeholder="…"></td></tr>
-  <tr><td>R09</td><td>Cam-IP</td><td>172.16.23.1 (gateway VLAN 23)</td><td class="ko">Échec (caméras isolées)</td><td><input type="text" id="r09" placeholder="…"></td><td><select id="r09c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r09a" placeholder="…"></td></tr>
-  <tr><td>R10</td><td>PC-Perso (172.16.21.x)</td><td>TCP 22 SSH routeur</td><td class="ko">Échec</td><td><input type="text" id="r10" placeholder="…"></td><td><select id="r10c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r10a" placeholder="…"></td></tr>
-  <tr><td>R11</td><td>PC-Perso</td><td>172.16.10.50 TCP 445 (SMB)</td><td class="ok">Succès</td><td><input type="text" id="r11" placeholder="…"></td><td><select id="r11c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r11a" placeholder="…"></td></tr>
-  <tr><td>R12</td><td>PC-Perso</td><td>172.16.10.10 UDP 53 (DNS)</td><td class="ok">Succès</td><td><input type="text" id="r12" placeholder="…"></td><td><select id="r12c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r12a" placeholder="…"></td></tr>
-  <tr><td>R13</td><td>PC-Perso</td><td>PC-Dir 172.16.22.x (inter-VLAN)</td><td class="ok">Succès</td><td><input type="text" id="r13" placeholder="…"></td><td><select id="r13c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r13a" placeholder="…"></td></tr>
-  <tr><td>R14</td><td>PC-Dir (172.16.22.x)</td><td>TCP 22 SSH routeur</td><td class="ok">Succès</td><td><input type="text" id="r14" placeholder="…"></td><td><select id="r14c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r14a" placeholder="…"></td></tr>
-  <tr><td>R15</td><td>PC-Dir</td><td>172.16.10.50 TCP 445</td><td class="ok">Succès</td><td><input type="text" id="r15" placeholder="…"></td><td><select id="r15c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r15a" placeholder="…"></td></tr>
-  <tr><td>R16</td><td>PC-Dir</td><td>172.16.10.20 TCP 8080</td><td class="ok">Succès</td><td><input type="text" id="r16" placeholder="…"></td><td><select id="r16c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r16a" placeholder="…"></td></tr>
+  <tr><td>R01</td><td>PC-WiFi (192.168.22.x)</td><td>192.168.15.4 TCP 445</td><td class="ko">Échec</td><td><input type="text" id="r01" placeholder="…"></td><td><select id="r01c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r01a" placeholder="…"></td></tr>
+  <tr><td>R02</td><td>PC-WiFi</td><td>192.168.15.3 UDP 53</td><td class="ko">Échec</td><td><input type="text" id="r02" placeholder="…"></td><td><select id="r02c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r02a" placeholder="…"></td></tr>
+  <tr><td>R03</td><td>PC-WiFi</td><td>192.168.13.3 TCP 8080</td><td class="ko">Échec</td><td><input type="text" id="r03" placeholder="…"></td><td><select id="r03c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r03a" placeholder="…"></td></tr>
+  <tr><td>R04</td><td>PC-WiFi</td><td>192.168.22.1 (gateway locale)</td><td class="ok">Succès</td><td><input type="text" id="r04" placeholder="…"></td><td><select id="r04c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r04a" placeholder="…"></td></tr>
+  <tr><td>R05</td><td>PC-WiFi</td><td>192.168.21.x (PC-Rous-1)</td><td class="ko">Échec (Apt bloqué ≠ interne)</td><td><input type="text" id="r05" placeholder="…"></td><td><select id="r05c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r05a" placeholder="…"></td></tr>
+  <tr><td>R06</td><td>Cam-IP (192.168.23.x)</td><td>192.168.13.3 TCP 8080</td><td class="ok">Succès</td><td><input type="text" id="r06" placeholder="…"></td><td><select id="r06c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r06a" placeholder="…"></td></tr>
+  <tr><td>R07</td><td>Cam-IP</td><td>192.168.15.4 TCP 445</td><td class="ko">Échec</td><td><input type="text" id="r07" placeholder="…"></td><td><select id="r07c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r07a" placeholder="…"></td></tr>
+  <tr><td>R08</td><td>Cam-IP</td><td>192.168.21.x (PC-Rous-1)</td><td class="ko">Échec</td><td><input type="text" id="r08" placeholder="…"></td><td><select id="r08c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r08a" placeholder="…"></td></tr>
+  <tr><td>R09</td><td>Cam-IP</td><td>192.168.23.1 (gateway VLAN 23)</td><td class="ko">Échec (caméras isolées)</td><td><input type="text" id="r09" placeholder="…"></td><td><select id="r09c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r09a" placeholder="…"></td></tr>
+  <tr><td>R10</td><td>PC-Rous-1 (192.168.21.x)</td><td>TCP 22 SSH routeur</td><td class="ko">Échec</td><td><input type="text" id="r10" placeholder="…"></td><td><select id="r10c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r10a" placeholder="…"></td></tr>
+  <tr><td>R11</td><td>PC-Rous-1</td><td>192.168.15.4 TCP 445 (SMB)</td><td class="ok">Succès</td><td><input type="text" id="r11" placeholder="…"></td><td><select id="r11c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r11a" placeholder="…"></td></tr>
+  <tr><td>R12</td><td>PC-Rous-1</td><td>192.168.15.3 UDP 53 (DNS)</td><td class="ok">Succès</td><td><input type="text" id="r12" placeholder="…"></td><td><select id="r12c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r12a" placeholder="…"></td></tr>
+  <tr><td>R13</td><td>PC-Rous-1</td><td>PC-Admin 192.168.24.x (inter-VLAN)</td><td class="ok">Succès</td><td><input type="text" id="r13" placeholder="…"></td><td><select id="r13c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r13a" placeholder="…"></td></tr>
+  <tr><td>R14</td><td>PC-Admin (192.168.24.x)</td><td>TCP 22 SSH routeur</td><td class="ok">Succès</td><td><input type="text" id="r14" placeholder="…"></td><td><select id="r14c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r14a" placeholder="…"></td></tr>
+  <tr><td>R15</td><td>PC-Admin</td><td>192.168.15.4 TCP 445</td><td class="ok">Succès</td><td><input type="text" id="r15" placeholder="…"></td><td><select id="r15c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r15a" placeholder="…"></td></tr>
+  <tr><td>R16</td><td>PC-Admin</td><td>192.168.13.3 TCP 8080</td><td class="ok">Succès</td><td><input type="text" id="r16" placeholder="…"></td><td><select id="r16c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r16a" placeholder="…"></td></tr>
   <tr><td>R17</td><td>PC-WiFi</td><td>8.8.8.8 (Internet)</td><td class="ok">Succès</td><td><input type="text" id="r17" placeholder="…"></td><td><select id="r17c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r17a" placeholder="…"></td></tr>
-  <tr><td>R18</td><td>PC-Perso</td><td>TCP 80 HTTP routeur admin</td><td class="ko">Échec</td><td><input type="text" id="r18" placeholder="…"></td><td><select id="r18c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r18a" placeholder="…"></td></tr>
-  <tr><td>R19</td><td>PC-Perso</td><td>172.16.10.20 TCP 8080 (VMS)</td><td class="ok">Succès (Personnel autorisé)</td><td><input type="text" id="r19" placeholder="…"></td><td><select id="r19c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r19a" placeholder="…"></td></tr>
-  <tr><td>R20</td><td>PC-Dir</td><td>Cam-IP 172.16.23.x (ping)</td><td class="ok">Succès (Direction non filtrée)</td><td><input type="text" id="r20" placeholder="…"></td><td><select id="r20c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r20a" placeholder="…"></td></tr>
+  <tr><td>R18</td><td>PC-Rous-1</td><td>TCP 80 HTTP routeur admin</td><td class="ko">Échec</td><td><input type="text" id="r18" placeholder="…"></td><td><select id="r18c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r18a" placeholder="…"></td></tr>
+  <tr><td>R19</td><td>PC-Rous-1</td><td>192.168.13.3 TCP 8080 (VMS)</td><td class="ok">Succès (Personnel autorisé)</td><td><input type="text" id="r19" placeholder="…"></td><td><select id="r19c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r19a" placeholder="…"></td></tr>
+  <tr><td>R20</td><td>PC-Admin</td><td>Cam-IP 192.168.23.x (ping)</td><td class="ok">Succès (Administration non filtrée)</td><td><input type="text" id="r20" placeholder="…"></td><td><select id="r20c"><option>—</option><option>✓</option><option>✗</option></select></td><td><input type="text" id="r20a" placeholder="…"></td></tr>
 </table>
 
 <div class="ex">
@@ -315,7 +321,7 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
   <label class="q">Taux de conformité : __ / 20. Pour chaque test non conforme, identifiez la cause et la correction apportée :</label>
   <textarea class="rep rep-xl" id="recette-bilan" placeholder="Conformes : __ / 20&#10;&#10;Non-conformités :&#10;R__ — Symptôme : … — Cause : … — Correction : …&#10;R__ — …&#10;&#10;Après correction, résultat final : __ / 20"></textarea>
   <label class="q">Résultat de <code>show access-lists</code> (les 3 ACL avec compteurs de matches) :</label>
-  <textarea class="rep rep-xl" id="show-all" placeholder="Extended IP access list CAMERAS-ISOLATION&#10; 10 permit tcp 172.16.23.0 0.0.0.255 host 172.16.10.20 eq 8080 (X matches)&#10; 20 deny ip 172.16.23.0 0.0.0.255 any (Y matches)&#10;&#10;Extended IP access list PERSONNEL-RESTRICTIONS&#10; 10 deny tcp … (Z matches)&#10;…&#10;&#10;Extended IP access list WIFI-RESTRICTION&#10;…"></textarea>
+  <textarea class="rep rep-xl" id="show-all" placeholder="Collez ici la sortie de show access-lists (avec les compteurs de matches)…"></textarea>
   <label class="q">Q3.1 — Après avoir exécuté les 20 tests, quelle ACL a le plus grand nombre de matches total ? Pourquoi cela est-il cohérent avec la politique de sécurité ?</label>
   <textarea class="rep rep-sm" id="q31" placeholder="L'ACL qui a le plus de matches est … avec … matches au total car …"></textarea>
 </div>
@@ -331,105 +337,106 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
   <div class="dbg-t">ACL-D1 — Configuration à analyser</div>
 <pre style="font-size:12px;background:none;border:none;padding:0;margin:0;">ip access-list extended ACL-D1
  permit ip any any
- deny ip 172.16.24.0 0.0.0.255 172.16.10.0 0.0.0.255
- deny ip 172.16.23.0 0.0.0.255 any
-interface GigabitEthernet0/0.24
+ deny ip 192.168.22.0 0.0.0.127 192.168.15.0 0.0.0.15
+ deny ip 192.168.23.0 0.0.0.15 any
+interface GigabitEthernet0/0.22
  ip access-group ACL-D1 in</pre>
 </div>
 <div class="ex">
   <div class="ex-t">Analyse D1</div>
-  <label class="q">D1.1 — Tracez le chemin de décision pour un paquet WiFi (172.16.24.5) vers le serveur (172.16.10.50) :</label>
-  <textarea class="rep rep-md" id="d1-trace" placeholder="Règle 1 : permit ip any any → le paquet 172.16.24.5 → 172.16.10.50 correspond-il ? OUI car …&#10;Action prise : PERMIT → paquet transmis&#10;Règles 2 et 3 : …&#10;Résultat : le WiFi accède aux serveurs malgré l'intention de blocage car …"></textarea>
+  <label class="q">D1.1 — Tracez le chemin de décision pour un paquet WiFi (192.168.22.5) vers le serveur (192.168.15.4) :</label>
+  <textarea class="rep rep-md" id="d1-trace" placeholder="Règle 1 : permit ip any any → le paquet 192.168.22.5 → 192.168.15.4 correspond-il ? OUI car …&#10;Action prise : PERMIT → paquet transmis&#10;Règles 2 et 3 : …&#10;Résultat : le WiFi accède aux serveurs malgré l'intention de blocage car …"></textarea>
   <label class="q">D1.2 — Réécrivez l'ACL corrigée, saisissez dans PT et vérifiez avec show access-lists :</label>
-  <textarea class="rep rep-xl" id="d1-correc" placeholder="ACL corrigée :&#10;ip access-list extended ACL-D1-CORR&#10; deny ip 172.16.24.0 0.0.0.255 172.16.10.0 0.0.0.255&#10; deny ip 172.16.23.0 0.0.0.255 any&#10; permit ip any any&#10;&#10;Résultat show access-lists après correction et tests :&#10;…&#10;&#10;Test ping WiFi → 172.16.10.50 : …"></textarea>
+  <textarea class="rep rep-xl" id="d1-correc" placeholder="ACL corrigée :&#10;ip access-list extended ACL-D1-CORR&#10; …&#10;&#10;Résultat show access-lists après correction et tests : …&#10;Test ping WiFi → 192.168.15.4 : …"></textarea>
 </div>
 
 <h2>4.2 Scénario D2 — Wildcard incorrect (masque de sous-réseau inversé)</h2>
 <div class="dbg">
   <div class="dbg-t">ACL-D2 — Wildcard erroné</div>
 <pre style="font-size:12px;background:none;border:none;padding:0;margin:0;">ip access-list extended ACL-D2
- deny ip 172.16.24.0 255.255.255.0 172.16.10.0 0.0.0.255
+ deny ip 192.168.22.0 255.255.255.0 192.168.15.0 0.0.0.15
  permit ip any any</pre>
 </div>
 <div class="ex">
   <div class="ex-t">Analyse D2</div>
   <label class="q">D2.1 — Identifiez précisément l'erreur. Que signifie le wildcard 255.255.255.0 pour Cisco IOS ? Quels hôtes cette règle deny correspond-elle réellement ?</label>
-  <textarea class="rep rep-md" id="d2-erreur" placeholder="L'erreur est sur le wildcard source : 255.255.255.0 est un masque de sous-réseau standard, mais en wildcard Cisco signifie …&#10;Bit à 1 dans le wildcard = bit … (ignoré/à vérifier)&#10;Donc 172.16.24.0 / wildcard 255.255.255.0 correspond aux adresses : …&#10;Conséquence : seule l'adresse … est bloquée au lieu de tout le réseau WiFi"></textarea>
+  <div class="indice"><b>Indice —</b> dans un wildcard, un bit à 1 veut dire « peu importe ». 255.255.255.0 en wildcard ne vérifie donc que le dernier octet.</div>
+  <textarea class="rep rep-md" id="d2-erreur" placeholder="L'erreur est sur le wildcard source : 255.255.255.0 est un masque de sous-réseau standard, mais en wildcard Cisco signifie …&#10;Bit à 1 dans le wildcard = bit … (ignoré/à vérifier)&#10;Donc 192.168.22.0 / wildcard 255.255.255.0 correspond aux adresses : …&#10;Conséquence : seule l'adresse … est bloquée au lieu de tout le réseau WiFi"></textarea>
   <label class="q">D2.2 — Correction + test PT :</label>
-  <textarea class="rep rep-md" id="d2-correc" placeholder="Wildcard correct : 0.0.0.255&#10;Règle corrigée : deny ip 172.16.24.0 0.0.0.255 172.16.10.0 0.0.0.255&#10;Test après correction : ping WiFi → serveur = …"></textarea>
+  <textarea class="rep rep-md" id="d2-correc" placeholder="Wildcard correct : …&#10;Règle corrigée : …&#10;Test après correction : ping WiFi → serveur = …"></textarea>
 </div>
 
 <h2>4.3 Scénario D3 — ACL appliquée en OUT au lieu de IN</h2>
 <div class="dbg">
   <div class="dbg-t">ACL-D3 — Sens d'application incorrect</div>
 <pre style="font-size:12px;background:none;border:none;padding:0;margin:0;">ip access-list extended ACL-D3
- deny ip 172.16.24.0 0.0.0.255 172.16.10.0 0.0.0.255
+ deny ip 192.168.22.0 0.0.0.127 192.168.15.0 0.0.0.15
  permit ip any any
-interface GigabitEthernet0/0.24
+interface GigabitEthernet0/0.22
  ip access-group ACL-D3 out    ← OUT au lieu de IN</pre>
 </div>
 <div class="ex">
   <div class="ex-t">Analyse D3</div>
-  <label class="q">D3.1 — Dessinez mentalement le trajet d'un paquet WiFi → serveur. Pourquoi le OUT sur G0/0.24 ne l'intercepte-t-il pas ?</label>
-  <textarea class="rep rep-md" id="d3-analyse" placeholder="Le paquet WiFi entre dans le routeur par G0/0.24 (sens entrant = IN)&#10;Une ACL OUT sur G0/0.24 filtre les paquets qui SORTENT par cette interface, c'est-à-dire …&#10;Le paquet WiFi → serveur ne sort jamais par G0/0.24 car il sort par … vers les serveurs&#10;Conclusion : l'ACL D3 ne bloque jamais le WiFi vers les serveurs car …"></textarea>
+  <label class="q">D3.1 — Dessinez mentalement le trajet d'un paquet WiFi → serveur. Pourquoi le OUT sur G0/0.22 ne l'intercepte-t-il pas ?</label>
+  <textarea class="rep rep-md" id="d3-analyse" placeholder="Par quelle interface le paquet WiFi entre-t-il dans le routeur ? …&#10;Que filtre une ACL OUT sur cette interface ? …&#10;Conclusion : …"></textarea>
   <label class="q">D3.2 — Correction (commandes de suppression de l'application OUT et ajout de IN) + test :</label>
-  <textarea class="rep rep-md" id="d3-correc" placeholder="Router(config)# interface GigabitEthernet0/0.24&#10;Router(config-subif)# no ip access-group ACL-D3 out&#10;Router(config-subif)# ip access-group ACL-D3 in&#10;Vérification : show ip interface G0/0.24 | include access&#10;Test : …"></textarea>
+  <textarea class="rep rep-md" id="d3-correc" placeholder="Commandes :&#10;…&#10;Vérification (commande show) : …&#10;Test : …"></textarea>
 </div>
 
 <h2>4.4 Scénario D4 — Règle deny trop large qui bloque les flux légitimes</h2>
 <div class="dbg">
   <div class="dbg-t">ACL-D4 — Blocage collatéral inattendu</div>
 <pre style="font-size:12px;background:none;border:none;padding:0;margin:0;">ip access-list extended ACL-D4
- deny ip 172.16.23.0 0.0.0.255 172.16.10.0 0.0.0.255
- permit tcp 172.16.23.0 0.0.0.255 host 172.16.10.20 eq 8080
- deny ip 172.16.23.0 0.0.0.255 any
+ deny ip 192.168.23.0 0.0.0.15 192.168.15.0 0.0.0.15
+ permit tcp 192.168.23.0 0.0.0.15 host 192.168.13.3 eq 8080
+ deny ip 192.168.23.0 0.0.0.15 any
 interface GigabitEthernet0/0.23
  ip access-group ACL-D4 in</pre>
 </div>
 <div class="ex">
   <div class="ex-t">Analyse D4</div>
-  <label class="q">D4.1 — Les caméras tentent d'envoyer leur flux vidéo (TCP 8080) vers 172.16.10.20. Ce flux passe-t-il ? Tracez le chemin de décision :</label>
-  <textarea class="rep rep-md" id="d4-trace" placeholder="Paquet caméra 172.16.23.x → 172.16.10.20 TCP 8080 :&#10;Règle 1 : deny ip 172.16.23.0 0.0.0.255 172.16.10.0 0.0.0.255 → correspond ? OUI/NON car …&#10;Si oui → action : DENY → le paquet est …&#10;Règle 2 : permit tcp … eq 8080 → jamais évaluée car …&#10;Résultat : le flux VMS est bloqué bien que la règle permit existe, parce que …"></textarea>
+  <label class="q">D4.1 — Les caméras tentent d'envoyer leur flux vidéo (TCP 8080) vers 192.168.13.3. Ce flux passe-t-il ? Tracez le chemin de décision :</label>
+  <textarea class="rep rep-md" id="d4-trace" placeholder="Paquet caméra 192.168.23.x → 192.168.13.3 TCP 8080 :&#10;Règle 1 : deny ip 192.168.23.0 0.0.0.15 192.168.15.0 0.0.0.15 → correspond ? OUI/NON car …&#10;Si oui → action : DENY → le paquet est …&#10;Règle 2 : permit tcp … eq 8080 → jamais évaluée car …&#10;Résultat : le flux VMS est bloqué bien que la règle permit existe, parce que …"></textarea>
   <label class="q">D4.2 — Principe déduit : que faut-il toujours respecter dans l'ordre des règles d'une ACL Cisco ? Réécrivez l'ACL dans l'ordre correct :</label>
-  <textarea class="rep rep-md" id="d4-principe" placeholder="Principe (first-match) : Cisco évalue les règles … et s'arrête à la première qui …&#10;Règle d'or : les règles spécifiques (permit tcp … eq 8080) doivent toujours être placées … par rapport aux règles générales (deny ip … any)&#10;&#10;ACL corrigée :&#10; permit tcp 172.16.23.0 0.0.0.255 host 172.16.10.20 eq 8080&#10; deny ip 172.16.23.0 0.0.0.255 any"></textarea>
+  <textarea class="rep rep-md" id="d4-principe" placeholder="Principe (first-match) : Cisco évalue les règles … et s'arrête à la première qui …&#10;Règle d'or : les règles spécifiques (permit tcp … eq 8080) doivent toujours être placées … par rapport aux règles générales (deny ip … any)&#10;&#10;ACL corrigée :&#10; permit tcp 192.168.23.0 0.0.0.15 host 192.168.13.3 eq 8080&#10; deny ip 192.168.23.0 0.0.0.15 any"></textarea>
 </div>
 
 <h2>4.5 Scénario D5 — Oubli du permit final : deny all implicite bloque tout</h2>
 <div class="dbg">
   <div class="dbg-t">ACL-D5 — La règle implicite qui coupe le réseau</div>
 <pre style="font-size:12px;background:none;border:none;padding:0;margin:0;">ip access-list extended ACL-D5
- deny tcp 172.16.21.0 0.0.0.255 any eq 22
- deny tcp 172.16.21.0 0.0.0.255 any eq 80
- permit tcp 172.16.21.0 0.0.0.255 172.16.10.0 0.0.0.255 eq 445
- permit udp 172.16.21.0 0.0.0.255 host 172.16.10.10 eq 53
+ deny tcp 192.168.21.0 0.0.0.63 any eq 22
+ deny tcp 192.168.21.0 0.0.0.63 any eq 80
+ permit tcp 192.168.21.0 0.0.0.63 192.168.15.0 0.0.0.15 eq 445
+ permit udp 192.168.21.0 0.0.0.63 host 192.168.15.3 eq 53
  ! ← aucun permit général ici
 interface GigabitEthernet0/0.21
  ip access-group ACL-D5 in</pre>
 </div>
 <div class="ex">
   <div class="ex-t">Analyse D5</div>
-  <label class="q">D5.1 — Un PC du VLAN 21 tente de faire un ping vers un PC du VLAN 22 (172.16.22.x). Ce ping passe-t-il ? Expliquez le mécanisme en cause :</label>
-  <textarea class="rep rep-md" id="d5-trace" placeholder="Paquet ICMP PC-Perso → PC-Dir 172.16.22.x :&#10;Règle 1 : deny tcp … eq 22 → correspond ? NON car protocole ICMP ≠ TCP&#10;Règle 2 : deny tcp … eq 80 → correspond ? NON car …&#10;Règle 3 : permit tcp … eq 445 → correspond ? NON car …&#10;Règle 4 : permit udp … eq 53 → correspond ? NON car …&#10;Aucune règle ne correspond → la règle implicite finale s'applique : …&#10;Action : le ping est …"></textarea>
+  <label class="q">D5.1 — Un PC du VLAN 21 tente de faire un ping vers un PC du VLAN 24 (192.168.24.x). Ce ping passe-t-il ? Expliquez le mécanisme en cause :</label>
+  <textarea class="rep rep-md" id="d5-trace" placeholder="Paquet ICMP PC-Rous-1 → PC-Admin 192.168.24.x :&#10;Règle 1 : … → correspond ? …&#10;Règle 2 : … → correspond ? …&#10;Règle 3 : … → correspond ? …&#10;Fin de liste : …"></textarea>
   <label class="q">D5.2 — Ajoutez la règle manquante à la bonne place et vérifiez qu'un ping inter-VLAN fonctionne à nouveau :</label>
-  <textarea class="rep rep-md" id="d5-correc" placeholder="Règle à ajouter : permit ip 172.16.21.0 0.0.0.255 any&#10;Position : à la fin de l'ACL (après les deny spécifiques et les permit spécifiques)&#10;&#10;Vérification : ping PC-Perso → PC-Dir = …&#10;Vérification : ping PC-Perso → SSH routeur = toujours …"></textarea>
+  <textarea class="rep rep-md" id="d5-correc" placeholder="Règle à ajouter : …&#10;Position dans l'ACL : …&#10;Vérification : …"></textarea>
 </div>
 
 <h2>4.6 Scénario D6 — ACL sur la mauvaise sous-interface</h2>
 <div class="dbg">
   <div class="dbg-t">ACL-D6 — Bonne ACL, mauvaise interface</div>
 <pre style="font-size:12px;background:none;border:none;padding:0;margin:0;">ip access-list extended WIFI-RESTRICTION
- deny ip 172.16.24.0 0.0.0.255 172.16.10.0 0.0.0.255
+ deny ip 192.168.22.0 0.0.0.127 192.168.15.0 0.0.0.15
  permit ip any any
 
-interface GigabitEthernet0/0.21   ← VLAN 21 Personnel, pas VLAN 24 WiFi !
+interface GigabitEthernet0/0.21   ← VLAN 21 Personnel, pas VLAN 22 WiFi !
  ip access-group WIFI-RESTRICTION in</pre>
 </div>
 <div class="ex">
   <div class="ex-t">Analyse D6</div>
   <label class="q">D6.1 — Symptôme observé : le WiFi atteint encore les serveurs. Mais quel autre problème inattendu apparaît ? Expliquez pourquoi :</label>
-  <textarea class="rep rep-md" id="d6-symptome" placeholder="Symptôme 1 : le WiFi (VLAN 24) atteint encore les serveurs car l'ACL est sur G0/0.21 donc …&#10;Symptôme 2 inattendu : le Personnel (VLAN 21) ne peut plus … car la règle deny ip 172.16.24.0 … est évaluée mais les paquets du Personnel ont pour source …&#10;Attendez : les paquets du Personnel ne correspondent pas à 172.16.24.0 donc … → le Personnel est bloqué ou non par la règle implicite ?&#10;Raisonnement complet : …"></textarea>
+  <textarea class="rep rep-md" id="d6-symptome" placeholder="Symptôme 1 : …&#10;Symptôme 2 inattendu : …&#10;Explication : …"></textarea>
   <label class="q">D6.2 — Diagnostic avec les commandes show + correction :</label>
-  <textarea class="rep rep-md" id="d6-correc" placeholder="Diagnostic :&#10;show ip interface G0/0.21 | include access → Inbound access list is WIFI-RESTRICTION&#10;show ip interface G0/0.24 | include access → Inbound access list is not set&#10;&#10;Correction :&#10;Router(config)# interface G0/0.21&#10;Router(config-subif)# no ip access-group WIFI-RESTRICTION in&#10;Router(config-subif)# exit&#10;Router(config)# interface G0/0.24&#10;Router(config-subif)# ip access-group WIFI-RESTRICTION in&#10;&#10;Vérification finale : …"></textarea>
+  <textarea class="rep rep-md" id="d6-correc" placeholder="Diagnostic (commandes show et résultats) : …&#10;Correction : …&#10;Vérification : …"></textarea>
 </div>
 
 <hr class="sep">
@@ -438,16 +445,16 @@ interface GigabitEthernet0/0.21   ← VLAN 21 Personnel, pas VLAN 24 WiFi !
 
 <div class="ex">
   <div class="ex-t">Vérifications globales finales</div>
-  <label class="q">Résultat de <code>show running-config | section access-list</code> sur ROUTEUR-ROUSSILLON :</label>
-  <textarea class="rep rep-xl" id="run-acl" placeholder="ip access-list extended CAMERAS-ISOLATION&#10; permit tcp 172.16.23.0 0.0.0.255 host 172.16.10.20 eq 8080&#10; deny ip 172.16.23.0 0.0.0.255 any&#10;ip access-list extended PERSONNEL-RESTRICTIONS&#10;…"></textarea>
+  <label class="q">Résultat de <code>show running-config | section access-list</code> sur Router-Rous :</label>
+  <textarea class="rep rep-xl" id="run-acl" placeholder="Collez ici la sortie de show running-config | section access-list…"></textarea>
   <label class="q">Résultat de <code>show ip interface</code> pour les 3 sous-interfaces (ligne « Inbound access list ») :</label>
-  <textarea class="rep rep-md" id="intf-acl" placeholder="GigabitEthernet0/0.21 : Inbound access list is PERSONNEL-RESTRICTIONS&#10;GigabitEthernet0/0.23 : Inbound access list is …&#10;GigabitEthernet0/0.24 : Inbound access list is …"></textarea>
+  <textarea class="rep rep-md" id="intf-acl" placeholder="GigabitEthernet0/0.21 : Inbound access list is PERSONNEL-RESTRICTIONS&#10;GigabitEthernet0/0.23 : Inbound access list is …&#10;GigabitEthernet0/0.22 : Inbound access list is …"></textarea>
 </div>
 
 <div class="ex">
   <div class="ex-t">Section 10 du dossier — Politique de sécurité Roussillon</div>
   <label class="q">Rédigez la section 10 complète : contexte, inventaire des 3 ACL avec leurs règles, tableau de placement, résultats recette 20 tests, non-conformités corrigées, recommandations :</label>
-  <textarea class="rep rep-xxl" id="dossier" placeholder="Section 10 — Politique de sécurité réseau — Site de Roussillon&#10;&#10;10.1 Contexte&#10;Suite au déploiement des services (S4–S8), l'infrastructure de Roussillon est opérationnelle mais sans filtrage des flux inter-VLAN. Suite à l'incident signalé par M. Ferracci (client WiFi ayant accédé aux serveurs internes), Axentis Informatique déploie ce jour une politique de sécurité par ACL.&#10;&#10;10.2 ACL déployées&#10;WIFI-RESTRICTION (G0/0.24 IN) :&#10;  Règles : deny ip 172.16.24.0 0.0.0.255 172.16.10.0 0.0.0.255 / permit ip 172.16.24.0 0.0.0.255 any&#10;  Effet : bloque l'accès aux serveurs internes, autorise Internet&#10;&#10;CAMERAS-ISOLATION (G0/0.23 IN) :&#10;  Règles : …&#10;&#10;PERSONNEL-RESTRICTIONS (G0/0.21 IN) :&#10;  Règles : …&#10;&#10;10.3 Tableau de placement&#10;Interface | ACL | Sens | Effet attendu&#10;G0/0.24 | WIFI-RESTRICTION | IN | …&#10;…&#10;&#10;10.4 Résultats plan de recette&#10;Date : … — 20/20 conformes (ou X non-conformités corrigées)&#10;…&#10;&#10;10.5 Recommandations d'évolution&#10;…"></textarea>
+  <textarea class="rep rep-xxl" id="dossier" placeholder="Section 10 — Politique de sécurité réseau — Site de Roussillon&#10;&#10;10.1 Contexte&#10;Suite au déploiement des services (S4–S8), l'infrastructure de Roussillon est opérationnelle mais sans filtrage des flux inter-VLAN. Suite à l'incident signalé par M. Ferracci (client WiFi ayant accédé aux serveurs internes), Axentis Informatique déploie ce jour une politique de sécurité par ACL.&#10;&#10;10.2 ACL déployées&#10;WIFI-RESTRICTION (G0/0.22 IN) :&#10;  Règles : deny ip 192.168.22.0 0.0.0.127 192.168.15.0 0.0.0.15 / permit ip 192.168.22.0 0.0.0.127 any&#10;  Effet : bloque l'accès aux serveurs internes, autorise Internet&#10;&#10;CAMERAS-ISOLATION (G0/0.23 IN) :&#10;  Règles : …&#10;&#10;PERSONNEL-RESTRICTIONS (G0/0.21 IN) :&#10;  Règles : …&#10;&#10;10.3 Tableau de placement&#10;Interface | ACL | Sens | Effet attendu&#10;G0/0.22 | WIFI-RESTRICTION | IN | …&#10;…&#10;&#10;10.4 Résultats plan de recette&#10;Date : … — 20/20 conformes (ou X non-conformités corrigées)&#10;…&#10;&#10;10.5 Recommandations d'évolution&#10;…"></textarea>
 </div>
 
 <div class="ex">

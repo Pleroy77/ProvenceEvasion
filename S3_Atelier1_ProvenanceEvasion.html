@@ -86,6 +86,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 .cable-table td.td-vlan{font-family:'Roboto',sans-serif;font-weight:700;color:var(--bleu);text-align:center;}
 /* Badge */
 .badge-vlan{background:#e8f4fd;color:var(--bleu);border-radius:3px;padding:2px 8px;font-size:11px;font-weight:700;display:inline-block;margin:1px 2px;}
+.indice{display:block;font-size:11.5px;line-height:1.55;color:#1E3A5F;background:#f6fbed;border-left:3px solid #8BC34A;padding:5px 10px;margin:3px 0 8px;border-radius:0 4px 4px 0;}.indice b{color:#4a7a1a;}
 </style>
 </head>
 <body>
@@ -141,7 +142,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="retenir">
   <div class="retenir-titre">Objectifs de l'Atelier 1</div>
   <ul>
-    <li>Récupérer la topologie Packet Tracer construite en S2 (fichier <strong>PE_Roussillon_S2.pkt</strong>)</li>
+    <li>Récupérer la topologie Packet Tracer construite en S2 (fichier <strong>PE_S2A2_[Nom]_[Prenom].pkt</strong>)</li>
     <li>Créer les 4 VLANs du site de Roussillon sur le switch (VLAN 21, 22, 23, 24)</li>
     <li>Configurer les ports Access (un VLAN par port, équipements terminaux)</li>
     <li>Configurer le VLAN de gestion (interface VLAN 24 avec adresse IP)</li>
@@ -185,13 +186,13 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>2. Ouverture et enrichissement du fichier Packet Tracer</h1>
 
 <div class="consigne">
-  <strong>Consigne :</strong> Ouvrez votre fichier <strong>PE_Roussillon_S2.pkt</strong> (créé en S2). Si vous ne l'avez pas, utilisez le fichier fourni par votre professeur. Sauvegardez-le immédiatement sous le nouveau nom <strong>PE_Roussillon_S3_Atelier1.pkt</strong> avant toute modification.
+  <strong>Consigne :</strong> Ouvrez votre fichier <strong>PE_S2A2_[Nom]_[Prenom].pkt</strong> (créé en S2). Si vous ne l'avez pas, utilisez le fichier fourni par votre professeur. Sauvegardez-le immédiatement sous le nouveau nom <strong>PE_S3A1_[Nom]_[Prenom].pkt</strong> avant toute modification.
 </div>
 
 <h2>2.1 Enrichissement de la topologie</h2>
 <p>Votre fichier S2 contenait 1 switch, 1 routeur et 3 PC. Pour cet atelier, il faut compléter la topologie :</p>
 
-<div class="pt-step"><span class="pt-num">Étape 1</span> Ouvrez <strong>PE_Roussillon_S2.pkt</strong> et sauvegardez-le sous <strong>PE_Roussillon_S3_Atelier1.pkt</strong>.</div>
+<div class="pt-step"><span class="pt-num">Étape 1</span> Ouvrez <strong>PE_S2A2_[Nom]_[Prenom].pkt</strong> et sauvegardez-le sous <strong>PE_S3A1_[Nom]_[Prenom].pkt</strong>.</div>
 <div class="pt-step"><span class="pt-num">Étape 2</span> Ajoutez 2 PC supplémentaires (pour avoir 2 PC par VLAN utilisateur). Placez-les clairement sur le canvas en les nommant : <strong>PC-Personnel-1</strong>, <strong>PC-Personnel-2</strong>, <strong>PC-WiFi-1</strong>, <strong>PC-Camera-1</strong>, <strong>PC-Admin-1</strong>.</div>
 <div class="pt-step"><span class="pt-num">Étape 3</span> Connectez chaque PC à un port distinct du switch avec des câbles droits (Copper Straight-Through). Notez dans le tableau de la partie 2.2 les ports utilisés.</div>
 <div class="pt-step"><span class="pt-num">Étape 4</span> Configurez les adresses IP des PC selon le plan d'adressage Roussillon (passerelle = .1 de chaque réseau) — les adresses DHCP viendront en S4, pour l'instant on configure manuellement.</div>
@@ -267,6 +268,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="exercice">
   <div class="exercice-titre">À faire — Écrivez la séquence de commandes complète</div>
   <label class="qlabel">Rédigez les commandes IOS pour créer les 4 VLANs (21, 22, 23, 24) avec leurs noms. Incluez le début (<code>enable</code>, <code>configure terminal</code>) et la sauvegarde finale (<code>write memory</code>).</label>
+  <div class="indice"><b>Indice —</b> chaque VLAN se crée en mode configuration globale : <code>vlan 21</code>, puis <code>name Personnel</code> dans le sous-mode (config-vlan), puis <code>exit</code>. Recommencez pour 22, 23 et 24.</div>
   <textarea class="rep rep-lg" id="ex3-cmd-vlan" placeholder="Switch> enable&#10;Switch# configure terminal&#10;Switch(config)# vlan 21&#10;…"></textarea>
 </div>
 
@@ -303,6 +305,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="exercice">
   <div class="exercice-titre">À faire — Configuration de tous les ports Access</div>
   <label class="qlabel">Écrivez la séquence complète pour configurer les ports Fa0/2 (VLAN 21), Fa0/9 (VLAN 22), Fa0/17 (VLAN 23) et Fa0/21 (VLAN 24) :</label>
+  <div class="indice"><b>Indice —</b> deux commandes par port suffisent : <code>switchport mode access</code> puis <code>switchport access vlan …</code>. La commande <code>interface range</code> permet de traiter plusieurs ports du même VLAN en une fois.</div>
   <textarea class="rep rep-lg" id="ex4-cmd-all" placeholder="Switch(config)# interface FastEthernet0/2&#10;Switch(config-if)# switchport mode access&#10;…"></textarea>
 </div>
 
@@ -315,6 +318,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <label class="qlabel">Q4.2 — Copiez le résultat de <code>show vlan brief</code>. Les ports sont-ils bien affectés aux bons VLANs ? Vérifiez que Fa0/1 et Fa0/2 apparaissent dans la ligne VLAN 21, etc.</label>
   <textarea class="rep rep-lg" id="ex4-q2" placeholder="Copiez ici le résultat de la commande Packet Tracer…"></textarea>
   <label class="qlabel">Q4.3 — Le port Gi0/1 (vers le routeur) apparaît-il dans un VLAN ? Pourquoi n'est-il pas dans le <code>show vlan brief</code> des VLANs normaux ?</label>
+  <div class="indice"><b>Indice —</b> un port trunk n'appartient pas à un seul VLAN : il les transporte tous. Essayez <code>show interfaces trunk</code> pour le retrouver.</div>
   <textarea class="rep rep-sm" id="ex4-q3" placeholder="Votre réponse…"></textarea>
 </div>
 
@@ -331,8 +335,10 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="exercice">
   <div class="exercice-titre">À faire — Interface de gestion VLAN 24</div>
   <label class="qlabel">Écrivez les commandes complètes pour configurer la SVI du VLAN 24 et la passerelle par défaut :</label>
+  <div class="indice"><b>Indice —</b> une SVI se configure comme une interface : <code>interface vlan 24</code>, <code>ip address …</code>, <code>no shutdown</code>. Le switch a l'adresse .2 du VLAN 24 ; sa passerelle par défaut (<code>ip default-gateway</code>) est l'adresse du routeur dans ce même VLAN.</div>
   <textarea class="rep rep-md" id="ex5-cmd-svi" placeholder="Switch(config)# interface vlan 24&#10;…"></textarea>
   <label class="qlabel">Q5.1 — Après la commande <code>show interfaces vlan 24</code>, quel est l'état de l'interface (ligne 1 : "Vlan24 is …" et ligne 2 : "line protocol is …") ? Si elle est "down", que faut-il vérifier ?</label>
+  <div class="indice"><b>Indice —</b> une SVI reste « down » tant qu'aucun port actif n'appartient à son VLAN. Un équipement est-il branché et allumé sur le port Fa0/21 ?</div>
   <textarea class="rep rep-sm" id="ex5-q1" placeholder="Vlan24 is … / line protocol is … — Explication si down : …"></textarea>
 </div>
 
@@ -341,6 +347,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <label class="qlabel">Q5.2 — Depuis le PC-Admin-1 (VLAN 24, IP 192.168.24.10), vous essayez de pinguer l'IP de gestion du switch (192.168.24.2). La communication fonctionne-t-elle ? Expliquez pourquoi en termes de VLAN.</label>
   <textarea class="rep rep-sm" id="ex5-q2" placeholder="Oui / Non — Explication : …"></textarea>
   <label class="qlabel">Q5.3 — Depuis le PC-Personnel-1 (VLAN 21, IP 192.168.21.10), vous essayez de pinguer l'IP de gestion du switch (192.168.24.2). Sans routage inter-VLAN, cela fonctionne-t-il ? Justifiez.</label>
+  <div class="indice"><b>Indice —</b> pour passer d'un VLAN à un autre, il faut un équipement de couche 3 qui route entre eux. Est-il configuré à ce stade ?</div>
   <textarea class="rep rep-sm" id="ex5-q3" placeholder="Oui / Non — Explication : …"></textarea>
 </div>
 

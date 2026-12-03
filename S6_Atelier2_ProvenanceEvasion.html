@@ -81,6 +81,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 .autoeval-title{font-family:'Roboto',sans-serif;font-weight:700;color:var(--marine);font-size:13px;margin-bottom:10px;}
 .ae-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid #e8eef4;font-size:12px;}
 .ae-row.ae-header{font-weight:700;color:var(--marine);border-bottom:2px solid var(--bleu);padding-bottom:8px;font-size:11px;}
+.indice{display:block;font-size:11.5px;line-height:1.55;color:#1E3A5F;background:#f6fbed;border-left:3px solid #8BC34A;padding:5px 10px;margin:3px 0 8px;border-radius:0 4px 4px 0;}.indice b{color:#4a7a1a;}
 </style>
 </head>
 <body>
@@ -127,7 +128,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="content">
 
 <div class="mise-en-situation">
-  <strong>Contexte :</strong> Vous disposez maintenant de la topologie complète des 4 sites interconnectés. Cet atelier est <strong>identique dans son objectif à l'Atelier 1</strong>, mais vous allez aller plus loin : résoudre des <em>scénarios de pannes simulées</em>, compléter une campagne de tests étendue incluant les VLANs locaux, et finaliser la rédaction de la Section 7 du dossier de déploiement.
+  <strong>Contexte :</strong> Ouvrez <strong>PE_S6A1_[Nom]_[Prenom].pkt</strong> (topologie complète des 4 sites) et enregistrez-le sous <strong>PE_S6A2_[Nom]_[Prenom].pkt</strong> : c'est ce fichier qui servira de base à S7. Cet atelier poursuit l'Atelier 1 en allant plus loin : résoudre des <em>scénarios de pannes simulées</em>, compléter une campagne de tests étendue incluant les VLANs locaux, et finaliser la rédaction de la Section 7 du dossier de déploiement.
 </div>
 
 <hr class="sep">
@@ -140,21 +141,23 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="scenario-box">
   <div class="scenario-titre">Scénario A — "Cucuron est isolé"</div>
-  <p><strong>Symptôme observé :</strong> Depuis le routeur d'Apt, le ping vers 10.0.2.2 (Cucuron WAN) échoue à 100%.</p>
-  <p><strong>Commande de diagnostic :</strong> <code>show ip interface brief</code> sur Routeur-Apt.</p>
-  <label class="qlabel">A.1 — Qu'observez-vous sur l'interface Serial0/0/2 ?</label>
-  <textarea class="rep rep-xs" id="sc-a1" placeholder="Serial0/0/2 : Status=… Protocol=…"></textarea>
+  <p><strong>Symptôme observé :</strong> Depuis le routeur d'Apt, le ping vers 10.0.0.10 (Cucuron WAN) échoue à 100%.</p>
+  <p><strong>Commande de diagnostic :</strong> <code>show ip interface brief</code> sur Router-Apt.</p>
+  <label class="qlabel">A.1 — Qu'observez-vous sur l'interface Serial0/1/0 ?</label>
+  <textarea class="rep rep-xs" id="sc-a1" placeholder="Serial0/1/0 : Status=… Protocol=…"></textarea>
   <label class="qlabel">A.2 — Quelle est la cause probable et la commande de correction ?</label>
-  <textarea class="rep rep-xs" id="sc-a2" placeholder="Cause : … Correction : interface Serial0/0/2 → …"></textarea>
+  <div class="indice"><b>Indice —</b> sur une liaison série, une interface « administratively down » se corrige avec <code>no shutdown</code> ; un « down/down » côté DCE peut venir de l'absence de <code>clock rate</code>.</div>
+  <textarea class="rep rep-xs" id="sc-a2" placeholder="Cause : … Correction : interface Serial0/1/0 → …"></textarea>
 </div>
 
 <div class="scenario-box">
   <div class="scenario-titre">Scénario B — "Saignon ne connaît pas Cucuron"</div>
   <p><strong>Symptôme observé :</strong> Un PC de Saignon (192.168.31.10) ne peut pas pinguer un PC de Cucuron (192.168.41.10). Le PC de Saignon peut bien pinguer les sites d'Apt et Roussillon.</p>
   <label class="qlabel">B.1 — Quelle commande tapez-vous en premier sur le routeur de Saignon pour diagnostiquer ?</label>
+  <div class="indice"><b>Indice —</b> un routeur de site n'a en principe qu'une route par défaut vers Apt (S5). Regardez si elle est présente, puis si Apt connaît bien les réseaux de Cucuron.</div>
   <textarea class="rep rep-xs" id="sc-b1" placeholder="show ip route …"></textarea>
   <label class="qlabel">B.2 — Que devez-vous observer (ou ne pas observer) dans le résultat ?</label>
-  <textarea class="rep rep-xs" id="sc-b2" placeholder="L'entrée 192.168.40.0 est absente / présente…"></textarea>
+  <textarea class="rep rep-xs" id="sc-b2" placeholder="Les entrées vers 192.168.41.0… sont absentes / présentes… ou la route par défaut…"></textarea>
   <label class="qlabel">B.3 — Rédigez la commande de correction à saisir sur le routeur de Saignon.</label>
   <textarea class="rep rep-xs" id="sc-b3" placeholder="ip route …"></textarea>
 </div>
@@ -165,8 +168,10 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <label class="qlabel">C.1 — Quelle est la première vérification à faire sur le routeur de Cucuron ?</label>
   <textarea class="rep rep-xs" id="sc-c1" placeholder="show ip interface brief / show interfaces GigabitEthernet0/0.42 …"></textarea>
   <label class="qlabel">C.2 — Si la sous-interface GigabitEthernet0/0.42 affiche <code>down/down</code>, quelle en est la cause probable et la correction ?</label>
+  <div class="indice"><b>Indice —</b> une sous-interface tombe si l'interface physique Gi0/0 est éteinte. Si Gi0/0 est up, vérifiez le câble et le trunk côté switch.</div>
   <textarea class="rep rep-sm" id="sc-c2" placeholder="Cause : la sous-interface est… / Le port trunk du switch… Correction : …"></textarea>
   <label class="qlabel">C.3 — Si la sous-interface est UP/UP mais que le ping échoue quand même, quelle vérification faites-vous côté PC ?</label>
+  <div class="indice"><b>Indice —</b> comparez la configuration IP du PC (adresse, masque, passerelle) avec le plan, puis le VLAN du port du switch sur lequel il est branché (<code>show vlan brief</code>).</div>
   <textarea class="rep rep-xs" id="sc-c3" placeholder="ipconfig — vérifier IP, masque et passerelle par défaut"></textarea>
 </div>
 
@@ -182,22 +187,22 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     <th>#</th><th>Depuis</th><th>Vers</th><th>IP source</th><th>IP destination</th><th>Résultat</th><th>Commentaire</th>
   </tr>
   <tr>
-    <td>1</td><td>PC-Pers-Roussillon</td><td>PC-WiFi-Roussillon</td><td>192.168.21.10</td><td>192.168.22.10</td>
+    <td>1</td><td>PC-Rous-1</td><td>PC-WiFi-Roussillon</td><td>192.168.21.10</td><td>192.168.22.10</td>
     <td><select id="tx1"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
     <td><input type="text" id="tx1-c" placeholder="Inter-VLAN via routeur local…"></td>
   </tr>
   <tr>
-    <td>2</td><td>PC-Pers-Saignon</td><td>PC-Camera-Saignon</td><td>192.168.31.10</td><td>192.168.33.10</td>
+    <td>2</td><td>PC-Saig-1</td><td>PC-Camera-Saignon</td><td>192.168.31.10</td><td>192.168.33.10</td>
     <td><select id="tx2"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
     <td><input type="text" id="tx2-c" placeholder="Inter-VLAN via routeur local…"></td>
   </tr>
   <tr>
-    <td>3</td><td>PC-Pers-Cucuron</td><td>PC-WiFi-Cucuron</td><td>192.168.41.10</td><td>192.168.42.10</td>
+    <td>3</td><td>PC-Cuc-1</td><td>PC-WiFi-Cucuron</td><td>192.168.41.10</td><td>192.168.42.10</td>
     <td><select id="tx3"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
     <td><input type="text" id="tx3-c" placeholder="Inter-VLAN via routeur local…"></td>
   </tr>
   <tr>
-    <td>4</td><td>PC-Pers-Apt</td><td>PC-Camera-Apt</td><td>192.168.10.10</td><td>192.168.11.10</td>
+    <td>4</td><td>PC-Apt-1</td><td>PC-Camera-Apt</td><td>192.168.11.10</td><td>192.168.13.10</td>
     <td><select id="tx4"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
     <td><input type="text" id="tx4-c" placeholder="Inter-VLAN via routeur Apt…"></td>
   </tr>
@@ -210,9 +215,9 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     <th>#</th><th>Depuis (site)</th><th>Vers (site)</th><th>IP source</th><th>IP destination</th><th>Résultat</th><th>Commentaire</th>
   </tr>
   <tr>
-    <td>5</td><td><span class="badge-site">Roussillon</span> Pers</td><td><span class="badge-site">Apt</span> Pers</td><td>192.168.21.10</td><td>192.168.10.10</td>
+    <td>5</td><td><span class="badge-site">Roussillon</span> Pers</td><td><span class="badge-site">Apt</span> Pers</td><td>192.168.21.10</td><td>192.168.11.10</td>
     <td><select id="tx5"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
-    <td><input type="text" id="tx5-c" placeholder="Via Routeur-Roussillon → Apt…"></td>
+    <td><input type="text" id="tx5-c" placeholder="Via Router-Rous → Apt…"></td>
   </tr>
   <tr>
     <td>6</td><td><span class="badge-site">Roussillon</span> WiFi</td><td><span class="badge-site">Saignon</span> Pers</td><td>192.168.22.10</td><td>192.168.31.10</td>
@@ -220,9 +225,9 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     <td><input type="text" id="tx6-c" placeholder="Rou→Apt→Sai…"></td>
   </tr>
   <tr>
-    <td>7</td><td><span class="badge-site">Saignon</span> Pers</td><td><span class="badge-site">Apt</span> Séminaires</td><td>192.168.31.10</td><td>192.168.13.10</td>
+    <td>7</td><td><span class="badge-site">Saignon</span> Pers</td><td><span class="badge-site">Apt</span> Serveurs</td><td>192.168.31.10</td><td>192.168.15.3</td>
     <td><select id="tx7"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
-    <td><input type="text" id="tx7-c" placeholder="Sai→Apt, VLAN séminaires…"></td>
+    <td><input type="text" id="tx7-c" placeholder="Sai→Apt, VLAN Serveurs (DNS)…"></td>
   </tr>
   <tr>
     <td>8</td><td><span class="badge-site">Cucuron</span> Pers</td><td><span class="badge-site">Roussillon</span> Pers</td><td>192.168.41.10</td><td>192.168.21.10</td>
@@ -235,7 +240,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     <td><input type="text" id="tx9-c" placeholder="Cuc→Apt→Sai…"></td>
   </tr>
   <tr>
-    <td>10</td><td><span class="badge-site">Apt</span> Pers</td><td><span class="badge-site">Cucuron</span> Camera</td><td>192.168.10.10</td><td>192.168.43.10</td>
+    <td>10</td><td><span class="badge-site">Apt</span> Pers</td><td><span class="badge-site">Cucuron</span> Camera</td><td>192.168.11.10</td><td>192.168.43.10</td>
     <td><select id="tx10"><option value="">—</option><option>Succès</option><option>Échec</option></select></td>
     <td><input type="text" id="tx10-c" placeholder="Apt→Cuc…"></td>
   </tr>
@@ -262,12 +267,12 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     <th>#</th><th>Depuis</th><th>Vers</th><th>Sauts observés</th><th>Nb sauts</th>
   </tr>
   <tr>
-    <td>13</td><td>PC-Pers-Roussillon (21.10)</td><td>PC-Pers-Cucuron (41.10)</td>
-    <td><input type="text" id="tr13" placeholder="1. 192.168.21.1 → 2. 10.0.0.1 → 3. 10.0.2.2 → 4. …"></td>
+    <td>13</td><td>PC-Rous-1 (21.10)</td><td>PC-Cuc-1 (41.10)</td>
+    <td><input type="text" id="tr13" placeholder="1. 192.168.21.1 → 2. 10.0.0.1 → 3. 10.0.0.10 → 4. …"></td>
     <td><input type="text" id="tr13-n" placeholder="X" style="width:50px"></td>
   </tr>
   <tr>
-    <td>14</td><td>PC-Pers-Saignon (31.10)</td><td>PC-Pers-Roussillon (21.10)</td>
+    <td>14</td><td>PC-Saig-1 (31.10)</td><td>PC-Rous-1 (21.10)</td>
     <td><input type="text" id="tr14" placeholder="1. 192.168.31.1 → 2. …"></td>
     <td><input type="text" id="tr14-n" placeholder="X" style="width:50px"></td>
   </tr>
@@ -277,8 +282,8 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     <td><input type="text" id="tr15-n" placeholder="X" style="width:50px"></td>
   </tr>
   <tr>
-    <td>16</td><td>Routeur-Apt</td><td>PC-Admin-Cucuron (44.10)</td>
-    <td><input type="text" id="tr16" placeholder="1. 10.0.2.2 → 2. …"></td>
+    <td>16</td><td>Router-Apt</td><td>PC-Admin-Cucuron (44.10)</td>
+    <td><input type="text" id="tr16" placeholder="1. 10.0.0.10 → 2. …"></td>
     <td><input type="text" id="tr16-n" placeholder="X" style="width:50px"></td>
   </tr>
 </table>
@@ -288,7 +293,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <label class="qlabel">Q2.1 — Combien de sauts séparent un PC de Roussillon d'un PC de Cucuron ? Pourquoi ce nombre est-il inévitable avec notre topologie en étoile ?</label>
   <textarea class="rep rep-sm" id="ex2-q1" placeholder="X sauts. Ce nombre est dû à… La topologie en étoile impose que tout passe par Apt…"></textarea>
   <label class="qlabel">Q2.2 — Sur le test n°9 (WiFi Cucuron → WiFi Saignon), le paquet traverse combien de routeurs différents ? Listez-les.</label>
-  <textarea class="rep rep-sm" id="ex2-q2" placeholder="X routeurs : Routeur-Cucuron → Routeur-Apt → Routeur-Saignon"></textarea>
+  <textarea class="rep rep-sm" id="ex2-q2" placeholder="X routeurs : Router-Cuc → Router-Apt → Router-Saig"></textarea>
 </div>
 
 <hr class="sep">
@@ -339,7 +344,8 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <label class="qlabel">Q3.1 — Pourquoi le routeur d'Apt a-t-il significativement plus de routes connectées (C) que les routeurs de sites secondaires ?</label>
   <textarea class="rep rep-sm" id="ex3-q1" placeholder="Apt est le siège (4 VLANs propres + VLAN séminaires + 3 liaisons WAN)…"></textarea>
   <label class="qlabel">Q3.2 — Un site secondaire avec uniquement une route par défaut (0.0.0.0/0 → Apt) peut-il joindre tous les autres sites ? Justifiez.</label>
-  <textarea class="rep rep-sm" id="ex3-q2" placeholder="Oui, car… Apt dispose de toutes les routes vers tous les sites et fait office de…"></textarea>
+  <div class="indice"><b>Indice —</b> la route par défaut envoie vers Apt tout ce qui n'est pas local. Router-Apt connaît-il tous les réseaux ? Alors le paquet peut repartir vers le bon site.</div>
+  <textarea class="rep rep-sm" id="ex3-q2" placeholder="Oui / Non, car …"></textarea>
 </div>
 
 <hr class="sep">
@@ -359,7 +365,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <textarea class="rep rep-sm" id="dos-synth" placeholder="La campagne de 16 tests de conformité menée sur l'infrastructure réseau de Provence Évasion a abouti aux résultats suivants : X/16 tests réussis…"></textarea>
 
   <label class="qlabel">Tableau récapitulatif — Connectivité inter-sites validée :</label>
-  <textarea class="rep rep-md" id="dos-tableau" placeholder="Apt ↔ Roussillon : validé&#10;Apt ↔ Saignon : validé&#10;Apt ↔ Cucuron : validé&#10;Roussillon ↔ Saignon : via Apt&#10;Roussillon ↔ Cucuron : via Apt&#10;Saignon ↔ Cucuron : via Apt"></textarea>
+  <textarea class="rep rep-md" id="dos-tableau" placeholder="Apt ↔ Roussillon : …&#10;Apt ↔ Saignon : …&#10;Apt ↔ Cucuron : …&#10;Roussillon ↔ Saignon : …&#10;Roussillon ↔ Cucuron : …&#10;Saignon ↔ Cucuron : …"></textarea>
 
   <label class="qlabel">Problèmes rencontrés et corrections apportées (journal de débogage) :</label>
   <textarea class="rep rep-md" id="dos-debug" placeholder="Problème 1 : …  Cause : …  Correction : …&#10;Problème 2 : …"></textarea>

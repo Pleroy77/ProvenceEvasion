@@ -80,6 +80,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 .compare-card .cc-titre{font-family:'Roboto',sans-serif;font-weight:700;margin-bottom:6px;font-size:13px;}
 .compare-card.bleu .cc-titre{color:var(--bleu);}
 .compare-card.vert .cc-titre{color:#4a7a1a;}
+.indice{display:block;font-size:11.5px;line-height:1.55;color:#1E3A5F;background:#f6fbed;border-left:3px solid #8BC34A;padding:5px 10px;margin:3px 0 8px;border-radius:0 4px 4px 0;}.indice b{color:#4a7a1a;}
 </style>
 </head>
 <body>
@@ -264,8 +265,8 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <table class="data-table">
   <tr><th>Équipement</th><th>VLAN</th><th>Adresse IP</th><th>Masque</th><th>Passerelle</th></tr>
-  <tr><td><strong>NAS (Serveur fichiers)</strong></td><td class="center">VLAN 15</td><td class="center">192.168.15.4</td><td class="center">/24</td><td class="center">192.168.15.1</td></tr>
-  <tr><td>Serveur DNS/DHCP</td><td class="center">VLAN 15</td><td class="center">192.168.15.3</td><td class="center">/24</td><td class="center">192.168.15.1</td></tr>
+  <tr><td><strong>NAS (Serveur fichiers)</strong></td><td class="center">VLAN 15</td><td class="center">192.168.15.4</td><td class="center">/28</td><td class="center">192.168.15.1</td></tr>
+  <tr><td>Serveur DNS/DHCP</td><td class="center">VLAN 15</td><td class="center">192.168.15.3</td><td class="center">/28</td><td class="center">192.168.15.1</td></tr>
 </table>
 
 <p>Le VLAN 15 (Serveurs) est accessible depuis les VLANs Personnel de tous les sites (VLAN 11, 21, 31, 41) via le routage inter-sites mis en place en S5 et S6.</p>
@@ -274,10 +275,11 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <div class="exercice-titre">Exercice 3 — Topologie et accessibilité</div>
   <label class="qlabel">Q3.1 — Un employé de Roussillon (VLAN 21, IP : 192.168.21.10) veut accéder au NAS (192.168.15.4). Listez les équipements traversés par son paquet, dans l'ordre.</label>
   <textarea class="rep rep-md" id="ex3-q1" placeholder="PC Roussillon → Switch Roussillon → Routeur Roussillon → … → NAS"></textarea>
-  <label class="qlabel">Q3.2 — Un client WiFi de Roussillon (VLAN 22, IP : 192.168.22.50) tente d'accéder au même NAS. Où et pourquoi sa requête sera-t-elle bloquée ? (pour l'instant, sans ACL)</label>
+  <label class="qlabel">Q3.2 — Un client WiFi de Roussillon (VLAN 22, IP : 192.168.22.50) tentez d'accéder au même NAS. Où et pourquoi sa requête sera-t-elle bloquée ? (pour l'instant, sans ACL)</label>
   <textarea class="rep rep-sm" id="ex3-q2" placeholder="Votre réponse…"></textarea>
-  <label class="qlabel">Q3.3 — Quelle entrée de table de routage doit posséder le routeur de Roussillon pour atteindre le réseau 192.168.15.0/24 ?</label>
-  <textarea class="rep rep-sm" id="ex3-q3" placeholder="ip route 192.168.15.0 255.255.255.0 …"></textarea>
+  <label class="qlabel">Q3.3 — Quelle entrée de table de routage permet au routeur de Roussillon d'atteindre le réseau des serveurs 192.168.15.0/28 ?</label>
+  <div class="indice"><b>Indice —</b> relisez la configuration de Router-Rous en S5 : faut-il une route spécifique vers le VLAN 15, ou une route déjà présente couvre-t-elle tous les réseaux qu'il ne connaît pas ?</div>
+  <textarea class="rep rep-sm" id="ex3-q3" placeholder="Entrée utilisée : … — Justification : …"></textarea>
 </div>
 
 <hr class="sep">
@@ -291,7 +293,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="cli">
 <span class="cm-titre">Vérification de la connectivité depuis un PC vers le NAS</span>
 
-<span class="cm-com">─── Depuis PC-Personnel-Roussillon (192.168.21.10) ───</span>
+<span class="cm-com">─── Depuis PC-Rous-1 (192.168.21.10) ───</span>
 PC> <span class="cm-val">ping 192.168.15.4</span>             <span class="cm-com">← test de connectivité vers le NAS</span>
 
 Reply from 192.168.15.4: bytes=32 time=2ms TTL=126

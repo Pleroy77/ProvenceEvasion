@@ -97,6 +97,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 .upload-zone:hover{border-color:var(--marine);}
 .upload-text{color:var(--bleu);font-weight:600;margin-bottom:4px;}
 .upload-hint{font-size:11px;color:#888;}
+.indice{display:block;font-size:11.5px;line-height:1.55;color:#1E3A5F;background:#f6fbed;border-left:3px solid #8BC34A;padding:5px 10px;margin:3px 0 8px;border-radius:0 4px 4px 0;}.indice b{color:#4a7a1a;}
 </style>
 </head>
 <body>
@@ -156,7 +157,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>1. Reprise de l'ébauche du plan de recette</h1>
 
 <div class="consigne">
-  <strong>Consigne :</strong> Ouvrez votre fichier <strong>PE_4sites_S11Atelier1_[Nom]_[Prenom].pkt</strong>. Enregistrez-le sous <strong>PE_4sites_S11Atelier2_[Nom]_[Prenom].pkt</strong>.
+  <strong>Consigne :</strong> Ouvrez votre fichier <strong>PE_S11A1_[Nom]_[Prenom].pkt</strong>. Enregistrez-le sous <strong>PE_S11A2_[Nom]_[Prenom].pkt</strong>.
 </div>
 
 <div class="pt-step"><span class="pt-num">Étape 1</span> Votre professeur va à présent introduire <strong>trois anomalies</strong> dans votre topologie (modification ou suppression de configuration). Ne les corrigez pas immédiatement : diagnostiquez-les méthodiquement, comme un technicien recevant un ticket d'incident.</div>
@@ -179,16 +180,17 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <p><em>"Je n'arrive plus à consulter les données de Roussillon depuis le siège. Le réseau local d'Apt fonctionne normalement par ailleurs."</em></p>
 </div>
 
-<div class="pt-step"><span class="pt-num">Étape 2</span> Exécutez <code>show crypto isakmp sa</code> puis <code>show crypto ipsec sa</code> sur R-Apt et sur R-Roussillon.</div>
+<div class="pt-step"><span class="pt-num">Étape 2</span> Exécutez <code>show crypto isakmp sa</code> puis <code>show crypto ipsec sa</code> sur Router-Apt et sur Router-Rous.</div>
 
 <div class="exercice">
   <div class="exercice-titre">Diagnostic — Ticket #01</div>
-  <label class="qlabel">Q2.1 — Copiez l'état affiché par <code>show crypto isakmp sa</code> sur R-Apt. La phase 1 est-elle établie (état QM_IDLE) ?</label>
+  <label class="qlabel">Q2.1 — Copiez l'état affiché par <code>show crypto isakmp sa</code> sur Router-Apt. La phase 1 est-elle établie (état QM_IDLE) ?</label>
   <textarea class="rep rep-sm" id="ex2-q1" placeholder="dst             src             state          conn-id  …&#10;État observé : …"></textarea>
   <label class="qlabel">Q2.2 — Comparez la politique ISAKMP (<code>show crypto isakmp policy</code>) et la clé pré-partagée des deux routeurs. Quelle incohérence identifiez-vous ?</label>
+  <div class="indice"><b>Indice —</b> comparez paramètre par paramètre : chiffrement, hachage, authentification, groupe DH, et la clé pré-partagée (sensible à la casse).</div>
   <textarea class="rep rep-sm" id="ex2-q2" placeholder="Cause identifiée : … (ex. clé pré-partagée différente, algorithme de chiffrement différent…)"></textarea>
   <label class="qlabel">Q2.3 — Indiquez la commande de correction exacte à appliquer, et sur quel(s) équipement(s) :</label>
-  <textarea class="rep rep-sm" id="ex2-q3" placeholder="Router(config)# crypto isakmp key …"></textarea>
+  <textarea class="rep rep-sm" id="ex2-q3" placeholder="Router(config)# …"></textarea>
   <label class="qlabel">Q2.4 — Après correction, vérifiez à nouveau le tunnel. Le test T12 du plan de recette (Atelier 1) est-il désormais conforme ?</label>
   <textarea class="rep rep-xs" id="ex2-q4" placeholder="show crypto isakmp sa : … — T12 : /"></textarea>
 </div>
@@ -232,6 +234,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="exercice">
   <div class="exercice-titre">Diagnostic — Ticket #03</div>
   <label class="qlabel">Q2.8 — Copiez la sortie de <code>show access-lists</code> sur le routeur concerné. Quelle règle bloque le trafic du partage de fichiers (numéro de ligne, port ou protocole concerné) ?</label>
+  <div class="indice"><b>Indice —</b> regardez les compteurs « matches » : la règle qui bloque le partage de fichiers voit son compteur augmenter à chaque tentative.</div>
   <textarea class="rep rep-md" id="ex2-q8" placeholder="Extended IP access list … &#10;10 …&#10;20 …&#10;Règle en cause : ligne … car …"></textarea>
   <label class="qlabel">Q2.9 — Expliquez pourquoi l'ordre des règles dans une ACL est déterminant : pourquoi une règle placée trop haut peut-elle bloquer un trafic qui devrait être autorisé plus bas ?</label>
   <textarea class="rep rep-sm" id="ex2-q9" placeholder="Votre réponse…"></textarea>
@@ -246,16 +249,16 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <h2>3.1 Ajout d'un serveur Syslog au siège d'Apt</h2>
 
-<div class="pt-step"><span class="pt-num">Étape 4</span> Dans Packet Tracer, ajoutez un <strong>Generic Server</strong> sur le réseau d'Apt (VLAN Serveurs). Adressez-le en <code>192.168.10.20</code> et nommez-le <strong>SRV-Syslog-Apt</strong>.</div>
+<div class="pt-step"><span class="pt-num">Étape 4</span> Dans Packet Tracer, ajoutez un <strong>Generic Server</strong> sur le réseau d'Apt (VLAN Serveurs). Adressez-le en <code>192.168.15.6</code> et nommez-le <strong>SRV-Syslog-Apt</strong>.</div>
 <div class="pt-step"><span class="pt-num">Étape 5</span> Dans l'onglet « Services » du serveur, activez le service <strong>Syslog</strong> (généralement « On » par défaut).</div>
 <div class="pt-step"><span class="pt-num">Étape 6</span> Sur chaque routeur des 4 sites, configurez l'envoi des journaux vers ce serveur.</div>
 
-<div class="cli"><span class="cm-titre"># Configuration de l'envoi des logs vers le serveur Syslog — exemple sur R-Roussillon</span>
-<span class="cm-prompt">R-Roussillon#</span> configure terminal
-<span class="cm-prompt">R-Roussillon(config)#</span> logging host 192.168.10.20
-<span class="cm-prompt">R-Roussillon(config)#</span> logging trap informational
-<span class="cm-prompt">R-Roussillon(config)#</span> service timestamps log datetime msec
-<span class="cm-prompt">R-Roussillon(config)#</span> end
+<div class="cli"><span class="cm-titre"># Configuration de l'envoi des logs vers le serveur Syslog — exemple sur Router-Rous</span>
+<span class="cm-prompt">Router-Rous#</span> configure terminal
+<span class="cm-prompt">Router-Rous(config)#</span> logging host 192.168.15.6
+<span class="cm-prompt">Router-Rous(config)#</span> logging trap informational
+<span class="cm-prompt">Router-Rous(config)#</span> service timestamps log datetime msec
+<span class="cm-prompt">Router-Rous(config)#</span> end
 
 <span class="cm-titre"># Exemple de message reçu sur le serveur Syslog après une connexion SSH</span>
 <span class="cm-com">*Mar  3 10:42:18.221: %SSH-5-SSH2_SESSION: SSH2 Session request from 192.168.21.15 (tty = 0) using crypto cipher 'aes128-cbc', hmac 'hmac-sha1' Succeeded</span>
@@ -266,8 +269,8 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="exercice">
   <div class="exercice-titre">Exercice 3.1 — Configurer la supervision sur les 4 sites</div>
-  <label class="qlabel">Configurez l'envoi des logs vers <code>192.168.10.20</code> sur les 4 routeurs (Apt, Roussillon, Saignon, Cucuron). Notez ici les commandes appliquées sur R-Apt :</label>
-  <textarea class="rep rep-md" id="ex3-q1" placeholder="R-Apt(config)# logging host 192.168.10.20&#10;…"></textarea>
+  <label class="qlabel">Configurez l'envoi des logs vers <code>192.168.15.6</code> sur les 4 routeurs (Apt, Roussillon, Saignon, Cucuron). Notez ici les commandes appliquées sur Router-Apt :</label>
+  <textarea class="rep rep-md" id="ex3-q1" placeholder="Router-Apt(config)# logging host 192.168.15.6&#10;…"></textarea>
 </div>
 
 <h2>3.2 Journal de bord — capture de 4 événements distincts</h2>
@@ -276,19 +279,19 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <table class="test-table">
   <tr><th>Type d'événement</th><th>Équipement déclencheur</th><th>Horodatage observé</th><th>Message brut (résumé)</th></tr>
   <tr><td class="td-fixe">Connexion SSH réussie</td>
-    <td><input type="text" id="syslog-ssh-ok-equip" placeholder="ex. R-Apt"></td>
+    <td><input type="text" id="syslog-ssh-ok-equip" placeholder="ex. Router-Apt"></td>
     <td><input type="text" id="syslog-ssh-ok-time" placeholder="…"></td>
     <td><input type="text" id="syslog-ssh-ok-msg" placeholder="…"></td></tr>
   <tr><td class="td-fixe">Tentative SSH avec mauvais mot de passe</td>
-    <td><input type="text" id="syslog-ssh-fail-equip" placeholder="ex. R-Roussillon"></td>
+    <td><input type="text" id="syslog-ssh-fail-equip" placeholder="ex. Router-Rous"></td>
     <td><input type="text" id="syslog-ssh-fail-time" placeholder="…"></td>
     <td><input type="text" id="syslog-ssh-fail-msg" placeholder="…"></td></tr>
   <tr><td class="td-fixe">Interface passée à l'état down</td>
-    <td><input type="text" id="syslog-down-equip" placeholder="ex. R-Saignon"></td>
+    <td><input type="text" id="syslog-down-equip" placeholder="ex. Router-Saig"></td>
     <td><input type="text" id="syslog-down-time" placeholder="…"></td>
     <td><input type="text" id="syslog-down-msg" placeholder="…"></td></tr>
   <tr><td class="td-fixe">Interface repassée à l'état up</td>
-    <td><input type="text" id="syslog-up-equip" placeholder="ex. R-Saignon"></td>
+    <td><input type="text" id="syslog-up-equip" placeholder="ex. Router-Saig"></td>
     <td><input type="text" id="syslog-up-time" placeholder="…"></td>
     <td><input type="text" id="syslog-up-msg" placeholder="…"></td></tr>
 </table>

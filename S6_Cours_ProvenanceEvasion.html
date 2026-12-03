@@ -87,6 +87,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 .methodo-box .m-titre{font-family:'Roboto',sans-serif;font-weight:700;color:var(--bleu);font-size:13px;margin-bottom:10px;}
 .methodo-step{display:flex;align-items:flex-start;gap:12px;margin:8px 0;padding:8px 12px;background:var(--ciel-bg);border-radius:6px;}
 .methodo-num{background:var(--bleu);color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-family:'Roboto',sans-serif;font-weight:700;font-size:12px;flex-shrink:0;}
+.indice{display:block;font-size:11.5px;line-height:1.55;color:#1E3A5F;background:#f6fbed;border-left:3px solid #8BC34A;padding:5px 10px;margin:3px 0 8px;border-radius:0 4px 4px 0;}.indice b{color:#4a7a1a;}
 </style>
 </head>
 <body>
@@ -151,19 +152,24 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <p>Voici un extrait typique de <span class="badge-cmd">show ip route</span> sur le routeur du siège d'Apt :</p>
 
 <div class="cli">
-<span class="cm-titre">Routeur-Apt# show ip route</span>
+<span class="cm-titre">Router-Apt# show ip route</span>
 
 <span class="cm-out">Codes: C - connected, S - static, R - RIP, M - mobile, B - BGP
        D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
        * - candidate default, U - per-user static route</span>
 
-<span class="cm-com">C</span>    192.168.10.0/24 is directly connected, GigabitEthernet0/0.11  <span class="cm-com">← réseau local directement connecté</span>
-<span class="cm-com">C</span>    192.168.11.0/28 is directly connected, GigabitEthernet0/0.13
-<span class="cm-com">C</span>    192.168.12.0/28 is directly connected, GigabitEthernet0/0.14
-<span class="cm-com">C</span>    192.168.13.0/29 is directly connected, GigabitEthernet0/0.15
 <span class="cm-com">C</span>    10.0.0.0/30     is directly connected, Serial0/0/0            <span class="cm-com">← liaison WAN Apt—Roussillon</span>
-<span class="cm-val">S</span>    192.168.20.0/22 [1/0] via 10.0.0.2                           <span class="cm-com">← route statique vers Roussillon</span>
-<span class="cm-val">S</span>    192.168.30.0/22 [1/0] via 10.0.1.2                           <span class="cm-com">← route statique vers Saignon</span>
+<span class="cm-com">C</span>    10.0.0.4/30     is directly connected, Serial0/0/1            <span class="cm-com">← liaison WAN Apt—Saignon</span>
+<span class="cm-com">C</span>    192.168.11.0/26 is directly connected, GigabitEthernet0/0.11  <span class="cm-com">← réseau local directement connecté</span>
+<span class="cm-com">C</span>    192.168.13.0/28 is directly connected, GigabitEthernet0/0.13
+<span class="cm-com">C</span>    192.168.14.0/28 is directly connected, GigabitEthernet0/0.14
+<span class="cm-com">C</span>    192.168.15.0/28 is directly connected, GigabitEthernet0/0.15
+<span class="cm-val">S</span>    192.168.21.0/26 [1/0] via 10.0.0.2                           <span class="cm-com">← routes statiques vers Roussillon</span>
+<span class="cm-val">S</span>    192.168.22.0/25 [1/0] via 10.0.0.2
+<span class="cm-val">S</span>    192.168.23.0/28 [1/0] via 10.0.0.2
+<span class="cm-val">S</span>    192.168.24.0/28 [1/0] via 10.0.0.2
+<span class="cm-val">S</span>    192.168.31.0/26 [1/0] via 10.0.0.6                           <span class="cm-com">← routes statiques vers Saignon (extrait)</span>
+<span class="cm-val">S</span>    192.168.32.0/25 [1/0] via 10.0.0.6
 <span class="cm-out">S*   0.0.0.0/0 [1/0] via 203.0.113.1                              ← route par défaut (vers Internet)</span>
 </div>
 
@@ -172,7 +178,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <table class="data-table">
     <tr><th>Champ</th><th>Exemple</th><th>Signification</th></tr>
     <tr><td class="center"><strong>Code</strong></td><td class="center"><code>S</code></td><td class="left">Type de route : <strong>C</strong>=connectée, <strong>S</strong>=statique, <strong>R</strong>=RIP, <strong>O</strong>=OSPF…</td></tr>
-    <tr><td class="center"><strong>Réseau/masque</strong></td><td class="center"><code>192.168.20.0/22</code></td><td class="left">Réseau de destination avec son masque CIDR</td></tr>
+    <tr><td class="center"><strong>Réseau/masque</strong></td><td class="center"><code>192.168.21.0/26</code></td><td class="left">Réseau de destination avec son masque CIDR</td></tr>
     <tr><td class="center"><strong>[AD/métrique]</strong></td><td class="center"><code>[1/0]</code></td><td class="left">Distance administrative / métrique. Une route statique a AD=1 par défaut.</td></tr>
     <tr><td class="center"><strong>via</strong></td><td class="center"><code>via 10.0.0.2</code></td><td class="left">Adresse IP du prochain routeur (next-hop) à atteindre</td></tr>
   </table>
@@ -184,7 +190,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <textarea class="rep rep-sm" id="ex1-q1" placeholder="Il va consulter… L'entrée choisie sera… car…"></textarea>
   <label class="qlabel">Q1.2 — Que signifie "S* 0.0.0.0/0" dans la table de routage ? Dans quel cas cette entrée est-elle utilisée ?</label>
   <textarea class="rep rep-sm" id="ex1-q2" placeholder="Votre réponse…"></textarea>
-  <label class="qlabel">Q1.3 — Le réseau de Cucuron (192.168.40.0/22) n'apparaît pas encore dans la table. Qu'arrive-t-il à un paquet destiné à 192.168.41.10 (PC de Cucuron) ?</label>
+  <label class="qlabel">Q1.3 — Les réseaux de Cucuron (VLAN 41 à 44) n'apparaissent pas encore dans la table. Qu'arrive-t-il à un paquet destiné à 192.168.41.10 (PC de Cucuron) ?</label>
   <textarea class="rep rep-xs" id="ex1-q3" placeholder="Votre réponse…"></textarea>
 </div>
 
@@ -199,24 +205,24 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="cli">
 <span class="cm-titre">Variantes de show ip route</span>
 
-Routeur-Apt# <span class="cm-val">show ip route</span>                         <span class="cm-com">← affiche toute la table</span>
-Routeur-Apt# <span class="cm-val">show ip route 192.168.40.0</span>             <span class="cm-com">← cherche une route vers ce réseau</span>
-Routeur-Apt# <span class="cm-val">show ip route static</span>                   <span class="cm-com">← affiche uniquement les routes statiques</span>
-Routeur-Apt# <span class="cm-val">show ip route connected</span>                <span class="cm-com">← affiche uniquement les réseaux directement connectés</span>
+Router-Apt# <span class="cm-val">show ip route</span>                         <span class="cm-com">← affiche toute la table</span>
+Router-Apt# <span class="cm-val">show ip route 192.168.40.0</span>             <span class="cm-com">← cherche une route vers ce réseau</span>
+Router-Apt# <span class="cm-val">show ip route static</span>                   <span class="cm-com">← affiche uniquement les routes statiques</span>
+Router-Apt# <span class="cm-val">show ip route connected</span>                <span class="cm-com">← affiche uniquement les réseaux directement connectés</span>
 </div>
 
 <h2>2.2 <span class="badge-cmd">show interfaces</span> — état des interfaces</h2>
 <p>Une route ne peut être active que si l'interface correspondante est <strong>UP/UP</strong>. La commande <span class="badge-cmd">show interfaces</span> (ou <span class="badge-cmd">show ip interface brief</span>) permet de vérifier l'état physique et logique de chaque interface.</p>
 
 <div class="cli">
-<span class="cm-titre">Routeur-Apt# show ip interface brief</span>
+<span class="cm-titre">Router-Apt# show ip interface brief</span>
 
 <span class="cm-out">Interface              IP-Address      OK? Method Status                Protocol
 GigabitEthernet0/0     unassigned      YES unset  up                    up
-GigabitEthernet0/0.11  192.168.10.1    YES manual up                    up
-GigabitEthernet0/0.13  192.168.11.1    YES manual up                    up
+GigabitEthernet0/0.11  192.168.11.1    YES manual up                    up
+GigabitEthernet0/0.13  192.168.13.1    YES manual up                    up
 Serial0/0/0            10.0.0.1        YES manual up                    up</span>
-<span class="cm-prompt">Serial0/0/1            10.0.1.1        YES manual administratively down down</span>  <span class="cm-com">PROBLÈME !</span>
+<span class="cm-prompt">Serial0/0/1            10.0.0.5        YES manual administratively down down</span>  <span class="cm-com">PROBLÈME !</span>
 </div>
 
 <div class="attention">
@@ -229,13 +235,13 @@ Serial0/0/0            10.0.0.1        YES manual up                    up</span
 <div class="cli">
 <span class="cm-titre">Utilisation de ping étendu (depuis le routeur Cisco)</span>
 
-Routeur-Apt# <span class="cm-val">ping 192.168.41.10</span>
+Router-Apt# <span class="cm-val">ping 192.168.41.10</span>
 <span class="cm-out">Type escape sequence to abort.
 Sending 5, 100-byte ICMP Echos to 192.168.41.10, timeout is 2 seconds:
 .....</span>
 <span class="cm-prompt">Success rate is 0 percent (0/5)</span>     <span class="cm-com">← 0% = la destination est injoignable</span>
 
-Routeur-Apt# <span class="cm-val">ping 192.168.21.10</span>
+Router-Apt# <span class="cm-val">ping 192.168.21.10</span>
 <span class="cm-out">Type escape sequence to abort.
 Sending 5, 100-byte ICMP Echos to 192.168.21.10, timeout is 2 seconds:
 !!!!!</span>
@@ -245,10 +251,10 @@ Sending 5, 100-byte ICMP Echos to 192.168.21.10, timeout is 2 seconds:
 <div class="cli">
 <span class="cm-titre">Utilisation de traceroute</span>
 
-Routeur-Apt# <span class="cm-val">traceroute 192.168.31.10</span>
+Router-Apt# <span class="cm-val">traceroute 192.168.31.10</span>
 <span class="cm-out">Type escape sequence to abort.
 Tracing the route to 192.168.31.10
-  1 10.0.1.2 8 msec 4 msec 4 msec</span>
+  1 10.0.0.6 8 msec 4 msec 4 msec</span>
 <span class="cm-val">  2 192.168.31.10 12 msec 8 msec 8 msec</span>  <span class="cm-com">← 2 sauts, route valide ✓</span>
 </div>
 
@@ -276,7 +282,7 @@ PC-Personnel (192.168.21.10)  ──→  Switch Roussillon ──→  Routeur (1
                                                              │
   Paquet destiné à 192.168.41.5 (Cucuron)                  │ consulte sa table de routage
   → Le PC ne connaît pas ce réseau                          ↓
-  → Il envoie le paquet à sa GW : 192.168.21.1    Routeur route vers 10.0.2.2 (Cucuron)
+  → Il envoie le paquet à sa GW : 192.168.21.1    Routeur route vers 10.0.0.10 (Cucuron)
 </div>
 
 <h2>3.2 Vérifier et configurer la passerelle par défaut</h2>
@@ -286,14 +292,14 @@ PC-Personnel (192.168.21.10)  ──→  Switch Roussillon ──→  Routeur (1
   <div class="diag-card ok">
     <div class="dc-titre">Configuration correcte</div>
     <p>PC-Personnel-1 (Roussillon)<br>
-    IP : 192.168.21.10 / 255.255.255.0<br>
+    IP : 192.168.21.10 / 255.255.255.192<br>
     Passerelle : <strong>192.168.21.1</strong> ← sous-interface routeur</p>
     <p>→ Peut joindre tous les autres sites.</p>
   </div>
   <div class="diag-card ko">
     <div class="dc-titre">Erreur courante</div>
     <p>PC-Personnel-1 (Roussillon)<br>
-    IP : 192.168.21.10 / 255.255.255.0<br>
+    IP : 192.168.21.10 / 255.255.255.192<br>
     Passerelle : <strong>192.168.21.10</strong> ← adresse du PC lui-même !</p>
     <p>→ Ne peut pas quitter son réseau local.</p>
   </div>
@@ -353,9 +359,10 @@ PC-Personnel (192.168.21.10)  ──→  Switch Roussillon ──→  Routeur (1
   <div class="exercice-titre">Exercice 4 — Troubleshooting Provence Évasion</div>
   <label class="qlabel">Q4.1 — Un technicien d'Axentis constate qu'un PC de Saignon (192.168.31.15) ne peut pas pinguer un PC de Cucuron (192.168.41.12). Le PC de Saignon peut bien pinguer sa propre passerelle (192.168.31.1) et le site de Roussillon. Où cherchez-vous le problème en priorité ?</label>
   <textarea class="rep rep-md" id="ex4-q1" placeholder="Je vérifie d'abord… sur le routeur de…  parce que…"></textarea>
-  <label class="qlabel">Q4.2 — Sur le routeur de Cucuron, vous tapez <code>show ip route 192.168.30.0</code> et obtenez : <code>% Network not in table</code>. Qu'est-ce que cela signifie et que faut-il faire ?</label>
+  <label class="qlabel">Q4.2 — Sur le routeur de Cucuron, vous tapez <code>show ip route 192.168.31.0</code> et obtenez : <code>% Network not in table</code>. Qu'est-ce que cela signifie et que faut-il faire ?</label>
   <textarea class="rep rep-sm" id="ex4-q2" placeholder="Cela signifie que… Il faut ajouter la commande : ip route …"></textarea>
-  <label class="qlabel">Q4.3 — Proposez la commande complète à taper sur le routeur de Cucuron pour qu'il connaisse le réseau 192.168.30.0/22 de Saignon, sachant que l'adresse du routeur de Saignon côté WAN est 10.0.2.1.</label>
+  <label class="qlabel">Q4.3 — Proposez la commande complète à taper sur le routeur de Cucuron pour qu'il connaisse le VLAN Personnel de Saignon (192.168.31.0/26). Attention : Cucuron et Saignon ne sont pas reliés directement.</label>
+  <div class="indice"><b>Indice —</b> le next-hop est toujours un routeur <em>voisin</em>. Quel est le seul voisin de Cucuron, et quelle est son adresse sur la liaison Apt ↔ Cucuron ? Une seule commande pourrait-elle remplacer toutes ces routes ?</div>
   <textarea class="rep rep-xs" id="ex4-q3" placeholder="ip route …"></textarea>
 </div>
 
@@ -370,10 +377,10 @@ PC-Personnel (192.168.21.10)  ──→  Switch Roussillon ──→  Routeur (1
 <div class="cli">
 <span class="cm-titre">Configuration d'une route par défaut sur le routeur d'Apt</span>
 
-Routeur-Apt(config)# <span class="cm-val">ip route 0.0.0.0 0.0.0.0 203.0.113.1</span>   <span class="cm-com">← vers la passerelle Internet (FAI)</span>
+Router-Apt(config)# <span class="cm-val">ip route 0.0.0.0 0.0.0.0 203.0.113.1</span>   <span class="cm-com">← vers la passerelle Internet (FAI)</span>
 
 <span class="cm-com">Vérification :</span>
-Routeur-Apt# <span class="cm-val">show ip route</span>
+Router-Apt# <span class="cm-val">show ip route</span>
 <span class="cm-out">S*   0.0.0.0/0 [1/0] via 203.0.113.1</span>   <span class="cm-com">← le * indique que c'est la candidate par défaut</span>
 </div>
 
@@ -383,7 +390,7 @@ Routeur-Apt# <span class="cm-val">show ip route</span>
 <div class="cli">
 <span class="cm-titre">Route par défaut sur les sites secondaires (exemple : Roussillon)</span>
 
-Routeur-Roussillon(config)# <span class="cm-val">ip route 0.0.0.0 0.0.0.0 10.0.0.1</span>   <span class="cm-com">← next-hop = routeur d'Apt côté WAN</span>
+Router-Rous(config)# <span class="cm-val">ip route 0.0.0.0 0.0.0.0 10.0.0.1</span>   <span class="cm-com">← next-hop = routeur d'Apt côté WAN</span>
 </div>
 
 <div class="retenir">
@@ -391,15 +398,16 @@ Routeur-Roussillon(config)# <span class="cm-val">ip route 0.0.0.0 0.0.0.0 10.0.0
   <table class="data-table">
     <tr><th>Liaison</th><th>Réseau WAN</th><th>IP côté Apt</th><th>IP côté site distant</th></tr>
     <tr><td class="center"><span class="badge-site">Apt</span> ↔ <span class="badge-site">Roussillon</span></td><td class="center">10.0.0.0/30</td><td class="center">10.0.0.1</td><td class="center">10.0.0.2</td></tr>
-    <tr><td class="center"><span class="badge-site">Apt</span> ↔ <span class="badge-site">Saignon</span></td><td class="center">10.0.1.0/30</td><td class="center">10.0.1.1</td><td class="center">10.0.1.2</td></tr>
-    <tr><td class="center"><span class="badge-site">Apt</span> ↔ <span class="badge-site">Cucuron</span></td><td class="center">10.0.2.0/30</td><td class="center">10.0.2.1</td><td class="center">10.0.2.2</td></tr>
+    <tr><td class="center"><span class="badge-site">Apt</span> ↔ <span class="badge-site">Saignon</span></td><td class="center">10.0.0.4/30</td><td class="center">10.0.0.5</td><td class="center">10.0.0.6</td></tr>
+    <tr><td class="center"><span class="badge-site">Apt</span> ↔ <span class="badge-site">Cucuron</span></td><td class="center">10.0.0.8/30</td><td class="center">10.0.0.9</td><td class="center">10.0.0.10</td></tr>
   </table>
 </div>
 
 <div class="exercice">
   <div class="exercice-titre">Exercice 5 — Routage complet des 4 sites</div>
-  <label class="qlabel">Q5.1 — Écrivez toutes les routes statiques à configurer sur le routeur d'Apt pour qu'il connaisse les réseaux de Roussillon (192.168.20.0/22), Saignon (192.168.30.0/22) et Cucuron (192.168.40.0/22).</label>
-  <textarea class="rep rep-md" id="ex5-q1" placeholder="ip route 192.168.20.0 255.255.252.0 …&#10;ip route 192.168.30.0 …&#10;ip route 192.168.40.0 …"></textarea>
+  <label class="qlabel">Q5.1 — Écrivez les routes statiques à configurer sur le routeur d'Apt pour qu'il connaisse les réseaux de Roussillon (VLAN 21 à 24), Saignon (VLAN 31 à 34 et 36) et Cucuron (VLAN 41 à 44).</label>
+  <div class="indice"><b>Indice —</b> une route par VLAN fonctionne toujours. Pour Cucuron, une seule route résumée suffit : cherchez le préfixe le plus long (le réseau le plus petit) qui commence en 192.168.40.0 et contient encore 192.168.44.0. Un /22 suffit-il ? Pourquoi ce résumé est-il impossible pour Roussillon sans englober des adresses de Saignon ?</div>
+  <textarea class="rep rep-md" id="ex5-q1" placeholder="ip route 192.168.21.0 255.255.255.192 10.0.0.2&#10;ip route 192.168.22.0 …&#10;…&#10;ip route 192.168.40.0 … 10.0.0.10"></textarea>
   <label class="qlabel">Q5.2 — Écrivez la route par défaut à configurer sur le routeur de Saignon pour qu'il puisse atteindre Internet via Apt.</label>
   <textarea class="rep rep-xs" id="ex5-q2" placeholder="ip route …"></textarea>
   <label class="qlabel">Q5.3 — Un PC de Roussillon pingue un PC de Cucuron. Listez, dans l'ordre, les routeurs traversés par le paquet aller.</label>

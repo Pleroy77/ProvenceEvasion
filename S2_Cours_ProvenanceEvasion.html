@@ -88,6 +88,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 .plan-global .td-vlan{font-family:'Roboto',sans-serif;font-weight:700;color:var(--bleu);}
 .badge-vlan{background:#e8f4fd;color:var(--bleu);border-radius:3px;padding:2px 8px;font-size:11px;font-weight:700;display:inline-block;margin:1px 2px;}
 .badge-site{display:inline-block;background:var(--marine);color:#fff;border-radius:4px;padding:2px 8px;font-size:11px;font-weight:600;margin:1px 2px;}
+.indice{display:block;font-size:11.5px;line-height:1.55;color:#1E3A5F;background:#f6fbed;border-left:3px solid #8BC34A;padding:5px 10px;margin:3px 0 8px;border-radius:0 4px 4px 0;}.indice b{color:#4a7a1a;}
 </style>
 </head>
 <body>
@@ -274,9 +275,15 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   </tr>
 </table>
 
+<div class="retenir">
+  <div class="retenir-titre">Règle de dimensionnement Axentis</div>
+  <p><strong>1.</strong> Pour chaque VLAN, on part du besoin <em>prévu à 3 ans</em>, multiplié par 1,5, et on prend le plus petit préfixe qui le couvre.</p>
+  <p><strong>2.</strong> Un même type de VLAN reçoit <strong>le même préfixe sur tous les sites</strong> : on garde le plus grand obtenu. C'est pourquoi tous les VLAN Personnel sont en /26, même à Cucuron qui n'a que 5 postes.</p>
+</div>
+
 <h2>3.2 Site d'Apt — Siège administratif</h2>
 <p>Le siège héberge la direction, la comptabilité, le service RH et les serveurs centraux (DNS, fichiers, NVR caméras, VPN). C'est le site le plus critique.</p>
-<p><strong>Équipements :</strong> 15 postes fixes permanents, 1 serveur NAS, 1 serveur DNS/DHCP, enregistreur vidéo NVR, routeur principal, switch manageable 24 ports.</p>
+<p><strong>Équipements :</strong> 15 postes fixes permanents (25 prévus d'ici 3 ans), 1 serveur NAS, 1 serveur DNS/DHCP, enregistreur vidéo NVR, routeur principal, switch manageable 24 ports.</p>
 
 <table class="plan-global">
   <tr>
@@ -307,7 +314,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <h2>3.3 Site de Saignon — Domaine de Saignon</h2>
 <p>Le Domaine de Saignon est le plus grand site en capacité (90 personnes). Il dispose d'une salle de séminaires d'entreprise avec des besoins réseau spécifiques. C'est le seul site à avoir 4 VLANs.</p>
-<p><strong>Équipements :</strong> 10 postes personnel permanents, 25 appareils clients WiFi estimés en haute saison, 6 caméras IP, salle séminaire 20 postes, switch manageable 24 ports, 2 AP WiFi.</p>
+<p><strong>Équipements :</strong> 10 postes personnel permanents, 40 appareils clients WiFi estimés en haute saison, 6 caméras IP, salle séminaire 20 postes (30 prévus), switch manageable 24 ports, 2 AP WiFi.</p>
 
 <table class="plan-global">
   <tr>
@@ -334,7 +341,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <h2>3.4 Site de Cucuron — Camping l'Étang</h2>
 <p>Le Camping l'Étang est un site de glamping haut de gamme plus compact. Il dispose de moins de personnel permanent mais accueille une clientèle importante en saison.</p>
-<p><strong>Équipements :</strong> 5 postes personnel permanents, 20 appareils clients WiFi estimés, 2 caméras IP, switch manageable 16 ports, 1 AP WiFi.</p>
+<p><strong>Équipements :</strong> 5 postes personnel permanents, 25 appareils clients WiFi estimés, 2 caméras IP, switch manageable 16 ports, 1 AP WiFi.</p>
 
 <table class="plan-global">
   <tr>

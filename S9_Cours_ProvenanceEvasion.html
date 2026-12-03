@@ -97,6 +97,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 .badge-permit{background:#e8f5e9;color:#2e7d32;border-radius:3px;padding:2px 8px;font-size:11px;font-weight:700;display:inline-block;margin:1px 2px;}
 .badge-deny{background:#fce4ec;color:#c62828;border-radius:3px;padding:2px 8px;font-size:11px;font-weight:700;display:inline-block;margin:1px 2px;}
 .badge-acl{display:inline-block;background:var(--marine);color:#fff;border-radius:4px;padding:2px 8px;font-size:11px;font-weight:600;margin:1px 2px;}
+.indice{display:block;font-size:11.5px;line-height:1.55;color:#1E3A5F;background:#f6fbed;border-left:3px solid #8BC34A;padding:5px 10px;margin:3px 0 8px;border-radius:0 4px 4px 0;}.indice b{color:#4a7a1a;}
 </style>
 </head>
 <body>
@@ -129,7 +130,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     <tr class="tr-odd"><td class="td-check"><span class="chk-off">☐</span></td><td class="td-code">C07</td><td>Réaliser des maquettes et prototypes</td></tr>
     <tr class="tr-even"><td class="td-check"><span class="chk-off">☐</span></td><td class="td-code">C11</td><td>Maintenir un système électronique ou réseau</td></tr>
     <tr><td class="tr-bloc" colspan="3">Bloc 2 – Installation et maintenance de réseaux informatiques (U3)</td></tr>
-    <tr class="tr-odd"><td class="td-check"><span class="chk-off">☐</span></td><td class="td-code">C06</td><td>Valider la conformité d'une installation</td></tr>
+    <tr class="tr-odd"><td class="td-check"><span class="chk-on">☑</span></td><td class="td-code">C06</td><td>Valider la conformité d'une installation</td></tr>
     <tr class="tr-even"><td class="td-check"><span class="chk-on">☑</span></td><td class="td-code">C09</td><td>Installer les éléments d'un système informatique</td></tr>
     <tr class="tr-odd"><td class="td-check"><span class="chk-on">☑</span></td><td class="td-code">C10</td><td>Exploiter un réseau informatique</td></tr>
     <tr><td class="tr-bloc" colspan="3">Bloc 3 – Études et développement électronique et informatique (U4)</td></tr>
@@ -217,11 +218,11 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <table class="data-table">
   <tr><th>VLAN</th><th>Réseau</th><th>Masque</th><th>Wildcard</th><th>Usage</th></tr>
-  <tr><td class="center">VLAN 21</td><td class="center">172.16.21.0/24</td><td class="center">255.255.255.0</td><td class="center">0.0.0.255</td><td class="left">Personnel hôtel</td></tr>
-  <tr><td class="center">VLAN 22</td><td class="center">172.16.22.0/24</td><td class="center">255.255.255.0</td><td class="center">0.0.0.255</td><td class="left">Direction</td></tr>
-  <tr><td class="center">VLAN 23</td><td class="center">172.16.23.0/24</td><td class="center">255.255.255.0</td><td class="center">0.0.0.255</td><td class="left">Caméras IP</td></tr>
-  <tr><td class="center">VLAN 24</td><td class="center">172.16.24.0/24</td><td class="center">255.255.255.0</td><td class="center">0.0.0.255</td><td class="left">WiFi clients</td></tr>
-  <tr><td class="center">VLAN 10</td><td class="center">172.16.10.0/24</td><td class="center">255.255.255.0</td><td class="center">0.0.0.255</td><td class="left">Serveurs siège Apt</td></tr>
+  <tr><td class="center">VLAN 21</td><td class="center">192.168.21.0/26</td><td class="center">255.255.255.192</td><td class="center">0.0.0.63</td><td class="left">Personnel hôtel</td></tr>
+  <tr><td class="center">VLAN 24</td><td class="center">192.168.24.0/28</td><td class="center">255.255.255.240</td><td class="center">0.0.0.15</td><td class="left">Administration</td></tr>
+  <tr><td class="center">VLAN 23</td><td class="center">192.168.23.0/28</td><td class="center">255.255.255.240</td><td class="center">0.0.0.15</td><td class="left">Caméras IP</td></tr>
+  <tr><td class="center">VLAN 22</td><td class="center">192.168.22.0/25</td><td class="center">255.255.255.128</td><td class="center">0.0.0.127</td><td class="left">WiFi clients</td></tr>
+  <tr><td class="center">VLAN 15</td><td class="center">192.168.15.0/28</td><td class="center">255.255.255.240</td><td class="center">0.0.0.15</td><td class="left">Serveurs siège Apt</td></tr>
 </table>
 
 <hr class="sep">
@@ -233,33 +234,33 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="cli"><span class="cm-titre">! Créer une ACL standard nommée</span>
 <span class="cm-prompt">Router(config)#</span> ip access-list standard <span class="cm-val">NOM-ACL</span>
-<span class="cm-prompt">Router(config-std-nacl)#</span> <span class="cm-val">permit</span> 172.16.22.0 0.0.0.255   <span class="cm-com">! autoriser VLAN Direction</span>
-<span class="cm-prompt">Router(config-std-nacl)#</span> <span class="cm-val">deny</span>   172.16.24.0 0.0.0.255   <span class="cm-com">! bloquer VLAN WiFi clients</span>
+<span class="cm-prompt">Router(config-std-nacl)#</span> <span class="cm-val">permit</span> 192.168.24.0 0.0.0.15   <span class="cm-com">! autoriser VLAN Administration</span>
+<span class="cm-prompt">Router(config-std-nacl)#</span> <span class="cm-val">deny</span>   192.168.22.0 0.0.0.127   <span class="cm-com">! bloquer VLAN WiFi clients</span>
 <span class="cm-prompt">Router(config-std-nacl)#</span> <span class="cm-val">permit</span> any                   <span class="cm-com">! autoriser le reste</span>
 
 <span class="cm-titre">! Appliquer sur une interface (sens IN = paquets entrant dans le routeur)</span>
-<span class="cm-prompt">Router(config)#</span> interface GigabitEthernet0/0.24
+<span class="cm-prompt">Router(config)#</span> interface GigabitEthernet0/0.22
 <span class="cm-prompt">Router(config-subif)#</span> ip access-group <span class="cm-val">NOM-ACL</span> in</div>
 
 <h2>4.2 ACL étendue nommée</h2>
 
 <div class="cli"><span class="cm-titre">! Créer une ACL étendue nommée</span>
 <span class="cm-prompt">Router(config)#</span> ip access-list extended <span class="cm-val">NOM-ACL-EXT</span>
-<span class="cm-prompt">Router(config-ext-nacl)#</span> <span class="cm-val">deny</span> ip 172.16.24.0 0.0.0.255 172.16.10.0 0.0.0.255
+<span class="cm-prompt">Router(config-ext-nacl)#</span> <span class="cm-val">deny</span> ip 192.168.22.0 0.0.0.127 192.168.15.0 0.0.0.15
                                                 <span class="cm-com">! bloquer WiFi → serveurs</span>
-<span class="cm-prompt">Router(config-ext-nacl)#</span> <span class="cm-val">deny</span> ip 172.16.23.0 0.0.0.255 any
+<span class="cm-prompt">Router(config-ext-nacl)#</span> <span class="cm-val">deny</span> ip 192.168.23.0 0.0.0.15 any
                                                 <span class="cm-com">! isoler caméras</span>
 <span class="cm-prompt">Router(config-ext-nacl)#</span> <span class="cm-val">permit</span> ip any any
                                                 <span class="cm-com">! autoriser tout le reste</span>
 
-<span class="cm-titre">! Appliquer sur l'interface source (sous-interface VLAN 24)</span>
-<span class="cm-prompt">Router(config)#</span> interface GigabitEthernet0/0.24
+<span class="cm-titre">! Appliquer sur l'interface source (sous-interface VLAN 22)</span>
+<span class="cm-prompt">Router(config)#</span> interface GigabitEthernet0/0.22
 <span class="cm-prompt">Router(config-subif)#</span> ip access-group <span class="cm-val">NOM-ACL-EXT</span> in</div>
 
 <h2>4.3 Vérification des ACL</h2>
 
 <div class="cli"><span class="cm-prompt">Router#</span> show access-lists                  <span class="cm-com">! liste toutes les ACL et compteurs</span>
-<span class="cm-prompt">Router#</span> show ip interface GigabitEthernet0/0.24  <span class="cm-com">! ACL appliquée ?</span>
+<span class="cm-prompt">Router#</span> show ip interface GigabitEthernet0/0.22  <span class="cm-com">! ACL appliquée ?</span>
 <span class="cm-prompt">Router#</span> show running-config | include access   <span class="cm-com">! config ACL dans la running</span></div>
 
 <div class="retenir">
@@ -280,8 +281,8 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <table class="regle-table">
   <tr><th>#</th><th>Règle</th><th>Action</th><th>Commentaire</th></tr>
-  <tr><td class="center">1</td><td class="td-code">deny ip 172.16.24.0 0.0.0.255 172.16.10.0 0.0.0.255</td><td class="td-deny">DENY</td><td>WiFi → Serveurs : bloqué</td></tr>
-  <tr><td class="center">2</td><td class="td-code">deny ip 172.16.23.0 0.0.0.255 any</td><td class="td-deny">DENY</td><td>Caméras → partout : isolées</td></tr>
+  <tr><td class="center">1</td><td class="td-code">deny ip 192.168.22.0 0.0.0.127 192.168.15.0 0.0.0.15</td><td class="td-deny">DENY</td><td>WiFi → Serveurs : bloqué</td></tr>
+  <tr><td class="center">2</td><td class="td-code">deny ip 192.168.23.0 0.0.0.15 any</td><td class="td-deny">DENY</td><td>Caméras → partout : isolées</td></tr>
   <tr><td class="center">3</td><td class="td-code">permit ip any any</td><td class="td-permit">PERMIT</td><td>Tout le reste : autorisé</td></tr>
   <tr><td class="center">—</td><td class="td-code">(implicit deny any any)</td><td class="td-deny">DENY</td><td>Ajouté automatiquement</td></tr>
 </table>
@@ -298,9 +299,9 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="mise-en-situation">
   <strong>Cahier des charges sécurité — Laurent Ferracci :</strong>
   <ul>
-    <li>Les <strong>clients WiFi</strong> (VLAN 24) ne doivent pas accéder aux serveurs internes (VLAN 10, siège Apt).</li>
+    <li>Les <strong>clients WiFi</strong> (VLAN 22) ne doivent pas accéder aux serveurs internes (VLAN 15, siège Apt).</li>
     <li>Les <strong>caméras IP</strong> (VLAN 23) doivent être totalement isolées — elles ne peuvent communiquer qu'avec le serveur de surveillance dédié.</li>
-    <li>La <strong>comptabilité</strong> (VLAN 22, direction) est accessible uniquement depuis le VLAN direction local et le siège.</li>
+    <li>Le VLAN <strong>Administration</strong> (VLAN 24, postes d'administration réseau) n'est accessible que depuis lui-même et le siège.</li>
     <li>Le personnel (VLAN 21) peut accéder aux services réseau normaux (fichiers, DNS, imprimantes).</li>
   </ul>
 </div>
@@ -309,12 +310,12 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <table class="regle-table">
   <tr><th>Source</th><th>Destination</th><th>Protocole</th><th>Décision</th><th>Justification</th></tr>
-  <tr><td>VLAN 24 (WiFi)</td><td>VLAN 10 (Serveurs)</td><td>IP (tout)</td><td class="td-deny">DENY</td><td>Clients non autorisés sur le SI</td></tr>
-  <tr><td>VLAN 24 (WiFi)</td><td>Internet (passerelle)</td><td>IP (tout)</td><td class="td-permit">PERMIT</td><td>Navigation web des clients</td></tr>
+  <tr><td>VLAN 22 (WiFi)</td><td>VLAN 15 (Serveurs)</td><td>IP (tout)</td><td class="td-deny">DENY</td><td>Clients non autorisés sur le SI</td></tr>
+  <tr><td>VLAN 22 (WiFi)</td><td>Internet (passerelle)</td><td>IP (tout)</td><td class="td-permit">PERMIT</td><td>Navigation web des clients</td></tr>
   <tr><td>VLAN 23 (Caméras)</td><td>Tout réseau interne</td><td>IP (tout)</td><td class="td-deny">DENY</td><td>Isolation des IoT non maîtrisés</td></tr>
-  <tr><td>VLAN 22 (Direction)</td><td>VLAN 10 (Serveurs)</td><td>IP (tout)</td><td class="td-permit">PERMIT</td><td>Accès légitimes direction</td></tr>
-  <tr><td>VLAN 21 (Personnel)</td><td>VLAN 10 (Serveurs)</td><td>TCP 445</td><td class="td-permit">PERMIT</td><td>Accès partages réseau SMB</td></tr>
-  <tr><td>VLAN 21 (Personnel)</td><td>VLAN 10 (Serveurs)</td><td>TCP 22</td><td class="td-deny">DENY</td><td>SSH réservé aux admins</td></tr>
+  <tr><td>VLAN 24 (Administration)</td><td>VLAN 15 (Serveurs)</td><td>IP (tout)</td><td class="td-permit">PERMIT</td><td>Accès légitimes administration</td></tr>
+  <tr><td>VLAN 21 (Personnel)</td><td>VLAN 15 (Serveurs)</td><td>TCP 445</td><td class="td-permit">PERMIT</td><td>Accès partages réseau SMB</td></tr>
+  <tr><td>VLAN 21 (Personnel)</td><td>VLAN 15 (Serveurs)</td><td>TCP 22</td><td class="td-deny">DENY</td><td>SSH réservé aux admins</td></tr>
 </table>
 
 <h2>6.2 Choix ACL standard ou étendue ?</h2>
@@ -333,9 +334,9 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="exercice">
   <div class="exercice-titre">Exercice 1 — Wildcard mask</div>
-  <label class="qlabel">Q1.1 — Donnez le wildcard mask correspondant au réseau 172.16.21.0/24 :</label>
+  <label class="qlabel">Q1.1 — Donnez le wildcard mask correspondant au réseau 192.168.21.0/26 :</label>
   <textarea class="rep rep-xs" id="ex1-q1" placeholder="Votre réponse…"></textarea>
-  <label class="qlabel">Q1.2 — Pour filtrer uniquement l'hôte 172.16.22.5 (le PC du directeur), quel wildcard utilisez-vous ? Et quelle syntaxe Cisco courte peut-on utiliser ?</label>
+  <label class="qlabel">Q1.2 — Pour filtrer uniquement l'hôte 192.168.24.5 (le PC d'administration), quel wildcard utilisez-vous ? Et quelle syntaxe Cisco courte peut-on utiliser ?</label>
   <textarea class="rep rep-sm" id="ex1-q2" placeholder="Wildcard : …  /  Syntaxe courte : …"></textarea>
   <label class="qlabel">Q1.3 — Que signifie la règle <code>permit any</code> dans une ACL standard ? Quel wildcard cela implique-t-il ?</label>
   <textarea class="rep rep-sm" id="ex1-q3" placeholder="Votre réponse…"></textarea>
@@ -346,8 +347,8 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <p>Voici une ACL étendue pour Roussillon. Deux règles sont dans le mauvais ordre.</p>
   <div class="cli">ip access-list extended ROUSSILLON-SEC
  permit ip any any
- deny ip 172.16.24.0 0.0.0.255 172.16.10.0 0.0.0.255
- deny ip 172.16.23.0 0.0.0.255 any</div>
+ deny ip 192.168.22.0 0.0.0.127 192.168.15.0 0.0.0.15
+ deny ip 192.168.23.0 0.0.0.15 any</div>
   <label class="qlabel">Q2.1 — Quel est le problème avec cet ordre ? Que se passe-t-il en pratique ?</label>
   <textarea class="rep rep-sm" id="ex2-q1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q2.2 — Réécrivez l'ACL avec le bon ordre des règles :</label>
@@ -356,9 +357,9 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="exercice">
   <div class="exercice-titre">Exercice 3 — ACL étendue et protocoles</div>
-  <label class="qlabel">Q3.1 — Écrivez la règle ACL étendue qui bloque tout accès SSH (TCP port 22) depuis le VLAN WiFi (172.16.24.0/24) vers n'importe quelle destination :</label>
+  <label class="qlabel">Q3.1 — Écrivez la règle ACL étendue qui bloque tout accès SSH (TCP port 22) depuis le VLAN WiFi (192.168.22.0/25) vers n'importe quelle destination :</label>
   <textarea class="rep rep-sm" id="ex3-q1" placeholder="deny tcp …"></textarea>
-  <label class="qlabel">Q3.2 — Écrivez la règle qui autorise le VLAN Direction (172.16.22.0/24) à accéder au serveur de fichiers (172.16.10.50) sur le port SMB (TCP 445) :</label>
+  <label class="qlabel">Q3.2 — Écrivez la règle qui autorise le VLAN Administration (192.168.24.0/28) à accéder au serveur de fichiers (192.168.15.4) sur le port SMB (TCP 445) :</label>
   <textarea class="rep rep-sm" id="ex3-q2" placeholder="permit tcp …"></textarea>
   <label class="qlabel">Q3.3 — Sur quelle interface du routeur (et dans quel sens) appliqueriez-vous l'ACL étendue qui bloque les clients WiFi vers les serveurs ? Justifiez.</label>
   <textarea class="rep rep-sm" id="ex3-q3" placeholder="Interface : …  Sens : IN / OUT  /  Justification : …"></textarea>
@@ -366,7 +367,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="exercice">
   <div class="exercice-titre">Exercice 4 — Analyse de politique</div>
-  <label class="qlabel">Q4.1 — Laurent Ferracci demande : « Je veux que mes caméras IP ne puissent envoyer des données qu'au serveur de vidéosurveillance (172.16.10.20), et à personne d'autre. » Rédigez les deux règles ACL nécessaires (dans le bon ordre) :</label>
+  <label class="qlabel">Q4.1 — Laurent Ferracci demande : « Je veux que mes caméras IP ne puissent envoyer des données qu'au serveur de vidéosurveillance (192.168.13.3), et à personne d'autre. » Rédigez les deux règles ACL nécessaires (dans le bon ordre) :</label>
   <textarea class="rep rep-md" id="ex4-q1" placeholder="Règle 1 : permit …&#10;Règle 2 : deny …"></textarea>
   <label class="qlabel">Q4.2 — Après avoir configuré une ACL, vous tapez <code>show access-lists</code> et vous voyez que tous les compteurs de paquets sont à 0. Qu'est-ce que cela signifie ? Deux hypothèses possibles ?</label>
   <textarea class="rep rep-md" id="ex4-q2" placeholder="Hypothèse 1 : …&#10;Hypothèse 2 : …"></textarea>

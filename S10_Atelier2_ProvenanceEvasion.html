@@ -90,6 +90,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 .dossier-table td.td-fixe{font-family:'Roboto',sans-serif;font-weight:600;color:var(--marine);}
 .approf{background:#fff8f0;border:2px solid var(--orange);border-radius:8px;padding:14px 16px;margin:16px 0;}
 .approf-titre{font-family:'Roboto',sans-serif;font-weight:700;color:var(--orange);margin-bottom:10px;font-size:13px;}
+.indice{display:block;font-size:11.5px;line-height:1.55;color:#1E3A5F;background:#f6fbed;border-left:3px solid #8BC34A;padding:5px 10px;margin:3px 0 8px;border-radius:0 4px 4px 0;}.indice b{color:#4a7a1a;}
 </style>
 </head>
 <body>
@@ -139,13 +140,13 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>1. Contexte — pourquoi chiffrer aussi la liaison inter-sites</h1>
 
 <div class="mise-en-situation">
-  <strong>Mise en situation :</strong> En Atelier 1, vous avez sécurisé l'administration locale des 8 équipements grâce à SSH. Mais la communication entre les VLANs d'Administration d'Apt et de Roussillon transite par la liaison WAN inter-sites établie en S5-S6 — une liaison qui, dans un déploiement réel, traverserait Internet via les box des opérateurs. Aujourd'hui, vous allez chiffrer cette liaison grâce à un tunnel <strong>VPN IPsec site-à-site</strong> entre les routeurs R-Apt et R-Roussillon. En fin de séance, vous compléterez la <strong>Section 11 du dossier de déploiement</strong>.
+  <strong>Mise en situation :</strong> En Atelier 1, vous avez sécurisé l'administration locale des 8 équipements grâce à SSH. Mais la communication entre les VLANs d'Administration d'Apt et de Roussillon transite par la liaison WAN inter-sites établie en S5-S6 — une liaison qui, dans un déploiement réel, traverserait Internet via les box des opérateurs. Aujourd'hui, vous allez chiffrer cette liaison grâce à un tunnel <strong>VPN IPsec site-à-site</strong> entre les routeurs Router-Apt et Router-Rous. En fin de séance, vous compléterez la <strong>Section 11 du dossier de déploiement</strong>.
 </div>
 
 <div class="retenir">
   <div class="retenir-titre">Objectifs de l'Atelier 2</div>
   <ul>
-    <li>Identifier les interfaces WAN de R-Apt et R-Roussillon utilisées comme extrémités du tunnel</li>
+    <li>Identifier les interfaces WAN de Router-Apt et Router-Rous utilisées comme extrémités du tunnel</li>
     <li>Configurer la Phase 1 ISAKMP/IKE (politique de sécurité + clé pré-partagée) sur les deux routeurs</li>
     <li>Configurer la Phase 2 IPsec (transform-set, ACL de trafic intéressant, crypto map) sur les deux routeurs</li>
     <li>Appliquer la crypto map sur l'interface WAN de chaque routeur</li>
@@ -156,7 +157,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="consigne">
-  <strong>Consigne :</strong> Ouvrez votre fichier <strong>PE_Complet_S10_Atelier1.pkt</strong> (créé en Atelier 1). Sauvegardez-le immédiatement sous le nouveau nom <strong>PE_Complet_S10_Atelier2.pkt</strong> avant toute modification.
+  <strong>Consigne :</strong> Ouvrez votre fichier <strong>PE_S10A1_[Nom]_[Prenom].pkt</strong> (créé en Atelier 1). Sauvegardez-le immédiatement sous le nouveau nom <strong>PE_S10A2_[Nom]_[Prenom].pkt</strong> avant toute modification.
 </div>
 
 <hr class="sep">
@@ -168,7 +169,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <div class="sch-titre">Schéma — Tunnel VPN IPsec site-à-site Apt ↔ Roussillon</div>
    [ LAN Apt — VLAN Admin 192.168.14.0/28 ]              [ LAN Roussillon — VLAN Admin 192.168.24.0/28 ]
                     │                                                    │
-              [ R-Apt ] ── interface WAN ═══ Tunnel IPsec ═══ interface WAN ── [ R-Roussillon ]
+              [ Router-Apt ] ── interface WAN ═══ Tunnel IPsec ═══ interface WAN ── [ Router-Rous ]
                                   (Phase 1 ISAKMP/IKE puis Phase 2 IPsec
                                    ACL trafic intéressant : VLAN Admin Apt ↔ VLAN Admin Roussillon
                                    crypto map appliquée sur chaque interface WAN)
@@ -178,11 +179,12 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="exercice">
   <div class="exercice-titre">Exercice — Retrouvez vos adresses WAN</div>
-  <label class="qlabel">Sur R-Apt, exécutez <code>show ip interface brief</code>. Identifiez l'interface qui relie le routeur vers Roussillon (liaison WAN inter-sites établie en S5-S6) et notez son adresse IP et son nom (ex. Serial0/0/0, GigabitEthernet0/1...) :</label>
+  <label class="qlabel">Sur Router-Apt, exécutez <code>show ip interface brief</code>. Identifiez l'interface qui relie le routeur vers Roussillon (liaison WAN inter-sites établie en S5-S6) et notez son adresse IP et son nom (ex. Serial0/0/0, GigabitEthernet0/1...) :</label>
   <textarea class="rep rep-sm" id="ex2-wan-apt" placeholder="Interface : … — Adresse IP : …"></textarea>
-  <label class="qlabel">Sur R-Roussillon, faites de même pour l'interface WAN qui le relie vers Apt :</label>
+  <label class="qlabel">Sur Router-Rous, faites de même pour l'interface WAN qui le relie vers Apt :</label>
   <textarea class="rep rep-sm" id="ex2-wan-rou" placeholder="Interface : … — Adresse IP : …"></textarea>
   <label class="qlabel">Q2.1 — Pour configurer le tunnel, c'est l'adresse de l'interface WAN du routeur distant qui sert de « peer ». Pourquoi utilise-t-on l'adresse WAN et non l'adresse de la passerelle LAN (192.168.x4.1) ?</label>
+  <div class="indice"><b>Indice —</b> les adresses privées des VLAN (192.168.x.x) ne sont joignables qu'une fois le tunnel monté ; l'adresse WAN, elle, est toujours joignable directement.</div>
   <textarea class="rep rep-sm" id="ex2-q1" placeholder="Votre réponse…"></textarea>
 </div>
 
@@ -205,11 +207,11 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">Exercice — Phase 1 sur R-Apt et R-Roussillon</div>
-  <label class="qlabel">Écrivez la configuration complète de la Phase 1 sur <strong>R-Apt</strong> (la clé pré-partagée est <code>ProvenceVPN2026!</code>, le peer est l'adresse WAN de R-Roussillon que vous avez notée en partie 2) :</label>
-  <textarea class="rep rep-lg" id="ex3-cmd-apt" placeholder="R-Apt(config)# crypto isakmp policy 10&#10;…"></textarea>
-  <label class="qlabel">Écrivez la configuration complète et symétrique de la Phase 1 sur <strong>R-Roussillon</strong> (peer = adresse WAN de R-Apt) :</label>
-  <textarea class="rep rep-lg" id="ex3-cmd-rou" placeholder="R-Roussillon(config)# crypto isakmp policy 10&#10;…"></textarea>
+  <div class="exercice-titre">Exercice — Phase 1 sur Router-Apt et Router-Rous</div>
+  <label class="qlabel">Écrivez la configuration complète de la Phase 1 sur <strong>Router-Apt</strong> (la clé pré-partagée est <code>ProvenceVPN2026!</code>, le peer est l'adresse WAN de Router-Rous que vous avez notée en partie 2) :</label>
+  <textarea class="rep rep-lg" id="ex3-cmd-apt" placeholder="Router-Apt(config)# crypto isakmp policy 10&#10;…"></textarea>
+  <label class="qlabel">Écrivez la configuration complète et symétrique de la Phase 1 sur <strong>Router-Rous</strong> (peer = adresse WAN de Router-Apt) :</label>
+  <textarea class="rep rep-lg" id="ex3-cmd-rou" placeholder="Router-Rous(config)# crypto isakmp policy 10&#10;…"></textarea>
   <label class="qlabel">Q3.1 — Pourquoi les paramètres <code>encryption</code>, <code>hash</code> et <code>group</code> doivent-ils être identiques sur les deux routeurs ? Que se passe-t-il si ce n'est pas le cas ?</label>
   <textarea class="rep rep-sm" id="ex3-q1" placeholder="Votre réponse…"></textarea>
 </div>
@@ -221,29 +223,30 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <p>La phase 2 définit comment chiffrer les données utilisateur, et surtout <strong>quel trafic</strong> doit transiter dans le tunnel. Pour cet atelier, seul le trafic entre les VLANs d'Administration d'Apt (192.168.14.0/28) et de Roussillon (192.168.24.0/28) sera considéré comme « intéressant » et donc chiffré.</p>
 
-<div class="cli"><span class="cm-titre"># Phase 2 IPsec — squelette de configuration sur R-Apt</span>
-<span class="cm-prompt">R-Apt(config)#</span> access-list 110 permit ip 192.168.14.0 0.0.0.15 192.168.24.0 0.0.0.15
-<span class="cm-prompt">R-Apt(config)#</span> crypto ipsec transform-set TS-PE esp-aes esp-sha-hmac
-<span class="cm-prompt">R-Apt(config)#</span> crypto map CMAP-PE 10 ipsec-isakmp
-<span class="cm-prompt">R-Apt(config-crypto-map)#</span> set peer <span class="cm-val">&lt;adresse WAN R-Roussillon&gt;</span>
-<span class="cm-prompt">R-Apt(config-crypto-map)#</span> set transform-set TS-PE
-<span class="cm-prompt">R-Apt(config-crypto-map)#</span> match address 110
-<span class="cm-prompt">R-Apt(config-crypto-map)#</span> exit
-<span class="cm-prompt">R-Apt(config)#</span> interface <span class="cm-val">&lt;interface WAN&gt;</span>
-<span class="cm-prompt">R-Apt(config-if)#</span> crypto map CMAP-PE
+<div class="cli"><span class="cm-titre"># Phase 2 IPsec — squelette de configuration sur Router-Apt</span>
+<span class="cm-prompt">Router-Apt(config)#</span> access-list 110 permit ip 192.168.14.0 0.0.0.15 192.168.24.0 0.0.0.15
+<span class="cm-prompt">Router-Apt(config)#</span> crypto ipsec transform-set TS-PE esp-aes esp-sha-hmac
+<span class="cm-prompt">Router-Apt(config)#</span> crypto map CMAP-PE 10 ipsec-isakmp
+<span class="cm-prompt">Router-Apt(config-crypto-map)#</span> set peer <span class="cm-val">&lt;adresse WAN Router-Rous&gt;</span>
+<span class="cm-prompt">Router-Apt(config-crypto-map)#</span> set transform-set TS-PE
+<span class="cm-prompt">Router-Apt(config-crypto-map)#</span> match address 110
+<span class="cm-prompt">Router-Apt(config-crypto-map)#</span> exit
+<span class="cm-prompt">Router-Apt(config)#</span> interface <span class="cm-val">&lt;interface WAN&gt;</span>
+<span class="cm-prompt">Router-Apt(config-if)#</span> crypto map CMAP-PE
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">Exercice — Phase 2 sur R-Apt</div>
-  <label class="qlabel">Écrivez la configuration complète de la Phase 2 sur <strong>R-Apt</strong> (ACL, transform-set, crypto map, application sur l'interface WAN identifiée en partie 2) :</label>
-  <textarea class="rep rep-lg" id="ex4-cmd-apt" placeholder="R-Apt(config)# access-list 110 permit ip 192.168.14.0 0.0.0.15 192.168.24.0 0.0.0.15&#10;…"></textarea>
+  <div class="exercice-titre">Exercice — Phase 2 sur Router-Apt</div>
+  <label class="qlabel">Écrivez la configuration complète de la Phase 2 sur <strong>Router-Apt</strong> (ACL, transform-set, crypto map, application sur l'interface WAN identifiée en partie 2) :</label>
+  <textarea class="rep rep-lg" id="ex4-cmd-apt" placeholder="Router-Apt(config)# access-list 110 permit ip … … … …&#10;…"></textarea>
 </div>
 
 <div class="exercice">
-  <div class="exercice-titre">Exercice — Phase 2 sur R-Roussillon</div>
-  <label class="qlabel">Écrivez la configuration complète et <strong>symétrique</strong> de la Phase 2 sur <strong>R-Roussillon</strong> (attention au sens de l'ACL et à l'adresse du peer) :</label>
-  <textarea class="rep rep-lg" id="ex4-cmd-rou" placeholder="R-Roussillon(config)# access-list 110 permit ip 192.168.24.0 0.0.0.15 192.168.14.0 0.0.0.15&#10;…"></textarea>
-  <label class="qlabel">Q4.1 — Pourquoi l'ACL 110 de R-Roussillon doit-elle inverser l'ordre des réseaux source et destination par rapport à celle de R-Apt ?</label>
+  <div class="exercice-titre">Exercice — Phase 2 sur Router-Rous</div>
+  <label class="qlabel">Écrivez la configuration complète et <strong>symétrique</strong> de la Phase 2 sur <strong>Router-Rous</strong> (attention au sens de l'ACL et à l'adresse du peer) :</label>
+  <div class="indice"><b>Indice —</b> l'ACL « intéressante » décrit le trafic vu depuis le routeur où elle est configurée : source = réseau local, destination = réseau distant. Sur Router-Rous, les deux réseaux sont donc inversés par rapport à Router-Apt.</div>
+  <textarea class="rep rep-lg" id="ex4-cmd-rou" placeholder="Router-Rous(config)# access-list 110 permit ip … … … …&#10;…"></textarea>
+  <label class="qlabel">Q4.1 — Pourquoi l'ACL 110 de Router-Rous doit-elle inverser l'ordre des réseaux source et destination par rapport à celle de Router-Apt ?</label>
   <textarea class="rep rep-sm" id="ex4-q1" placeholder="Votre réponse…"></textarea>
   <label class="qlabel">Q4.2 — Si l'on voulait, dans un second temps, chiffrer également le trafic entre les VLANs Personnel d'Apt et de Roussillon, que faudrait-il modifier dans cette configuration ?</label>
   <textarea class="rep rep-sm" id="ex4-q2" placeholder="Votre réponse…"></textarea>
@@ -256,7 +259,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="pt-step"><span class="pt-num">Étape 1</span> Depuis un PC du VLAN Administration d'Apt, envoyez un ping vers l'adresse de gestion d'un équipement du VLAN Administration de Roussillon (192.168.24.2). Ce trafic correspond à l'ACL de trafic intéressant et doit déclencher la négociation du tunnel.</div>
 
-<div class="pt-step"><span class="pt-num">Étape 2</span> Sur R-Apt, exécutez successivement <code>show crypto isakmp sa</code> puis <code>show crypto ipsec sa</code>.</div>
+<div class="pt-step"><span class="pt-num">Étape 2</span> Sur Router-Apt, exécutez successivement <code>show crypto isakmp sa</code> puis <code>show crypto ipsec sa</code>.</div>
 
 <div class="exercice">
   <div class="exercice-titre">Vérification de l'établissement du tunnel</div>
@@ -291,14 +294,15 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <div class="exercice-titre">Scénario — Tunnel qui ne s'établit pas</div>
   <p style="font-size:12px;margin-bottom:10px;">Un collègue a configuré le tunnel VPN entre Apt et Roussillon, mais le ping entre les deux VLANs Administration échoue toujours. Voici ce qu'il vous transmet :</p>
   <ul style="font-size:12px;margin-bottom:10px;">
-    <li>Sur R-Apt, <code>crypto isakmp key ProvenceVPN2026! address &lt;WAN Roussillon&gt;</code> a bien été saisi.</li>
-    <li>Sur R-Roussillon, <code>crypto isakmp key ProvenceVPN2026 address &lt;WAN Apt&gt;</code> a été saisi (sans le point d'exclamation final).</li>
+    <li>Sur Router-Apt, <code>crypto isakmp key ProvenceVPN2026! address &lt;WAN Roussillon&gt;</code> a bien été saisi.</li>
+    <li>Sur Router-Rous, <code>crypto isakmp key ProvenceVPN2026 address &lt;WAN Apt&gt;</code> a été saisi (sans le point d'exclamation final).</li>
     <li><code>show crypto isakmp sa</code> ne montre aucune SA active sur les deux routeurs.</li>
   </ul>
-  <label class="qlabel">Q6.1 — Quel est le problème exact ? Quelle commande permet de le corriger sur R-Roussillon ?</label>
+  <label class="qlabel">Q6.1 — Quel est le problème exact ? Quelle commande permet de le corriger sur Router-Rous ?</label>
   <textarea class="rep rep-sm" id="ex6-q1" placeholder="Problème : … — Commande corrective : …"></textarea>
   <label class="qlabel">Q6.2 — Un second cas se présente : la Phase 1 réussit (SA visible), mais <code>show crypto ipsec sa</code> affiche toujours 0 paquet encapsulé après un ping. La crypto map a bien été créée sur les deux routeurs. Quelles sont, dans l'ordre, les deux vérifications les plus probables à effectuer ?</label>
-  <textarea class="rep rep-md" id="ex6-q2" placeholder="1. Vérifier que la crypto map est bien appliquée à l'interface WAN (show crypto map) …&#10;2. …"></textarea>
+  <div class="indice"><b>Indice —</b> la Phase 2 ne chiffre que le trafic qui correspond à l'ACL de la crypto map, et seulement si la crypto map est appliquée sur l'interface par laquelle le trafic sort.</div>
+  <textarea class="rep rep-md" id="ex6-q2" placeholder="1. …&#10;2. …"></textarea>
 </div>
 
 <hr class="sep">
@@ -324,7 +328,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     <tr><th>Site</th><th>Équipement</th><th>SSH activé</th><th>Méthode d'authentification</th><th>VPN site-à-site concerné</th></tr>
     <tr>
       <td class="td-fixe" rowspan="2">Apt (Siège)</td>
-      <td class="td-fixe">R-Apt</td>
+      <td class="td-fixe">Router-Apt</td>
       <td><select id="dos11-rapt-ssh"><option value="">—</option><option>Oui</option><option>Non</option></select></td>
       <td><input type="text" id="dos11-rapt-auth" placeholder="Locale (username/secret)"></td>
       <td><select id="dos11-rapt-vpn"><option value="">—</option><option>Oui — vers Roussillon</option><option>Non</option></select></td>
@@ -337,39 +341,39 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     </tr>
     <tr>
       <td class="td-fixe" rowspan="2">Roussillon</td>
-      <td class="td-fixe">R-Roussillon</td>
+      <td class="td-fixe">Router-Rous</td>
       <td><select id="dos11-rrou-ssh"><option value="">—</option><option>Oui</option><option>Non</option></select></td>
       <td><input type="text" id="dos11-rrou-auth"></td>
       <td><select id="dos11-rrou-vpn"><option value="">—</option><option>Oui — vers Apt</option><option>Non</option></select></td>
     </tr>
     <tr>
-      <td class="td-fixe">SW-Roussillon</td>
+      <td class="td-fixe">SW-Rous</td>
       <td><select id="dos11-swrou-ssh"><option value="">—</option><option>Oui</option><option>Non</option></select></td>
       <td><input type="text" id="dos11-swrou-auth"></td>
       <td><select id="dos11-swrou-vpn"><option value="">—</option><option>Non — VPN au niveau routeur</option></select></td>
     </tr>
     <tr>
       <td class="td-fixe" rowspan="2">Saignon</td>
-      <td class="td-fixe">R-Saignon</td>
+      <td class="td-fixe">Router-Saig</td>
       <td><select id="dos11-rsai-ssh"><option value="">—</option><option>Oui</option><option>Non</option></select></td>
       <td><input type="text" id="dos11-rsai-auth"></td>
       <td><select id="dos11-rsai-vpn"><option value="">—</option><option>Non — pas encore concerné</option></select></td>
     </tr>
     <tr>
-      <td class="td-fixe">SW-Saignon</td>
+      <td class="td-fixe">SW-Saig</td>
       <td><select id="dos11-swsai-ssh"><option value="">—</option><option>Oui</option><option>Non</option></select></td>
       <td><input type="text" id="dos11-swsai-auth"></td>
       <td><select id="dos11-swsai-vpn"><option value="">—</option><option>Non — pas encore concerné</option></select></td>
     </tr>
     <tr>
       <td class="td-fixe" rowspan="2">Cucuron</td>
-      <td class="td-fixe">R-Cucuron</td>
+      <td class="td-fixe">Router-Cuc</td>
       <td><select id="dos11-rcuc-ssh"><option value="">—</option><option>Oui</option><option>Non</option></select></td>
       <td><input type="text" id="dos11-rcuc-auth"></td>
       <td><select id="dos11-rcuc-vpn"><option value="">—</option><option>Non — pas encore concerné</option></select></td>
     </tr>
     <tr>
-      <td class="td-fixe">SW-Cucuron</td>
+      <td class="td-fixe">SW-Cuc</td>
       <td><select id="dos11-swcuc-ssh"><option value="">—</option><option>Oui</option><option>Non</option></select></td>
       <td><input type="text" id="dos11-swcuc-auth"></td>
       <td><select id="dos11-swcuc-vpn"><option value="">—</option><option>Non — pas encore concerné</option></select></td>
@@ -389,7 +393,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <div class="section-synth-titre">Synthèse de l'Atelier 2</div>
 
 <div class="conclusion">
-  <p>Le tunnel VPN IPsec relie les routeurs <input class="inline-field" id="synth-1" placeholder="R-Apt"> et <input class="inline-field" id="synth-2" placeholder="R-Roussillon">, en sécurisant le trafic du VLAN <input class="inline-field" id="synth-3" placeholder="Administration"> entre les deux sites.</p>
+  <p>Le tunnel VPN IPsec relie les routeurs <input class="inline-field" id="synth-1" placeholder="Router-Apt"> et <input class="inline-field" id="synth-2" placeholder="Router-Rous">, en sécurisant le trafic du VLAN <input class="inline-field" id="synth-3" placeholder="Administration"> entre les deux sites.</p>
   <p>La Phase 1 négocie une politique <input class="inline-field" id="synth-4" placeholder="ISAKMP/IKE"> et une clé <input class="inline-field" id="synth-5" placeholder="pré-partagée">. La Phase 2 s'appuie sur un <input class="inline-field" id="synth-6" placeholder="transform-set">, une ACL de trafic <input class="inline-field" id="synth-7" placeholder="intéressant"> et une <input class="inline-field" id="synth-8" placeholder="crypto map"> appliquée sur l'interface <input class="inline-field" id="synth-9" placeholder="WAN">.</p>
   <p>La Section 11 du dossier de déploiement décrit la <input class="inline-field" id="synth-10" placeholder="sécurisation des accès d'administration"> du projet Provence Évasion.</p>
 </div>

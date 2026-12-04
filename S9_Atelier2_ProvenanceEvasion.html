@@ -433,16 +433,22 @@ Extended IP access list CUCURON-WIFI-ISO
   <textarea class="rep rep-md" id="d6-correc" placeholder="Commandes :&#10;…&#10;Vérification (commande show) : …&#10;Test : …"></textarea>
 </div>
 
-<h2>5.7 D7 — Conflit entre INTER-SITES-SEC et trafic retour : connexion TCP asymétrique</h2>
+<h2>5.7 D7 — ACL appliquée en sortie et trafic retour : connexion TCP asymétrique</h2>
 <div class="dbg">
   <div class="dbg-t">Symptôme : le SYN de l'administration Saignon → serveur TCP 445 passe, mais la session TCP ne s'établit jamais</div>
-<pre style="font-size:12px;background:none;border:none;padding:0;margin:0;">! Observé en mode Simulation Packet Tracer :
+<pre style="font-size:12px;background:none;border:none;padding:0;margin:0;">! Pour « verrouiller » Saignon, un collègue a ajouté sur Router-Apt :
+ip access-list extended SAIG-SRV
+ permit tcp 192.168.34.0 0.0.0.15 192.168.15.0 0.0.0.15 eq 445
+ permit udp 192.168.34.0 0.0.0.15 host 192.168.15.3 eq 53
+interface Serial0/0/1
+ ip access-group SAIG-SRV out     ← en plus de INTER-SITES-SEC in
+! Observé en mode Simulation Packet Tracer :
 ! SYN (192.168.34.x → 192.168.15.4 TCP 445) : FORWARDED sur Router-Apt Serial0/0/1
 ! SYN-ACK retour (192.168.15.4 → 192.168.34.x) : DROPPED sur Router-Apt Serial0/0/1</pre>
 </div>
 <div class="ex">
   <div class="ex-t">Analyse D7</div>
-  <label class="q">D7.1 — Activez le mode Simulation dans Packet Tracer et reproduisez ce comportement. Expliquez pourquoi le paquet SYN-ACK retour est bloqué par INTER-SITES-SEC :</label>
+  <label class="q">D7.1 — Activez le mode Simulation dans Packet Tracer et reproduisez ce comportement. Expliquez pourquoi le paquet SYN-ACK retour est bloqué, et par quelle ACL :</label>
   <div class="indice"><b>Indice —</b> une ACL étendue n'a pas de mémoire : le paquet de réponse est évalué comme un nouveau paquet, avec ses ports source et destination inversés.</div>
   <textarea class="rep rep-md" id="d7-sim" placeholder="PDU utilisé : …&#10;SYN (aller) : évalué par … → résultat : …&#10;SYN-ACK (retour) : évalué par … → résultat : …&#10;Explication : …"></textarea>
   <label class="q">D7.2 — Pour corriger ce problème de trafic retour, ajoutez une règle permit pour le trafic établi/réponse. Commandes et vérification :</label>

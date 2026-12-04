@@ -324,6 +324,13 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <textarea class="rep rep-sm" id="ex4-q3"></textarea>
 </div>
 
+<div class="attention">
+  <strong>Avenant n°1 au cahier des charges (AX-2025-PE-001-A1)</strong><br>
+  À la suite de l'audit, Thomas Vidal (directeur technique d'Axentis) a fait valider par Laurent Ferracci une modification du périmètre : chaque site disposera d'un <strong>VLAN Administration</strong>, le VLAN x4 (24 à Roussillon, 34 à Saignon, 44 à Cucuron ; Apt a déjà le VLAN 14). Il regroupe les adresses de gestion du routeur et du switch, ainsi que le poste du technicien.<br>
+  <strong>Pourquoi ?</strong> Pour administrer les équipements à distance (SSH, en S10) sans mélanger ce trafic sensible avec celui du personnel ou des clients.<br>
+  <strong>Conséquence :</strong> Roussillon et Cucuron passent à 4 VLANs, Saignon à 5. Le tableau de la section 5 du cahier des charges reste la version initiale signée : c'est cet avenant qui le complète.
+</div>
+
 <h2>3.2 Construction du plan d'adressage</h2>
 <p>Nous allons utiliser la plage d'adresses <strong>192.168.0.0/16</strong> pour l'ensemble du réseau Provence Évasion. Les adresses seront organisées par site et par VLAN selon la convention suivante :</p>
 

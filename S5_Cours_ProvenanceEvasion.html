@@ -345,17 +345,17 @@ Serial0/1/0           10.0.0.9       YES manual up                    up</div>
 <h1>6. Trajet d'un paquet inter-sites — exercice de synthèse</h1>
 
 <h2>6.1 Scénario</h2>
-<p>Un PC du VLAN 21 de Roussillon (IP : <strong>192.168.21.10</strong>) veut envoyer un paquet à un serveur du VLAN 15 d'Apt (IP : <strong>192.168.15.20</strong>).</p>
+<p>Un PC du VLAN 21 de Roussillon (IP : <strong>192.168.21.10</strong>) veut envoyer un paquet à un serveur du VLAN 15 d'Apt (IP : <strong>192.168.15.4</strong>).</p>
 
 <div class="info-box">
   <strong>Rappel topologique :</strong><br>
-  PC-Rous-1 (192.168.21.10) → SW-Rous → Router-Rous (10.0.0.2) → liaison WAN → Router-Apt (10.0.0.1) → SW-Apt → Serveur-Apt (192.168.15.20)
+  PC-Rous-1 (192.168.21.10) → SW-Rous → Router-Rous (10.0.0.2) → liaison WAN → Router-Apt (10.0.0.1) → SW-Apt → Serveur-Apt (192.168.15.4)
 </div>
 
 <label class="qlabel"><span class="num-q">9</span>Décrivez étape par étape le trajet complet du paquet, en précisant pour chaque étape : quel équipement prend la décision, quelle entrée de sa table de routage est utilisée, et vers quelle interface le paquet est envoyé.</label>
-<textarea class="rep rep-lg" id="q6-1" placeholder="Étape 1 — PC-Rous-1 : Le PC vérifie si 192.168.15.20 est sur son réseau local…&#10;Étape 2 — Router-Rous : Reçoit le paquet, consulte sa table…&#10;Étape 3 — Router-Apt : …&#10;Étape 4 — Arrivée : …"></textarea>
+<textarea class="rep rep-lg" id="q6-1" placeholder="Étape 1 — PC-Rous-1 : Le PC vérifie si 192.168.15.4 est sur son réseau local…&#10;Étape 2 — Router-Rous : Reçoit le paquet, consulte sa table…&#10;Étape 3 — Router-Apt : …&#10;Étape 4 — Arrivée : …"></textarea>
 
-<label class="qlabel"><span class="num-q">10</span>Quel chemin emprunte la réponse du serveur (192.168.15.20 → 192.168.21.10) ? Est-ce exactement l'inverse ? Expliquez.</label>
+<label class="qlabel"><span class="num-q">10</span>Quel chemin emprunte la réponse du serveur (192.168.15.4 → 192.168.21.10) ? Est-ce exactement l'inverse ? Expliquez.</label>
 <textarea class="rep rep-md" id="q6-2" placeholder="Votre réponse…"></textarea>
 
 <hr class="sep">

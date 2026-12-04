@@ -254,14 +254,14 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 <h1>3. Plan d'adressage complet des 4 sites</h1>
 
 <h2>3.1 Site de Roussillon (rappel S1)</h2>
-<p>Ce site a été traité en S1. Il dispose de 3 VLANs. Voici le résumé :</p>
+<p>Ce site a été traité en S1. Il dispose de 4 VLANs, dont le VLAN 24 Administration ajouté par l'avenant Axentis. Voici le résumé :</p>
 
 <table class="plan-global">
   <tr>
     <th>Site</th><th>VLAN</th><th>Réseau / CIDR</th><th>Masque</th><th>Hôtes utiles</th><th>Passerelle</th>
   </tr>
   <tr>
-    <td class="td-site" rowspan="3"><span class="badge-site">Roussillon</span></td>
+    <td class="td-site" rowspan="4"><span class="badge-site">Roussillon</span></td>
     <td><span class="badge-vlan">VLAN 21 — Personnel</span></td>
     <td>192.168.21.0/26</td><td>255.255.255.192</td><td>62</td><td>192.168.21.1</td>
   </tr>
@@ -272,6 +272,10 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <tr>
     <td><span class="badge-vlan">VLAN 23 — Caméras IP</span></td>
     <td>192.168.23.0/28</td><td>255.255.255.240</td><td>14</td><td>192.168.23.1</td>
+  </tr>
+  <tr>
+    <td><span class="badge-vlan">VLAN 24 — Administration</span></td>
+    <td>192.168.24.0/28</td><td>255.255.255.240</td><td>14</td><td>192.168.24.1</td>
   </tr>
 </table>
 
@@ -313,7 +317,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 </div>
 
 <h2>3.3 Site de Saignon — Domaine de Saignon</h2>
-<p>Le Domaine de Saignon est le plus grand site en capacité (90 personnes). Il dispose d'une salle de séminaires d'entreprise avec des besoins réseau spécifiques. C'est le seul site à avoir 4 VLANs.</p>
+<p>Le Domaine de Saignon est le plus grand site en capacité (90 personnes). Il dispose d'une salle de séminaires d'entreprise avec des besoins réseau spécifiques. C'est le site qui compte le plus de VLANs : 5, avec le VLAN Administration.</p>
 <p><strong>Équipements :</strong> 10 postes personnel permanents, 40 appareils clients WiFi estimés en haute saison, 6 caméras IP, salle séminaire 20 postes (30 prévus), switch manageable 24 ports, 2 AP WiFi.</p>
 
 <table class="plan-global">
@@ -321,7 +325,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     <th>Site</th><th>VLAN</th><th>Réseau / CIDR</th><th>Masque</th><th>Hôtes utiles</th><th>Passerelle</th>
   </tr>
   <tr>
-    <td class="td-site" rowspan="4"><span class="badge-site">Saignon</span></td>
+    <td class="td-site" rowspan="5"><span class="badge-site">Saignon</span></td>
     <td><span class="badge-vlan">VLAN 31 — Personnel</span></td>
     <td>192.168.31.0/26</td><td>255.255.255.192</td><td>62</td><td>192.168.31.1</td>
   </tr>
@@ -337,6 +341,10 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     <td><span class="badge-vlan">VLAN 36 — Séminaires</span></td>
     <td>192.168.36.0/26</td><td>255.255.255.192</td><td>62</td><td>192.168.36.1</td>
   </tr>
+  <tr>
+    <td><span class="badge-vlan">VLAN 34 — Administration</span></td>
+    <td>192.168.34.0/28</td><td>255.255.255.240</td><td>14</td><td>192.168.34.1</td>
+  </tr>
 </table>
 
 <h2>3.4 Site de Cucuron — Camping l'Étang</h2>
@@ -348,7 +356,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     <th>Site</th><th>VLAN</th><th>Réseau / CIDR</th><th>Masque</th><th>Hôtes utiles</th><th>Passerelle</th>
   </tr>
   <tr>
-    <td class="td-site" rowspan="3"><span class="badge-site">Cucuron</span></td>
+    <td class="td-site" rowspan="4"><span class="badge-site">Cucuron</span></td>
     <td><span class="badge-vlan">VLAN 41 — Personnel</span></td>
     <td>192.168.41.0/26</td><td>255.255.255.192</td><td>62</td><td>192.168.41.1</td>
   </tr>
@@ -359,6 +367,10 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <tr>
     <td><span class="badge-vlan">VLAN 43 — Caméras IP</span></td>
     <td>192.168.43.0/28</td><td>255.255.255.240</td><td>14</td><td>192.168.43.1</td>
+  </tr>
+  <tr>
+    <td><span class="badge-vlan">VLAN 44 — Administration</span></td>
+    <td>192.168.44.0/28</td><td>255.255.255.240</td><td>14</td><td>192.168.44.1</td>
   </tr>
 </table>
 

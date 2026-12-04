@@ -158,7 +158,7 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 
 <table class="data-table" style="font-size:11.5px;">
   <tr><th>#</th><th>Source</th><th>Destination</th><th>Proto/Port</th><th>Décision</th><th>Justification</th></tr>
-  <tr><td class="c">F1</td><td>VLAN 22 – WiFi</td><td>Serveurs Apt 192.168.15.0/28</td><td>IP tout</td>
+  <tr><td class="c">F1</td><td>VLAN 22 – WiFi</td><td>Tous les réseaux internes 192.168.0.0/16 (serveurs, VMS, autres VLANs), sauf sa passerelle</td><td>IP tout</td>
     <td><select id="f1d" style="font-size:11px;border:1px solid #c0d0e0;border-radius:3px;padding:2px;"><option value="">—</option><option>DENY</option><option>PERMIT</option></select></td>
     <td><input type="text" id="f1j" style="width:100%;border:1px solid #c0d0e0;padding:3px;font-size:11px;border-radius:3px;" placeholder="…"></td></tr>
   <tr><td class="c">F2</td><td>VLAN 22 – WiFi</td><td>Internet (passerelle WAN)</td><td>IP tout</td>
@@ -229,7 +229,7 @@ label.q{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;font-
 <div class="ex">
   <div class="ex-t">Rédaction sur papier avant saisie</div>
   <label class="q">Rédigez les règles complètes de WIFI-RESTRICTION avec la syntaxe Cisco exacte (wildcards calculés en 1.1) :</label>
-  <div class="indice"><b>Indice —</b> le wildcard est l'inverse du masque : 255.255.255.255 − masque. Pour le WiFi en /25 (255.255.255.128), le wildcard est 0.0.0.127 ; pour les serveurs en /28, calculez de la même façon.</div>
+  <div class="indice"><b>Indice —</b> le wildcard est l'inverse du masque : 255.255.255.255 − masque. Pour le WiFi en /25 (255.255.255.128), le wildcard est 0.0.0.127 ; les clients WiFi ne doivent joindre aucun réseau interne 192.168.x.x à part leur passerelle : quel wildcard couvre tout 192.168.0.0/16 ? Et quelle règle placer avant pour laisser passer la passerelle (R04) ?</div>
   <textarea class="rep rep-lg" id="wifi-papier" placeholder="ip access-list extended WIFI-RESTRICTION&#10; deny ip 192.168.22.0 ___.___.___.___  192.168.15.0 ___.___.___.___ &#10; permit ip 192.168.22.0 ___.___.___.___  any&#10;&#10;Explication de l'ordre : la règle deny est placée avant car …"></textarea>
   <label class="q">Q2.1 — Pourquoi une ACL standard (1-99) ne suffit pas ici ? Quelle information ne peut-elle pas filtrer ?</label>
   <textarea class="rep rep-sm" id="q21" placeholder="Une ACL standard ne filtre que sur … elle ne peut pas distinguer …&#10;Ici on a besoin de filtrer aussi sur … donc on utilise une ACL …"></textarea>
@@ -387,7 +387,7 @@ interface GigabitEthernet0/0.22
 <div class="dbg">
   <div class="dbg-t">ACL-D4 — Blocage collatéral inattendu</div>
 <pre style="font-size:12px;background:none;border:none;padding:0;margin:0;">ip access-list extended ACL-D4
- deny ip 192.168.23.0 0.0.0.15 192.168.15.0 0.0.0.15
+ deny ip 192.168.23.0 0.0.0.15 192.168.13.0 0.0.0.15
  permit tcp 192.168.23.0 0.0.0.15 host 192.168.13.3 eq 8080
  deny ip 192.168.23.0 0.0.0.15 any
 interface GigabitEthernet0/0.23
@@ -396,7 +396,7 @@ interface GigabitEthernet0/0.23
 <div class="ex">
   <div class="ex-t">Analyse D4</div>
   <label class="q">D4.1 — Les caméras tentent d'envoyer leur flux vidéo (TCP 8080) vers 192.168.13.3. Ce flux passe-t-il ? Tracez le chemin de décision :</label>
-  <textarea class="rep rep-md" id="d4-trace" placeholder="Paquet caméra 192.168.23.x → 192.168.13.3 TCP 8080 :&#10;Règle 1 : deny ip 192.168.23.0 0.0.0.15 192.168.15.0 0.0.0.15 → correspond ? OUI/NON car …&#10;Si oui → action : DENY → le paquet est …&#10;Règle 2 : permit tcp … eq 8080 → jamais évaluée car …&#10;Résultat : le flux VMS est bloqué bien que la règle permit existe, parce que …"></textarea>
+  <textarea class="rep rep-md" id="d4-trace" placeholder="Paquet caméra 192.168.23.x → 192.168.13.3 TCP 8080 :&#10;Règle 1 : deny ip 192.168.23.0 0.0.0.15 192.168.13.0 0.0.0.15 → correspond ? OUI/NON car …&#10;Si oui → action : DENY → le paquet est …&#10;Règle 2 : permit tcp … eq 8080 → jamais évaluée car …&#10;Résultat : le flux VMS est bloqué bien que la règle permit existe, parce que …"></textarea>
   <label class="q">D4.2 — Principe déduit : que faut-il toujours respecter dans l'ordre des règles d'une ACL Cisco ? Réécrivez l'ACL dans l'ordre correct :</label>
   <textarea class="rep rep-md" id="d4-principe" placeholder="Principe (first-match) : Cisco évalue les règles … et s'arrête à la première qui …&#10;Règle d'or : les règles spécifiques (permit tcp … eq 8080) doivent toujours être placées … par rapport aux règles générales (deny ip … any)&#10;&#10;ACL corrigée :&#10; permit tcp 192.168.23.0 0.0.0.15 host 192.168.13.3 eq 8080&#10; deny ip 192.168.23.0 0.0.0.15 any"></textarea>
 </div>

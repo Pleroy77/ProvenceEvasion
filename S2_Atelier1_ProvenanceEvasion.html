@@ -370,7 +370,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="section-titre-site">
   <span>Saignon — Domaine de Saignon</span>
-  <span class="site-badge">S = 3 · VLANs : 31, 32, 33, 36</span>
+  <span class="site-badge">S = 3 · VLANs : 31, 32, 33, 34, 36</span>
 </div>
 
 <p><strong>Données du cahier des charges Axentis :</strong></p>
@@ -380,6 +380,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <li>6 caméras IP à raccorder</li>
   <li>Salle de séminaires : 20 postes réseau fixes, <strong>extension prévue à 30 postes</strong></li>
   <li>Switch manageable 24 ports, 2 points d'accès WiFi</li>
+  <li>Avenant Axentis : un VLAN Administration (VLAN 34) pour le routeur, le switch et un poste d'administration</li>
 </ul>
 
 <h2>3.1 Choix des préfixes — Saignon</h2>
@@ -437,6 +438,19 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     </td>
     <td><input type="text" id="sai-v36-just" placeholder="Justification…"></td>
   </tr>
+  <tr>
+    <td class="td-vlan">VLAN 34 — Administration</td>
+    <td class="td-fixe">3 équipements (routeur, switch, poste d'admin)</td>
+    <td><input type="text" id="sai-v34-marge" placeholder="~?"></td>
+    <td>
+      <select id="sai-v34-prefix">
+        <option value="">-- Choisir --</option>
+        <option>/25 (126 hôtes)</option><option>/26 (62 hôtes)</option>
+        <option>/27 (30 hôtes)</option><option>/28 (14 hôtes)</option>
+      </select>
+    </td>
+    <td><input type="text" id="sai-v34-just" placeholder="Justification…"></td>
+  </tr>
 </table>
 
 <h2>3.2 Calcul des paramètres — Saignon</h2>
@@ -478,6 +492,15 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     <td><input type="text" id="sai-c36-last"></td>
     <td><input type="text" id="sai-c36-gw" placeholder="192.168.36.1"></td>
   </tr>
+  <tr>
+    <td class="td-vlan">VLAN 34 — Administration</td>
+    <td class="td-fixe">192.168.34.0</td>
+    <td><input type="text" id="sai-c34-mask"></td>
+    <td><input type="text" id="sai-c34-bcast"></td>
+    <td><input type="text" id="sai-c34-first"></td>
+    <td><input type="text" id="sai-c34-last"></td>
+    <td><input type="text" id="sai-c34-gw" placeholder="192.168.34.1"></td>
+  </tr>
 </table>
 
 <hr class="sep">
@@ -487,7 +510,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
 
 <div class="section-titre-site">
   <span>Cucuron — Camping l'Étang</span>
-  <span class="site-badge">S = 4 · VLANs : 41, 42, 43</span>
+  <span class="site-badge">S = 4 · VLANs : 41, 42, 43, 44</span>
 </div>
 
 <p><strong>Données du cahier des charges Axentis :</strong></p>
@@ -496,6 +519,7 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
   <li>Capacité d'accueil : 72 personnes (estimez 25 appareils connectés simultanément)</li>
   <li>2 caméras IP à raccorder</li>
   <li>Switch manageable 16 ports, 1 point d'accès WiFi</li>
+  <li>Avenant Axentis : un VLAN Administration (VLAN 44) pour le routeur, le switch et un poste d'administration</li>
 </ul>
 
 <h2>4.1 Choix des préfixes — Cucuron</h2>
@@ -540,6 +564,19 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     </td>
     <td><input type="text" id="cuc-v43-just" placeholder="Justification…"></td>
   </tr>
+  <tr>
+    <td class="td-vlan">VLAN 44 — Administration</td>
+    <td class="td-fixe">3 équipements (routeur, switch, poste d'admin)</td>
+    <td><input type="text" id="cuc-v44-marge" placeholder="~?"></td>
+    <td>
+      <select id="cuc-v44-prefix">
+        <option value="">-- Choisir --</option>
+        <option>/25 (126 hôtes)</option><option>/26 (62 hôtes)</option>
+        <option>/27 (30 hôtes)</option><option>/28 (14 hôtes)</option>
+      </select>
+    </td>
+    <td><input type="text" id="cuc-v44-just" placeholder="Justification…"></td>
+  </tr>
 </table>
 
 <h2>4.2 Calcul des paramètres — Cucuron</h2>
@@ -571,6 +608,15 @@ label.qlabel{display:block;font-weight:600;color:var(--marine);margin:8px 0 3px;
     <td><input type="text" id="cuc-c43-first"></td>
     <td><input type="text" id="cuc-c43-last"></td>
     <td><input type="text" id="cuc-c43-gw" placeholder="192.168.43.1"></td>
+  </tr>
+  <tr>
+    <td class="td-vlan">VLAN 44 — Administration</td>
+    <td class="td-fixe">192.168.44.0</td>
+    <td><input type="text" id="cuc-c44-mask"></td>
+    <td><input type="text" id="cuc-c44-bcast"></td>
+    <td><input type="text" id="cuc-c44-first"></td>
+    <td><input type="text" id="cuc-c44-last"></td>
+    <td><input type="text" id="cuc-c44-gw" placeholder="192.168.44.1"></td>
   </tr>
 </table>
 
@@ -711,12 +757,14 @@ function genererJSON() {
         vlan31: { prefix:sel('sai-v31-prefix'), marge:v('sai-v31-marge'), justification:v('sai-v31-just') },
         vlan32: { prefix:sel('sai-v32-prefix'), marge:v('sai-v32-marge'), justification:v('sai-v32-just') },
         vlan33: { prefix:sel('sai-v33-prefix'), marge:v('sai-v33-marge'), justification:v('sai-v33-just') },
+        vlan34: { prefix:sel('sai-v34-prefix'), marge:v('sai-v34-marge'), justification:v('sai-v34-just') },
         vlan36: { prefix:sel('sai-v36-prefix'), marge:v('sai-v36-marge'), justification:v('sai-v36-just') }
       },
       calculs: {
         vlan31: { masque:v('sai-c31-mask'), broadcast:v('sai-c31-bcast'), premiere:v('sai-c31-first'), derniere:v('sai-c31-last'), passerelle:v('sai-c31-gw') },
         vlan32: { masque:v('sai-c32-mask'), broadcast:v('sai-c32-bcast'), premiere:v('sai-c32-first'), derniere:v('sai-c32-last'), passerelle:v('sai-c32-gw') },
         vlan33: { masque:v('sai-c33-mask'), broadcast:v('sai-c33-bcast'), premiere:v('sai-c33-first'), derniere:v('sai-c33-last'), passerelle:v('sai-c33-gw') },
+        vlan34: { masque:v('sai-c34-mask'), broadcast:v('sai-c34-bcast'), premiere:v('sai-c34-first'), derniere:v('sai-c34-last'), passerelle:v('sai-c34-gw') },
         vlan36: { masque:v('sai-c36-mask'), broadcast:v('sai-c36-bcast'), premiere:v('sai-c36-first'), derniere:v('sai-c36-last'), passerelle:v('sai-c36-gw') }
       }
     },
@@ -724,12 +772,14 @@ function genererJSON() {
       choix_prefixes: {
         vlan41: { prefix:sel('cuc-v41-prefix'), marge:v('cuc-v41-marge'), justification:v('cuc-v41-just') },
         vlan42: { prefix:sel('cuc-v42-prefix'), marge:v('cuc-v42-marge'), justification:v('cuc-v42-just') },
-        vlan43: { prefix:sel('cuc-v43-prefix'), marge:v('cuc-v43-marge'), justification:v('cuc-v43-just') }
+        vlan43: { prefix:sel('cuc-v43-prefix'), marge:v('cuc-v43-marge'), justification:v('cuc-v43-just') },
+        vlan44: { prefix:sel('cuc-v44-prefix'), marge:v('cuc-v44-marge'), justification:v('cuc-v44-just') }
       },
       calculs: {
         vlan41: { masque:v('cuc-c41-mask'), broadcast:v('cuc-c41-bcast'), premiere:v('cuc-c41-first'), derniere:v('cuc-c41-last'), passerelle:v('cuc-c41-gw') },
         vlan42: { masque:v('cuc-c42-mask'), broadcast:v('cuc-c42-bcast'), premiere:v('cuc-c42-first'), derniere:v('cuc-c42-last'), passerelle:v('cuc-c42-gw') },
-        vlan43: { masque:v('cuc-c43-mask'), broadcast:v('cuc-c43-bcast'), premiere:v('cuc-c43-first'), derniere:v('cuc-c43-last'), passerelle:v('cuc-c43-gw') }
+        vlan43: { masque:v('cuc-c43-mask'), broadcast:v('cuc-c43-bcast'), premiere:v('cuc-c43-first'), derniere:v('cuc-c43-last'), passerelle:v('cuc-c43-gw') },
+        vlan44: { masque:v('cuc-c44-mask'), broadcast:v('cuc-c44-bcast'), premiere:v('cuc-c44-first'), derniere:v('cuc-c44-last'), passerelle:v('cuc-c44-gw') }
       }
     },
     partie5_validation: {
